@@ -136,10 +136,10 @@ Juxieshi-X99-K9/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3e2b4611b270486ad204ea775f8f4864` | `aaf58aad75c4c7fcf63e71eb3932824d70b2750efe16d564c02790475e0bf852` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `043592fa01461ec4fd90bef6452dc659` | `066c127bdbc182bc942cbc904d08d694ec3e6fb6ad35e7c1014e72b71acfc833` |
-| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `10c03937c00d391cecbea234c0b1db46` | `9d31c947bdcf1f54a5abdccd91f00b0ea94d3f629aa86900f19072802c1cb692` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b4b35c408b8c57c291e9bc2f060cffbe` | `85375b9efef1156f3683d1a793dc5867cb090be5ebdbde993efba03f1efa0a71` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `43f41dd52ff3a3e6a96d3300825028d9` | `0db4108eb9331be4983fecc7c70c873a7bab2e06195e79488b008e3619a169b6` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d44b312d2e3939ac07f8fa423ed4cb1d` | `b15db9ca27a26046e3291d7fabed08313d4615fd446ddffd8ecf19edbcdf9241` |
+| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f82bb349d877d933c1ca97fce0054752` | `c556d9ffb1e3a040f2caf68322a2bdf7bff157827fc34d6e4413463408c7dd62` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `493b41859d34d705ba565d07eb1e7e09` | `a3133bf23993946cb4c5c179f13f0c4b620dcfbb0ca926cbfb89e99dd00a3195` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9008`，2025-05-05） | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

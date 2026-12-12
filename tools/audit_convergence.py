@@ -232,7 +232,9 @@ def check_fit_and_ucode(buf8: bytes) -> tuple[bool, str]:
             moff = addr - 0xFF800000
             if not (0 <= moff < 0x800000 - 48):
                 return False, f"OOB microcode ptr 0x{addr:08X}"
-            _, rev, _, cpuid = struct.unpack_from("<IIII", buf8, moff)
+            hver, rev, _, cpuid, _, lver = struct.unpack_from("<IIIIII", buf8, moff)
+            if hver != 1 or lver != 1:
+                return False, f"Invalid microcode header at FIT[{k}] 0x{addr:08X} (hver={hver}, lver={lver})"
             if cpuid == 0x306F2:
                 return False, f"0x306F2 microcode still in FIT (rev 0x{rev:X})"
             if cpuid == 0x406F1:

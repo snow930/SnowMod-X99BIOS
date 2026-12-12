@@ -125,12 +125,12 @@ Jingsha-X99-8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e05c8584038320dfeb224f0e82e541ed` | `0e8b4c1798e924430656c774b318c3cd5c30475aad631520a64e25a8a2888452` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ceb5f23506d16780758b2703dae31891` | `c1d5112a9da2ebdcaac050344fa2912addc862878eb48aca0b1419acf5269f90` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `973e78d56d05c7d119e4dd15e582ace5` | `cb34b6405c284066442f229b5d49961f71ff1cfae0728f4b65dfc996ed4a3baf` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `572cc59a24773afbf5671eb3e79c5de9` | `18cba3a95508c1a831fb4e5c20f38a43dc83a7ae02e8c135489c5ec22befe75f` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1c074c84cd619bcbd5950b98136bfd70` | `bc7e61413b3682690d41a7bc0a045ee34a4008fbfde2abb355f449505cd02591` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `d632a6ff6b74b1dfbce11d0f2d3643cf` | `62a55bb19bc40e513fff2905726d4abd3b0322edb9149aa0bce92da47fce348b` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9163d1a19d029e8446780e543adfd76e` | `aa6290aeb037e7d4d1596bba785b9d9d346c9ca76af3249ff232276838760815` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `19edfcdcecb5a6af20c69e8f294aa107` | `0f98de68b288d6a2e5ece683e22b6ec668ad63d8a471b2f5ee7dc5351a7c2463` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
-| [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 main driver (`A134C001` v5 + PCU CSR) | `ebe0805d095be69447c2bf36515b22bd` | `436c9a440a53595de37a758668eeb49a2e3a8a677590cc73546a255c8f558ea9` |
-| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | Dual-socket Socket 1 companion driver (AP MSR + BSP CSR) | `173724e7c1055ecff902bf64ac09bea1` | `cb16a43d062d5131638148c9c8ff45b38ece1af17870a80353463befcda0c4d7` |
+| [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 main driver (`A134C001` v5 + PCU CSR) | `c510d260c1ddf18a5b66ae6170c26e62` | `b0fa2fa2c2d7c2b28104eace9a31e0e896b78ba667d9bf087ddfc488575ff4b6` |
+| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | Dual-socket Socket 1 companion driver (AP MSR + BSP CSR) | `4af0ed9eea8cd328e9053787f2bd2d9d` | `c5b061deadfd6dd6d5d6704005f5069bc83320310b32ee42c996ade40f48ce59` |
 
 </details>

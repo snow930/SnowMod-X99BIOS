@@ -82,7 +82,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`$FID = X9P31003`, 2025-03-26, SMBIOS Type 2 retains stock `SOYO / X99E-D3`). All FV/FFS checksums, 224 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, `audit-ffs`, and `capstone` disassembly audits have been completed.
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05`);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`);
    - `AMITSE.efi` header/footer bars updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, `%04x` / `%x.%02x.%04x` preserved); boot Logo (`7BB28B99`) replaced with a `1920×1080 8bpp` linear grayscale SnowMod Logo;
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`), Type 1 (`SY-X99E-D3 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-X99ED3-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **completely preserving stock Type 2 vendor and model (`SOYO / X99E-D3`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -127,10 +127,10 @@ Soyo-X99E-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6512f45e9427f086e3f5b5639798fe33` | `d1cf999411163d46e0ea98c620b014d80504563b54c016a3fe396b200f52cdb6` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `13de80a6e4b362295b0372a4f1c7a74c` | `4e7994a21f69400b5766f2da434bcd16efc067cedda82045cd11f93674b0c893` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c4b0e092bd2c60a45187bac74b2221b0` | `5cf8e36f6f6b9b7046ea892e92969a5231b3ff05f8bd76c969135842f28da9eb` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `3e2e8113fb4640cf4125039eedf99610` | `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `ba75809c7a77a5cc703f8aef743fb58b` | `b35c7d43f0d3116584ad1ebf886236f461758ec98a00c3e33f861162e5ad1ebf` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `d0ab908f0ff10245ca0deffbe314c3ef` | `6e9f3311380e9d9192a093eb328ef2a64762c0fd01e1cc11d073146be1152d56` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a2c695e3b0d64629507564d1f201d48a` | `4714dfda07b84ba3f8322135babdd6ee910e53c70f0b8d812f4e9e5f51916d19` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `9a2ccdad9385150b5f75821f36160ee5` | `33120cd07ad8f1ddb4efab904ef990851b28d700602531206702ae0be55c5912` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

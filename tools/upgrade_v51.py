@@ -376,33 +376,70 @@ def compile_brand(
 
 
 def rebuild_pe_ffs_body(orig_body: bytes, new_pe: bytes) -> bytes:
-    """Rebuild an FFS body (LZMA-compressed or uncompressed) replacing its PE32 section."""
-    secs = ac.parse_sections(orig_body)
-    lz_items = [s for s in secs if isinstance(s[0], int) and s[0] == 0x02 and s[1][:16] == ac.GUID_LZMA]
-    if lz_items:
-        inner = []
-        after_lz = False
-        orig_lzhdr = None
-        orig_pl = None
-        for item in secs:
-            if item[0] == 0x02 and item[1][:16] == ac.GUID_LZMA:
-                after_lz = True
-                orig_lzhdr = bytearray(item[1][:20])
-                doff = struct.unpack_from("<H", item[1], 16)[0]
-                orig_pl = item[1][doff - 4 :]
+    """Rebuild an FFS body (LZMA-compressed or uncompressed) replacing its PE32 section while preserving ALL outer sections (e.g. 0x13 DXE_DEPEX)."""
+    return cr.rebuild_ppm_body_with_pe(orig_body, new_pe)
+
+
+def restore_missing_outer_depex(buf: bytearray, bak8: bytes) -> list[str]:
+    """Restore any outer 0x13 (DXE_DEPEX) section present in bak8 that was dropped from cur8."""
+    bak_depex: dict[bytes, bytes] = {}
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bak8):
+        fv_sub = bak8[fv_s : fv_s + fv_l]
+        for fpos, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if ft == 0xF0:
                 continue
-            if after_lz and isinstance(item[0], int):
-                st, sd = item
-                inner.append((st, new_pe if st in (0x10, 0x12) else sd))
-        if not any(st in (0x10, 0x12) for st, _ in inner):
-            raise ValueError("PE32 not found inside LZMA FFS")
-        inner_stream = cr.build_sections(inner)
-        comp = cr.lzma_compress_efi_with_hdr(inner_stream, orig_pl)
-        attr_val = struct.unpack_from("<H", orig_lzhdr, 18)[0] | 0x01
-        struct.pack_into("<H", orig_lzhdr, 18, attr_val)
-        return cr.build_sections([(0x02, bytes(orig_lzhdr) + comp)])
-    direct = [(st, new_pe if st in (0x10, 0x12) else sd) for st, sd in secs if isinstance(st, int)]
-    return cr.build_sections(direct)
+            osecs = cr.parse_outer_sections(fb)
+            for st, sd in osecs:
+                if st == 0x13:
+                    bak_depex[fg] = sd
+                    break
+
+    restored: list[str] = []
+    # Collect targets first so replace_or_relocate_ffs doesn't mutate while iterating
+    to_fix: list[tuple[bytes, int, int, bytes, bytes]] = []
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bytes(buf)):
+        fv_sub = bytes(buf[fv_s : fv_s + fv_l])
+        for fpos, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if ft == 0xF0 or fg not in bak_depex:
+                continue
+            osecs = cr.parse_outer_sections(fb)
+            if not any(st == 0x13 for st, _ in osecs):
+                to_fix.append((fg, ft, fv_sub[fpos + 0x13], fb, bak_depex[fg]))
+
+    for fg, ft, attr, fb, depex_data in to_fix:
+        osecs = cr.parse_outer_sections(fb)
+        new_body = cr.build_sections([(0x13, depex_data)] + osecs)
+        new_ffs = cr.build_ffs(fg, ft, attr, new_body, state=0xF8)
+        cr.replace_or_relocate_ffs(buf, fg, new_ffs)
+        gshort = str(uuid.UUID(bytes_le=fg)).upper()[:8]
+        restored.append(f"RestoreDEPEX({gshort})")
+    return restored
+
+
+def check_outer_depex_preserved(bak8: bytes, post8: bytes) -> list[str]:
+    """Verify every FFS with outer 0x13 DXE_DEPEX in bak8 still has exact outer 0x13 in post8."""
+    bak_depex: dict[bytes, bytes] = {}
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bak8):
+        fv_sub = bak8[fv_s : fv_s + fv_l]
+        for fpos, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if ft == 0xF0:
+                continue
+            for st, sd in cr.parse_outer_sections(fb):
+                if st == 0x13:
+                    bak_depex[fg] = sd
+                    break
+
+    issues: list[str] = []
+    for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(post8):
+        fv_sub = post8[fv_s : fv_s + fv_l]
+        for fpos, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+            if ft == 0xF0 or fg not in bak_depex:
+                continue
+            cur_depex = next((sd for st, sd in cr.parse_outer_sections(fb) if st == 0x13), None)
+            if cur_depex != bak_depex[fg]:
+                gstr = str(uuid.UUID(bytes_le=fg)).upper()
+                issues.append(f"Missing/mismatched outer DXE_DEPEX on {gstr}")
+    return issues
 
 
 def find_ffs_raw(buf: bytes, guid_le: bytes) -> tuple[int, int, int, bytes] | None:
@@ -872,6 +909,9 @@ def main() -> int:
                     cr.replace_or_relocate_ffs(buf, G_BRAND_LE, new_ffs)
                     changes.append(f"Brand({v51_brand['brand_tag']})")
 
+                # 7.5 Restore any outer 0x13 DXE_DEPEX dropped by earlier rebuilds
+                changes.extend(restore_missing_outer_depex(buf, bak8))
+
                 # 8. $SPF integrity, NVRAM active tail sync, and FV PAD/alignment normalization
                 cur_mods_mid, _ = ac.extract_modules(bytes(buf))
                 changes.extend(cr.fix_spf_in_rom(buf, bak8, cur_mods_mid, baks))
@@ -881,6 +921,9 @@ def main() -> int:
                 # 9. Full in-memory validation BEFORE touching disk
                 post_bytes = bytes(buf)
                 assert len(post_bytes) == 0x800000
+                depex_errs = check_outer_depex_preserved(bak8, post_bytes)
+                if depex_errs:
+                    raise AssertionError(f"Post DEPEX check failed on {path8}: {depex_errs}")
                 fit_ok, fit_msg = ac.check_fit_and_ucode(post_bytes)
                 if not fit_ok:
                     raise AssertionError(f"FIT check failed on {path8}: {fit_msg}")

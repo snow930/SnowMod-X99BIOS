@@ -130,9 +130,9 @@ Koenao-X99-EV3/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` bytes (`16MB`) | Stock `ZX-99EV3 V1.51` 16MB base image backup (`A9EV3403`) | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `69c7761fa319a6f47a2739e2099eea19` | `d2123de1f3ec2e967c981fef2441795b0d569f725afb8b77d7ec52ae82942dea` |
-| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `a4fb35b8cfbb1c10ded693191f155048` | `47c714e1af1402006ff5d4d8eaebcc33eff5c00036eeec4e4895f00197bb8a33` |
-| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `5aa097efbd2c7e115f75966f70180f3e` | `78cd18547b4648301aba7d979b637a185dc43db557f69d4e95d9b9793f101f17` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `5c47c0feffcfd77ab98aa2cc84621d4c` | `74555aff663a93099d0a47e7ca18e691cb1607afe038c6cb2d71d45c5b00426f` |
+| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `20f1b93ec532b58c96c8c742b86845c6` | `ac7b4aa9a22245a1b761b7d82d24b34a0b06e97c3599e5753f76c574926e17bd` |
+| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `c1b6e3383c6b70cfe959b5994d478f67` | `6b968b1343757640bae5c844caff10c7c66cd43d566fea1607123edb63555dbc` |
+| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `18d22cdf3714cc4e431438ea19886afa` | `d288873c719bfab6e86df71aa61ee6ef0ab06716d7e6a923807589a0da3c291c` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `2a0d695d7bf3f371f0d80c97307daef2` | `44f84451ea13d0b2831891fcd822048d5433d545c60f966b43f93ee4be9a3000` |
 
 </details>

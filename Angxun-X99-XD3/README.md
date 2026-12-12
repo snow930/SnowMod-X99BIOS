@@ -151,10 +151,10 @@ Angxun-X99-XD3/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `282a80852b10dc60f98adae1d995fc6a` | `beb875c1acf2834e03b4a66a38e6b87df4032815e2486b9cad76074fbaf58d75` |
-| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `f8e0268be686a30e3de195c584bfdcc8` | `7eb95d8dbccd51f3511070bcbee024d0f695919d8439dc5014ad58db403ffd18` |
-| **`XD3ZH.ROM`** | 16,777,216 | `4c459a8e7e04ea1b2df182018a7ee105` | `b8fa593efd8e9ba282421c9bdc0993944d04357dd11b24d40073985fb88fa5c5` |
-| **`XD3ZH_DEF.ROM`** | 16,777,216 | `10c63a4460be62f7f860c64827f5742a` | `f70c00d3de07474d0ee5dba778a13b929db0e3f25e1efd8c916195d228cd0c05` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `cdad1cd4d6a9d2014c4fdaafb1ce86df` | `6c03b1556f18dab773e49a90cde554528ee31cc8b0c0c0a79e6ac0b61c6e84b9` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `d4dff5d34b97dd3076d33a05c5674c7b` | `45d989009e8ded8171bc29ded13da6d0ab844e03543a3ceef865863787bb9062` |
+| **`XD3ZH.ROM`** | 16,777,216 | `4f56db8d2c127fb83ca35a074f8440c1` | `f142e3d41c783b5abb18ace9468785064baf93719356a9622129361927caddac` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `ee0bf957e7ae3de0915ac9af504fe558` | `8bd616a71a03ff62ce5d5a0269fcc42924873d7e37b02269f1a8fe9ac1336934` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

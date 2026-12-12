@@ -82,7 +82,7 @@
 基于梅捷 **SOYO SY-X99E-D3** 原厂 16 MB 固件 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin)（`$FID = X9P31003`，2025-03-26，SMBIOS Type 2 保留原厂 `SOYO / X99E-D3`）深度定制。已完成全部 FV/FFS 校验和、224 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验、`audit-ffs` 与 `capstone` 反汇编审计。
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS / Logo）**
-   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05`）；
+   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `ed834428b83787ed16ba1f7fb4e36246fa6ba873e77d94969a9482b6954ed533`）；
    - `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1920×1080 8bpp` 线性灰度 SnowMod Logo；
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`）、Type 1（`SY-X99E-D3 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-X99ED3-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`SOYO / X99E-D3`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -127,10 +127,10 @@ Soyo-X99E-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6512f45e9427f086e3f5b5639798fe33` | `d1cf999411163d46e0ea98c620b014d80504563b54c016a3fe396b200f52cdb6` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `13de80a6e4b362295b0372a4f1c7a74c` | `4e7994a21f69400b5766f2da434bcd16efc067cedda82045cd11f93674b0c893` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c4b0e092bd2c60a45187bac74b2221b0` | `5cf8e36f6f6b9b7046ea892e92969a5231b3ff05f8bd76c969135842f28da9eb` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3e2e8113fb4640cf4125039eedf99610` | `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `ba75809c7a77a5cc703f8aef743fb58b` | `b35c7d43f0d3116584ad1ebf886236f461758ec98a00c3e33f861162e5ad1ebf` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d0ab908f0ff10245ca0deffbe314c3ef` | `6e9f3311380e9d9192a093eb328ef2a64762c0fd01e1cc11d073146be1152d56` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a2c695e3b0d64629507564d1f201d48a` | `4714dfda07b84ba3f8322135babdd6ee910e53c70f0b8d812f4e9e5f51916d19` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9a2ccdad9385150b5f75821f36160ee5` | `33120cd07ad8f1ddb4efab904ef990851b28d700602531206702ae0be55c5912` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

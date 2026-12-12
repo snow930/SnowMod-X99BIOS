@@ -158,7 +158,6 @@ DUAL_SOCKET_BOARDS = {
     "Angxun-X99-DD41-V1.0",
     "Huananzhi-X99-F8D-V2.0",
     "Jingsha-X99-8D3",
-    "Jingsha-X99-D8I-PLUS",
     "Jingyue-X99-8D3-2.5G",
 }
 
@@ -582,6 +581,27 @@ def cmd_verify_all(_args: argparse.Namespace) -> int:
             errs.append(f"DXE {it['label']}: {it['issues']}")
         if not loc_res["passed"]:
             errs.extend(f"Localize: {x}" for x in loc_res["issues"])
+
+        # Verify no outer 0x13 (DXE_DEPEX) section present in bak was dropped
+        bak_bytes = bak_path.read_bytes()
+        bak8 = bak_bytes[0x800000:] if len(bak_bytes) == 0x1000000 else bak_bytes
+        cur8 = p8m.read_bytes()
+        bak_depex: dict[bytes, bytes] = {}
+        for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(bak8):
+            fv_sub = bak8[fv_s : fv_s + fv_l]
+            for _, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+                if ft != 0xF0:
+                    for st, sd in cr.parse_outer_sections(fb):
+                        if st == 0x13:
+                            bak_depex[fg] = sd
+                            break
+        for fv_s, fv_l, fv_hl, _ in ac.parse_fvs(cur8):
+            fv_sub = cur8[fv_s : fv_s + fv_l]
+            for _, fg, ft, fb in ac.iter_ffs(fv_sub, fv_hl):
+                if ft != 0xF0 and fg in bak_depex:
+                    cur_depex = next((sd for st, sd in cr.parse_outer_sections(fb) if st == 0x13), None)
+                    if cur_depex != bak_depex[fg]:
+                        errs.append(f"Missing/mismatched outer DXE_DEPEX on {uuid.UUID(bytes_le=fg)}")
 
         if entry["fid"] != r_ver["fid"]:
             errs.append(f"Manifest FID mismatch: {entry['fid']} != {r_ver['fid']}")

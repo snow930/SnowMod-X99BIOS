@@ -136,10 +136,10 @@ Juxieshi-F-X9D-D4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`FX9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `b7805b4b6334e992269d3c1187124ab1` | `2641a75197c73c6f123571978ef9422faf146888819347b36ca0d4b0a0054848` |
-| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `99b9c800a9336e795e4ff4bd780cb441` | `daad36b8d5ea007b16fc6d5b2bc9b8caf7d450bbead8ea2808e33ee10cd1e47b` |
-| **`FX9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `526d5c6caeb84beab0c4b54f4a748fe5` | `4d5bc2d22f70fdfb5e60cfa1aaeca22ad3501e15ebd19554cfd1c43114498d61` |
-| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `9f8eb505042a0d79c52f3b794b149dc0` | `d729f1b5b650af3f2b04516c40e13bf113cc31bba03e35d09089bf3c932c3a6e` |
+| **`FX9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `8ada9c23a5267a7b4e8cee6a1d3bccb9` | `c63678897a2c7c59162f512ace1a689c11010213e6168c09cac55ae6e73e0193` |
+| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `84a88f8499a12f5d89abb6946eb729f9` | `6989b57c496e289bb923149e36ad2f54973e4477783f646fb339a98fe24890ce` |
+| **`FX9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `0f8edc3f880ce5bc2532bad18b6e9a47` | `d21283b650c420590ad80fc6acc93c1500bcac6c87dcc9b5e15a9a09c63c033e` |
+| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `fade56746cd28eebfb7141a4173c1b2f` | `3bfaa4805a8a47d0bda5b13b0f9550d2bb55714e05fe42c23aa0cb600003f588` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216` | Stock 16MB base image (`FX9D1001`, 2026-06-02) | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
 
 </details>

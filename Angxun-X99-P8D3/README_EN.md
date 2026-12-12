@@ -135,10 +135,10 @@ Angxun-X99-P8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c7758c052f3a070ca7c8a42cde3c19e1` | `65d573a99c06884771dcfd928367d840db1ae22c95cea478430534ace472da44` |
-| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `794107916a63fa6bf6ed09766c163f56` | `d2571b909ea16bfe3602a6e2bd79666b66463eeeea08482470e25dcac6cc9f77` |
-| **`P8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `9cff989827347218a4436b1ab1f82cf4` | `c9eeb1e2510b09aec6aa7d46e5258d042aae4d76bc8f428cfd0da50cb69c23cb` |
-| **`P8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `498dee738bad6a123509b43c4e561859` | `2d6e6158a773652ac2fd07f76b9c866f929739250fdc758534f172da217faf57` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `b31b7905ea000e93b520ce1509aa1717` | `4cc66af2706643eb69ee175bedc91b23b2bf2eacb67f4244970c9730ff144b65` |
+| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `3b7336872060243762679cf76a38b25c` | `16fe6a057008561e0268fa030fae6c0ea854721d2b024bc6c953b443a64d04ff` |
+| **`P8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `b9cb2a9ddb723905f5830c79639d55e1` | `934398c936f5760fc100f92537fdb7e56d83ab83f5e73b4098c270a4683f29c6` |
+| **`P8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `f7c1868d3383726f82da191f7b15dc51` | `aace6bd403a526266fb8d1d161cefa23c7d4c59b36fe21c5e91a7399deba8659` |
 | [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | Factory 16MB base dump | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

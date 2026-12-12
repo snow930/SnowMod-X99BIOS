@@ -149,10 +149,10 @@ Huananzhi-X99-T8-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `45837752f5e70f75c6e0f9996e4a5dd5` | `c075805c031dc0d3f6de92f6620613a9b2304ee519b32089aaf6c4ac13e217cd` |
-| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `b4b54978700c215eee3eeafcff2f08bf` | `d3e4a806411f6d1e6315b937b87f842a2a78ae8a510a344bc6b9c5f853e754d9` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `7138a1b583df6bfa8eedc3554f117895` | `c1d2af9c72903bab017daaaf4e0bff6278ec9ed81b94387df4f3cbce0ea91958` |
-| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `6c7706871d4076e1683c5a5ed5c78f6b` | `b9085ab78818ecec76340e4f3c63bf9e471eaf289c1920143785bdd0c4efe41c` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `254d3ef83f6d5ace42a9e4bbaec9679d` | `880f78588f6ee8fcbae6959eab92a2c43c80282e834f32c763f1edc50d7f870a` |
+| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `817ec082662d2236d6e8de0ce73abc6b` | `23cde74c2b9799cb5f6279dc8d3c4d5e7029ceee3ffad741eb3cbcbc8ead3b23` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `01042ebccbd71de00b23714d195c1ade` | `fa85b2214726a0e1627335df28c0d3f2b83dfa152bc89b4c740a91ea4cf52f85` |
+| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `72729a3d98b15b598f988c765502fe30` | `ef50b5d60bfd29e2fa7b72baf7947b6fe887d3584c84b080a08e78b8f00f1c4b` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

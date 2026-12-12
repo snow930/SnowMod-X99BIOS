@@ -378,31 +378,52 @@ def lzma_compress_efi_with_hdr(inner_stream: bytes, orig_lzma_pl: bytes | None =
     return out
 
 
+def parse_outer_sections(body: bytes) -> list[tuple[int, bytes]]:
+    """Parse ONLY top-level (non-recursive) EFI sections of an FFS body."""
+    out: list[tuple[int, bytes]] = []
+    pos = 0
+    n = len(body)
+    while pos + 4 <= n:
+        sz = int.from_bytes(body[pos : pos + 3], "little")
+        st = body[pos + 3]
+        if sz == 0xFFFFFF and pos + 8 <= n:
+            sz = struct.unpack_from("<I", body, pos + 4)[0]
+            hdr_len = 8
+        else:
+            hdr_len = 4
+        if sz < hdr_len or pos + sz > n:
+            break
+        out.append((st, body[pos + hdr_len : pos + sz]))
+        pos = (pos + sz + 3) & ~3
+    return out
+
+
 def rebuild_ppm_body_with_pe(orig_body: bytes, new_pe: bytes) -> bytes:
-    secs = ac.parse_sections(orig_body)
-    direct = [(st, sd) for st, sd in secs if isinstance(st, int) and st != 0x02]
-    lzma_sec = [s for s in secs if isinstance(s[0], int) and s[0] == 0x02 and s[1][:16] == ac.GUID_LZMA]
-    if lzma_sec:
-        # Decompressed sections followed lzma_sec in parse_sections output
-        inner = []
-        after_lzma = False
-        for item in secs:
-            if item[0] == 0x02 and item[1][:16] == ac.GUID_LZMA:
-                after_lzma = True
-                orig_lzma_hdr = item[1][:20]  # GUID(16) + DataOffset(2) + Attr(2)
-                continue
-            if after_lzma and isinstance(item[0], int):
-                st, sd = item
-                inner.append((st, new_pe if st in (0x10, 0x12) else sd))
-        if not any(st in (0x10, 0x12) for st, _ in inner):
-            raise ValueError("PE32 not found inside PpmInitialize LZMA stream")
-        inner_stream = build_sections(inner)
-        # Preserve ALONE format with explicit uncompressed size for EDK2 LzmaDecompress compatibility
-        props_and_body = lzma.compress(inner_stream, format=lzma.FORMAT_ALONE, preset=9)
-        comp = props_and_body[:5] + struct.pack("<Q", len(inner_stream)) + props_and_body[13:]
-        outer = build_sections([(0x02, orig_lzma_hdr + comp)])
-        return outer
-    new_secs = [(st, new_pe if st in (0x10, 0x12) else sd) for st, sd in direct]
+    outer_secs = parse_outer_sections(orig_body)
+    has_lzma = any(st == 0x02 and sd[:16] == ac.GUID_LZMA for st, sd in outer_secs)
+    if has_lzma:
+        rebuilt_outer: list[tuple[int, bytes]] = []
+        replaced = False
+        for st, sd in outer_secs:
+            if st == 0x02 and sd[:16] == ac.GUID_LZMA and not replaced:
+                orig_lzma_hdr = bytearray(sd[:20])
+                doff = struct.unpack_from("<H", sd, 16)[0]
+                orig_pl = sd[doff - 4 :]
+                dec = ac.lzma_decompress_efi(orig_pl)
+                inner_outer = parse_outer_sections(dec)
+                inner = [(ist, new_pe if ist in (0x10, 0x12) else isd) for ist, isd in inner_outer]
+                if not any(ist in (0x10, 0x12) for ist, _ in inner):
+                    raise ValueError("PE32 not found inside PpmInitialize LZMA stream")
+                inner_stream = build_sections(inner)
+                comp = lzma_compress_efi_with_hdr(inner_stream, orig_pl)
+                attr_val = struct.unpack_from("<H", orig_lzma_hdr, 18)[0] | 0x01
+                struct.pack_into("<H", orig_lzma_hdr, 18, attr_val)
+                rebuilt_outer.append((0x02, bytes(orig_lzma_hdr) + comp))
+                replaced = True
+            else:
+                rebuilt_outer.append((st, sd))
+        return build_sections(rebuilt_outer)
+    new_secs = [(st, new_pe if st in (0x10, 0x12) else sd) for st, sd in outer_secs]
     return build_sections(new_secs)
 
 
@@ -413,14 +434,22 @@ def replace_or_relocate_ffs(buf: bytearray, target_guid: bytes, new_ffs: bytes) 
         found_pos = None
         found_sz = 0
         last_end = fv_hl
-        for pos, guid, ftype, body in ac.iter_ffs(fv_sub, fv_hl):
-            sz = 24 + len(body)
-            aligned_end = (pos + sz + 7) & ~7
+        scan_p = fv_hl
+        while scan_p + 24 <= fv_l:
+            scan_p = (scan_p + 7) & ~7
+            if scan_p + 24 > fv_l or fv_sub[scan_p : scan_p + 24] == b"\xff" * 24:
+                break
+            fg = fv_sub[scan_p : scan_p + 16]
+            fsz = struct.unpack("<I", fv_sub[scan_p + 0x14 : scan_p + 0x17] + b"\x00")[0]
+            if fsz < 24 or scan_p + fsz > fv_l:
+                break
+            aligned_end = (scan_p + fsz + 7) & ~7
             if aligned_end > last_end:
                 last_end = aligned_end
-            if guid == target_guid:
-                found_pos = pos
-                found_sz = sz
+            if fg == target_guid:
+                found_pos = scan_p
+                found_sz = fsz
+            scan_p += fsz
         if found_pos is None:
             continue
 

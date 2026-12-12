@@ -326,6 +326,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -593,6 +603,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -718,6 +738,16 @@
             "offset": "0x74",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -982,6 +1012,16 @@
             "offset": "0x74",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -1109,6 +1149,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -1372,6 +1422,16 @@
             "offset": "0x4A",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -1494,6 +1554,16 @@
             "offset": "0x74",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -1758,6 +1828,16 @@
             "offset": "0x74",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -2022,6 +2102,16 @@
             "offset": "0x4A",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -2297,6 +2387,16 @@
             "offset": "0x4A",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -2569,6 +2669,21 @@
             "offset": "0x6E",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x74",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x75",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x76",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -2704,6 +2819,16 @@
             "offset": "0x4A",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -2714,12 +2839,14 @@
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",
-        "removed": [],
+        "removed": [
+          "0x69D93103:0xF366F4BE",
+          "0xFFFFFFFF:0xFFFFFFFF"
+        ],
         "kept": [
           "0x306F1:0x80000013",
           "0x406F0:0x14",
-          "0x69D93103:0xF366F4BE",
-          "0xFFFFFFFF:0xFFFFFFFF"
+          "0x406F1:0xB000038"
         ],
         "has_mpdt": true
       },
@@ -2982,6 +3109,11 @@
             "sweetspot": 0
           },
           {
+            "offset": "0x6A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
             "offset": "0x6C",
             "stock": 0,
             "sweetspot": 1
@@ -3065,7 +3197,7 @@
         ]
       },
       "flash_script_prefix": "D8I",
-      "sockets": 2,
+      "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
         "diag_tag": "D8iA134Dig",
@@ -3111,6 +3243,11 @@
             "offset": "0x48",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -3147,7 +3284,7 @@
         "fid": "X99-D007",
         "shared_fid_siblings": [],
         "expected_memory": "ANY",
-        "expected_sockets": 2,
+        "expected_sockets": 1,
         "expected_product_regex": "X99",
         "danger_product_regex": "",
         "danger_version_regex": "",
@@ -3381,6 +3518,16 @@
             "offset": "0x60",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x66",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x67",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -3509,6 +3656,16 @@
             "offset": "0x48",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x4E",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -3637,6 +3794,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -4023,6 +4190,16 @@
             "offset": "0x73",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x79",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -4146,6 +4323,16 @@
             "offset": "0x73",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x79",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -4409,6 +4596,16 @@
             "offset": "0x74",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7A",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -4809,6 +5006,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -4933,6 +5140,16 @@
             "offset": "0x75",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -5060,6 +5277,16 @@
             "offset": "0x48",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x4E",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },
@@ -5610,6 +5837,21 @@
             "offset": "0x48",
             "stock": 1,
             "sweetspot": 0
+          },
+          {
+            "offset": "0x4F",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
           }
         ]
       },

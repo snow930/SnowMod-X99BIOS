@@ -48,6 +48,9 @@ def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]])
     names = sorted(files.keys(), key=len, reverse=True)
 
     for idx, line in enumerate(lines):
+        # Skip prose lines specifically documenting the first 8MB [:0x800000] IFD/ME slice hash
+        if "[:0x800000]" in line:
+            continue
         # Match markdown table rows or bullet lines referencing one of the tracked binaries
         matched_name = None
         for name in names:

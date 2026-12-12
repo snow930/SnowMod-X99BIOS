@@ -60,7 +60,7 @@ jobs:
           package_and_upload "X99-8D3-2.5G" "Jingyue-X99-8D3-2.5G" "X99-8D3-2.5G-flash-kit.zip"
           package_and_upload "X99-EV3-V1.23" "Koenao-X99-EV3-V1.23" "X99-EV3-V1.23-flash-kit.zip"
           package_and_upload "X99-EV3-V1.51" "Koenao-X99-EV3" "X99-EV3-flash-kit.zip"
-          package_and_upload "X99-TI-D3-PLUS" "Jingyue-X99-TI-D3-PLUS" "X99-TI-D3-PLUS-flash-kit.zip"
+          package_and_upload "X99-TI-D3-PLUS" "Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS" "X99-TI-D3-PLUS-flash-kit.zip"
           package_and_upload "X99M-GAMING-D3-ARGB" "Jingyue-X99M-GAMING-D3-ARGB" "X99M-GAMING-D3-ARGB-flash-kit.zip"
           package_and_upload "X99-P8D3" "Angxun-X99-P8D3" "X99-P8D3-flash-kit.zip"
           package_and_upload "X99-BD3" "Huananzhi-X99-BD3" "X99-BD3-flash-kit.zip"

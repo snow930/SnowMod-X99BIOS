@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压必看：`偏移符号`（Prefix）必须选择 `[-]`（负压）！** 保持默认或错选 `[+]` 不会产生降压效果，调节 `Core` 或 `CLR` 电压偏移时请务必确认符号为 `[-]`。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路与核验
 - **Windows 11 用户**：右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)，按 `Y` 启用微软签名级微码旁路（防止系统更新把 Haswell-EP `0x306F2` 微码热加载回来导致鸡血失效；**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - **ReBAR 说明**：本版使用原生 `PciBus` Resizable BAR，**无需再运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
@@ -129,12 +132,12 @@ Jingyue-X99-8D3-2.5G/
 
 | 文件 | 大小（字节） | MD5 | SHA-256 | 说明 |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `8c02ff382ecefca61b89125fb331f387` | `fdf8556416388f8735e99b1f0ef330f9810076b78cc79da657db86e8dcf385bf` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `24f3cb563088c9e5b5f6fba42f01f8f0` | `70d220585e8ebfbbffa8652dcba9e9fe70fbe97b0c20f4920db6db6be030d52b` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `33ba2bb8b566fecff0e66690e7a43740` | `1de13a26bb8e035bd495d8416734233f6eb07b8b63263f45e4b05c2c46226bf0` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `17d49c7bb3f66847723473eb307209ba` | `b3826304381cac7bd4270ae34bf42ff36a062f3ca00a68aaacb3623f39d6d67c` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `2f50fcf3ab88fefab138f16ffe42d803` | `d7e95f98f6522516911daca733d800a0dc54c4fb80dd296f75fac986ad9120e8` | 完整 16 MB 魔改镜像（编程器 / DOS 全片刷写） |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `9203cf1912de19548834142c83e6061d` | `df81f21a0c7b397cfd649791d0477555e20137c0a0c33623ff16499cfda4425f` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `100aeb65e77d8a1ea2c81074d113b1e3` | `bb78025ce8bd4ea63abb2233923bb4089acb61549e8d2c076574886a86a009c3` | 后 8 MB 纯 BIOS 区域镜像（Windows 下推荐 `-bios`） |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `03d381ae86f3b8124e29e80e3c32eb00` | `29bf66c4d68976726fc2cbe348f00c654c814ed86557f2b333271ef28e41abe3` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | 精粤原厂 `J9984301`（2024-09-20）备份镜像 |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `3c7b10ffc20e63474af293d773f1a081` | `fb5974ca28a040e45f5e3e72b33182a411e5f14c275ae4b182fa58b10034926b` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `cb420272d386326da7f0cf6fa78aac78` | `fe1c57ecd286b4ef04e05b313d24d1beeb5ac4a58db44cfc700258cd0544dfc7` | 双路 Socket 1 同步驱动（PE 校验和 `0x0000708D`） |
 
 **配套脚本与工具说明**：
 - [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `BACKUP_BIOS_PRE_8D3.BIN`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。

@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -137,10 +140,10 @@ Jingsha-X99-V1.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `0bebce0b30bd5358c1dafbb7f8ad710f` | `dd30fdbdc7d6f4f1b76d2df7f9762fa7f862fc38dee1b4f93e94b57df4e513e0` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `98b285d00ca9c7ae1b9001e19f6590e7` | `2ff064f6b50d4ddea25bd41accef044c4a7ae91e60985c3f2cc464ce9e5a3a07` |
-| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9ca83cb94521e534e62153d9bb5b07be` | `a2f76f110ec55b50eb1463b8b89c821f662b04ed9c21dbaf56da7b020ab2c4b6` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1d1e4d6d4149f9a9a5f444d3589e7ea3` | `1bfe8a9ec08d51ca35f8169ff4de3d6460430a54a02866cde8a33aa680d3e29b` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3e6785ac1776380c57a6b0089282411e` | `4dd1c42c45bbd8ebaff7e0d2fa6fa2f920cf9930ecd5dec5e3fa2e160ced6480` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `94cdf4d05da955ddd4be414231bb92ef` | `f47edf4f7c303e0329dcf530d513b73224240c8046763cddb0dc02b2de85039a` |
+| **`JSV10ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `da7cd43c4707a12714ed82c648cc9cf8` | `ce19a6daa42929053b4c6a93773963eb033a2e9c5669bf8694939736cc34a4f5` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f8b71857be6b18be9ce382b1fe84d9e0` | `92891772768b2e2992bc9fd4a4c5bfadfd1b9fbb7d3c767981a7404fda00d6f4` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | 原厂 16MB 底包（`KLX99018`，2023-04-21） | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

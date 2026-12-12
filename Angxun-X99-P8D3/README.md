@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `919` 字形 `SimSun 16px` 点阵字库，经校验 0 缺字、0 空白点阵、0 术语黑名单命中。
-- **E5 v3 全核鸡血 + IA/CLR/SA 三路负压 + 功耗墙解耦**：内置 `A134C001` v5 全动态引擎，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并同步 PCU CSR 与 `PpmInitialize` 解耦（默认兜底 `220W/250W`，上限 `300W/350W`）；插 E5 v4 自动保留调压并跳过倍频解锁。
+- **E5 v3 全核鸡血 + IA/CLR/SA 三路负压 + 功耗墙解耦**：内置 `A134C001` v5 全动态引擎，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并同步 PCU CSR 与 `PpmInitialize` 解耦（默认兜底 `205W/230W`，上限 `300W/350W`）；插 E5 v4 自动保留调压并跳过倍频解锁。
 - **原厂原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR 并完成重定位适配，默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，无需运行 `ReBarState.exe` 与 `ReBarDxe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频菜单（原厂已开放内存时序）；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -55,6 +55,9 @@
 > [!WARNING]
 > 调节电压时，**`偏移符号` 必须选 `[-]`**！填 `[+]` 无效（驱动只处理负压，正压会被直接忽略）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
@@ -95,7 +98,7 @@
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**：
    - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset = 0x1644`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset = 0x167F`）注入 `A134C001` v5 驱动（`DEPEX = VariableWriteArch AND CpuCsrAccess`）；
    - 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写入 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压，带 `RUN_BUSY` 轮询与 `DL == 0` 校验）；
-   - `MSR 0x610` 采用 `IFR 用户优先 + 220W/250W 兜底 + 300W/350W 钳位`（禁设 `bit 63` Lock），并同步 RMW 写入 Uncore PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock），同时对 `PpmInitialize (3FFCAE95)` 实施 3 处字节补丁解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 阶段 `0x0A0040EC[31]` 无条件锁死（注：零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片内部 145W 熔丝上限约束）。
+   - `MSR 0x610` 采用 `IFR 用户优先 + 205W/230W 兜底 + 300W/350W 钳位`（禁设 `bit 63` Lock），并同步 RMW 写入 Uncore PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock），同时对 `PpmInitialize (3FFCAE95)` 实施 3 处字节补丁解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 阶段 `0x0A0040EC[31]` 无条件锁死（注：零售 `E5-2696 v3` 等 `MSR 0xCE[29] == 0` 的 CPU 长时功耗仍受芯片内部 145W 熔丝上限约束）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**：
    - 解除 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)` 与 `XE Ratio Limit (0x0381)` 的隐藏限制；本板原厂已直接开放 `Memory Timings & Voltage Override (0x0081)`，保持原生可达（`$SPF` 仅同步 16 项默认值，无需指针平移）。
 5. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插，保留 `MPDT`）**：
@@ -132,10 +135,10 @@ Angxun-X99-P8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e371bcab8a82daf27fc0fd7070914fbe` | `6bf7b560ce4f205ab96189bfe5b2f262cd1a017009cdca65838cdd1dfc2b002b` |
-| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9567ee82b45d64ee626c9726afb241cf` | `c1d1c76d3de0add48b3a62619b42556ddf9d7d3b7f86dc339774523ba88900be` |
-| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4bf54b99f83438f5ad32c087011d733d` | `e8c09e0a4ab9f374932188d2649829396f76f80bf3c8549d5a7e6d02ff1e0f42` |
-| **`P8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `372b90a821d9f15778df0f520ae5a9cb` | `6f18ac7c73ae8ee034023b454bc744959d1f7566c039801480cfda240cb57571` |
+| **`P8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c7758c052f3a070ca7c8a42cde3c19e1` | `65d573a99c06884771dcfd928367d840db1ae22c95cea478430534ace472da44` |
+| **`P8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `794107916a63fa6bf6ed09766c163f56` | `d2571b909ea16bfe3602a6e2bd79666b66463eeeea08482470e25dcac6cc9f77` |
+| **`P8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9cff989827347218a4436b1ab1f82cf4` | `c9eeb1e2510b09aec6aa7d46e5258d042aae4d76bc8f428cfd0da50cb69c23cb` |
+| **`P8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `498dee738bad6a123509b43c4e561859` | `2d6e6158a773652ac2fd07f76b9c866f929739250fdc758534f172da217faf57` |
 | [`bak/XP8D3005.bin`](bak/XP8D3005.bin) | `16,777,216` | 原厂 16MB 底包 | `f666507631f119714137c350bc4424aa` | `7c9a455b1d6bfa08dc1916165cc41c512c2bf8dc9ad144f584f3bdf751fe978f` |
 
 </details>

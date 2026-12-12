@@ -56,6 +56,9 @@ Deeply customized based on the official HUANANZHI `X99-AD3 V3.0` package [`X99AD
 > [!WARNING]
 > **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5 undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop).
@@ -134,10 +137,10 @@ Huananzhi-X99-AD3-V3.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3V3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `201f17a7407034508c72c6a420273933` | `e463f102a547431e5a8d85bf0ba960645b1d7f8fadce275dc1bf02d131cdcbc8` |
-| **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `6806a2b24ef943efe86a8e410dea2c48` | `18a91f67b261891d3d919097c73151e6e6fd1f312c904b136301ba11de8f4d69` |
-| **`AD3V3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `99a55bc26441a46e0608b2b9bf10ae8c` | `582bef9e361caae26963dc7b9410b9ddb13542ec38557bd3d1388c7c01495098` |
-| **`AD3V3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `7b43648a3759a096da0ef2a7d0811e71` | `232889edff9681e4f31cbd0f51287d2df9d2d460b2f4e721bbbd38b5e73f8213` |
+| **`AD3V3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `7d368e54a485ca4b81e390eee45eb1cc` | `07e5d03e3716110205340fd6af1343c27a7e1d2bdb47cdb772c4db1bcc58bd62` |
+| **`AD3V3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `8052f383071b85266f747df9e0721c51` | `20dac572509a458e103de9b7eff286807a3fe564268eba001cf5b89d476e20b5` |
+| **`AD3V3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `a96adf26c298fafa9a73848677a5d982` | `325e583d4b472ff4303697ea6e7a51b84573955df1641c41a924197eb6c0a08c` |
+| **`AD3V3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `e1e94216b352cbf4b1284095c28b0b02` | `c31215bd57bf9252ecba700373a15d5477612872b840f3b5a6f1e6e26be2d95b` |
 | [`bak/X9AD3010.bin`](bak/X9AD3010.bin) | `16,777,216` | Stock 16MB base image (`X9AD3010`, 2023-11-21) | `92adbf404dbac9c9749d88d46113edf8` | `a910fe0489791385fe4f84d50bf1905473dfc8db7567498d371c32371e1406f0` |
 
 </details>

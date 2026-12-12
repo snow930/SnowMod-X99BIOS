@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -136,10 +139,10 @@ Jingyue-X99M-H-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MHD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5ef4f990d66a67ba6277b670ffc8e61a` | `9495ddc156984c884a08108925689a0a658927cda302106f89191c580c1f4574` |
-| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5b8ac6a73c5f95305aa773d03774e590` | `327a0fc398d7c2f5a1ad63e6c00b82d0b5a09fd00526da3324986cf90ab23a66` |
-| **`MHD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4b89b47bf001968b4af80d00ad133f5f` | `ec75f855f2b741c628459784ec3c521a4a8c968f3e7c4612571cf206dda363f8` |
-| **`MHD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `da1c9eb87dce3fb9d763ddc313d7e067` | `5db36b1e6aa44333de3a3c617502be94ae1515828b812fe2c728695ab4fec85c` |
+| **`MHD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6e2599cebdfe1f52dd5fa8c6ce063bac` | `1775c07fbb87831563925308baeed2f5b3f7484223749b39a770bc2a4d4efaab` |
+| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `3927fe68ae5e6e6993a875c60a248ed6` | `a2ced4b44046df7d382e0d44635f5f0130eeab139f9a71c4d16eccddd690c9d2` |
+| **`MHD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `58e58a47b28529d71e5574958ee734b0` | `1e905969d645bc821f9939cbd72fdaf6fedfd9494635d98f04476397448eea45` |
+| **`MHD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `db52ceaf73dd0585530e1dcb281d40ff` | `46492c3504e8a15d8c2411236b213ad7387ade214703ddd970afefa5af4886a8` |
 | [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) | `16,777,216` | 原厂 16MB 底包（`X99H8816`，2023-07-21） | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
 
 </details>

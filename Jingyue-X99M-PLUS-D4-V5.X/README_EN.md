@@ -54,6 +54,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective—always verify the prefix is `[-]` when tuning Core or CLR voltage offsets.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
 - Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. After rebooting, confirm all-core turbo unlock, independent IA/CLR/SA undervolt, and Resizable BAR are all active in HWiNFO / CPU-Z / GPU-Z.
@@ -94,7 +97,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, `0x161E`, enabled by default); setting it to `禁用` (`Disabled`) skips all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core, Ring, and SA offset settings and independently writes `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probed via `0x80000310` before writing `0x80000311`; handles only `[-]` negative offsets `5–110 mV`, `5 mV` steps, starting safely at `0 mV`);
    - **SDM Standard Hardware Self-Check**: Strictly follows `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; when swapped to an E5 v4 or microcode-loaded CPU, automatically skips ratio unlocking while retaining dynamic undervolting;
-   - **All-Core & Ring Ratio Coupling + IFR PL1/PL2 & PCU CSR Power-Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Automatically detects the silicon fused max single-core turbo ratio and max Ring ratio, supporting dynamic `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` control; reads IFR PL1/PL2 (`0`/disabled falls back to `220W / 250W`, clamped at `300W / 350W`) and writes both `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, finally setting `MSR 0x194` bit 20 (`OC_LOCK`).
+   - **All-Core & Ring Ratio Coupling + IFR PL1/PL2 & PCU CSR Power-Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Automatically detects the silicon fused max single-core turbo ratio and max Ring ratio, supporting dynamic `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` control; reads IFR PL1/PL2 (`0`/disabled falls back to `205W / 230W`, clamped at `300W / 350W`) and writes both `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, finally setting `MSR 0x194` bit 20 (`OC_LOCK`).
 4. **Hidden OC & Memory Menus Unlocked (`Platform` IFR)**
    - Removed `SUPPRESS_IF` hidden restrictions under Xeon E5 non-K CPUs for **`超频设置` (`OverClocking Feature`, Form `0x03F0`)**, ensuring Xeon CPUs can directly enter Core/Ring ratio and voltage tuning menus;
    - Also removed hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`)** and **`XE 倍频限制` (`XE Ratio Limit`)**.
@@ -135,10 +138,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`X99MZH_8M.bin`** | 8,388,608 | `574d1a5caea5164cca8ddc9e187d19c6` | `44a8ee2ca6bd4e1e3be9d7175308c46883c23de08f31f85567049155c32e8e96` |
-| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `36c34a259c34584df7d5878c54eafc8d` | `a2cfd25f86e78aeb9b96e94fb4390bb7c729e64b3e89f42daba4151c31e889ec` |
-| **`X99MZH.ROM`** | 16,777,216 | `94761a06783beafaea99e34c9afe5c71` | `ca53311d3ab4fdb1594e103460df6dc626b20ceab433d02bae375f83e1e53501` |
-| **`X99MZH_DEF.ROM`** | 16,777,216 | `bb0f1dd1933b008b1b6cdbbea257fc6d` | `cf3f4eae03b9be82c58ea189c02d5b4c6de710ddc45f1077f1ba62c540c61adc` |
+| **`X99MZH_8M.bin`** | 8,388,608 | `27b8af04aa5bdfb564ff3ce9417b4232` | `e01ca9e77597030e79981a86a4c74bf6a228b4d99a3fff2d21dd41ccd196a3aa` |
+| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `ad2a0beec5ffd40cf83f1ff7609310df` | `f54764a5a3c406844bc6ca95d8f739c4c6664581e326820a4c956f7b161d3ea7` |
+| **`X99MZH.ROM`** | 16,777,216 | `eaebe098c80909e811d31c9f9dcecf10` | `9adfa7786d212dd838c39720b407c867fb7cb7c67f06307260a78b9c1a5d91f4` |
+| **`X99MZH_DEF.ROM`** | 16,777,216 | `60babe69b6f33dd2ae54a666cfa8d957` | `82737ffe47717cbd138c84c6fbfc076742f8e8706d04c1ce692845ce381ac49b` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

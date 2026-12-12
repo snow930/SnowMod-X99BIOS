@@ -21,7 +21,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-DD31 V1.1 双路（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
-> 2. **刷机时按显卡选择 `[1]`、`[2]` 或可选 `[3]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD31ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD31ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）；如需尝试双路 SA 非核心负压与 PCU CSR 同步，可选 **`[3]` `v5` 试验版**（`DD31ZH_V5_8M.bin` / `DD31ZH_V5.ROM`，⚠️ **暂未实机测试**，搭载 `A134C001` v5 + [`src/Dd31MpAll_v5.efi`](src/Dd31MpAll_v5.efi)，支持 IA/CLR/SA 三路 `5–110 mV` 并保留原厂 `PpmInitialize`）。默认稳妥推荐仍为社区双路 E5-2696 v3 已实测的 `[1]` 主版。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD31ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR，已统一升级至 **`SnowMod v5.1`**，搭载 `A134C001` v5.1 + [`src/Dd31MpAll.efi`](src/Dd31MpAll.efi) + `A134S3Pei`，支持 IA/CLR/SA 三路 `5–110 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP 运行与 S3 唤醒保活）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD31ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_DD31.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 
 ---
@@ -53,6 +53,9 @@
 
 > [!WARNING]
 > 调节电压时，**`偏移符号` 必须选择 `[-]`**！本固件仅处理负压，选 `[+]` 会被直接忽略（不会加压，也不会生效）。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -143,8 +146,6 @@ Angxun-X99-DD31-V1.1/
 ├─ DD31ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ DD31ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ DD31ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ DD31ZH_V5_8M.bin                    # 可选 v5 试验版 8MB（A134C001 v5 + Dd31MpAll_v5 三路负压，⚠️ 暂未实机测试）
-├─ DD31ZH_V5.ROM                       # 可选 v5 试验版 16MB（A134C001 v5 + Dd31MpAll_v5 三路负压，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_DD31_FULL.bat         # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_DD31.bat / X_DD31_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -157,12 +158,10 @@ Angxun-X99-DD31-V1.1/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `30fb1b7edd1b13483c6dea99f5900ba8` | `1f5392d5e2ac6353fba35a352de903e4ce2cb73cfe85739615b06b553f14f403` |
-| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `e8d28209636e8f75813fb06e61ec33b2` | `d88835afa58b97d1b2f109a40fa0b76573da96294f70b52e2b43b496e1952d47` |
-| **`DD31ZH.ROM`** | 16,777,216 | `38bc9c9ed25715273345d20e2cc4c8f1` | `dcdc78808607467d9ae1ab1a45b7903a2a2ab45466981898b57620a835095454` |
-| **`DD31ZH_DEF.ROM`** | 16,777,216 | `6a2cea84d9d2740bd26afa77047d1757` | `cec1697f3b549411109570aefedfd88c9bd26e9341dfc140b85e647e7138d0ca` |
-| **`DD31ZH_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `76cf7c68dba80fb98d71ad3e947e951c` | `3c58af349ef0a142be6f346221a8239f637b693b56ce3ba320448a408623fe9e` |
-| **`DD31ZH_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `6e99d4caf7dde2ec8be7973a6f3eb5ad` | `f59efd9dac71e913929f8e5bd37c7634858bd9a0460c90d13322087beb5c04b2` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `c8fb430595995873e20914e0439d4601` | `53f8dd207d1bd0a0b9a80675e455b19bcf8b62198714ed9bbe04f127b361c8e7` |
+| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `04d5480d900eb72d004f8c91c305c07e` | `805fc2e148c081b6fcbea7794f85331bf27eb0bda45aa4ae39473229e0e89772` |
+| **`DD31ZH.ROM`** | 16,777,216 | `bba4337801189f190be9b9e161c24840` | `c14afd7b3468fc92657a770c52959419b2ece06379b5c5dbbb77d5f87982e90f` |
+| **`DD31ZH_DEF.ROM`** | 16,777,216 | `16b894ee05d73cbc9131525964ba844d` | `33c6bbd882555e62eb33fa29e8facdce884835c4df5e4a04dca09a083e4e9bd7` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

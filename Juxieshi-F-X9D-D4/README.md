@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -133,10 +136,10 @@ Juxieshi-F-X9D-D4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`FX9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `34e327636932ee6a155a241e6866934c` | `8ccdac800fdbc002b85797186f947719cd2a3c8e909d8337dad444a7b84214d8` |
-| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ff65fe177d9cd2397995fd90fc0f84d1` | `5e4a6a5a4bcf24a1f9632d87c73687aab166b759ffc56e6d3d43a51cb1d51012` |
-| **`FX9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `bb51551d27d5dcdd1c79a37dbbb27aca` | `5df710b3dbee26426c642ff126f0cd3273738e3c254d38b7dece7609534644c1` |
-| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `79c2f002d6383a5fb4aea82e98f45780` | `f78bc99dd6f01399b3e10e13d5a27166867db30c3a67fb5185334b4ee1aac664` |
+| **`FX9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `b7805b4b6334e992269d3c1187124ab1` | `2641a75197c73c6f123571978ef9422faf146888819347b36ca0d4b0a0054848` |
+| **`FX9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `99b9c800a9336e795e4ff4bd780cb441` | `daad36b8d5ea007b16fc6d5b2bc9b8caf7d450bbead8ea2808e33ee10cd1e47b` |
+| **`FX9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `526d5c6caeb84beab0c4b54f4a748fe5` | `4d5bc2d22f70fdfb5e60cfa1aaeca22ad3501e15ebd19554cfd1c43114498d61` |
+| **`FX9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9f8eb505042a0d79c52f3b794b149dc0` | `d729f1b5b650af3f2b04516c40e13bf113cc31bba03e35d09089bf3c932c3a6e` |
 | [`bak/YBIOS.rom`](bak/YBIOS.rom) | `16,777,216` | 原厂 16MB 底包（`FX9D1001`，2026-06-02） | `e81da53b71b463877c84483720c8549c` | `dbcf0a0b094505a800c42d34a65ee57f6c8a3e440c1a4bfe1be6c298abc05a65` |
 
 </details>

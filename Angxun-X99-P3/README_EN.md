@@ -55,6 +55,9 @@ Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` 
 > [!WARNING]
 > **Check before tuning voltage: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative sign, pre-set in this firmware)!** Never switch it to `[+]` (the engine safely skips positive offsets); the `A134C001` v4 effective undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** and **Run as administrator**, then press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
@@ -133,10 +136,10 @@ Angxun-X99-P3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `057c652beb7ca1dd85ed21ecd454cfe8` | `599e849b18eb789c5eac59852fbdc141d49a433d02ab032ade13ab870daad155` |
-| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `b66a1eb2e1128c12cbe303738854af2c` | `63373eacc4242ea4cbd4289da610ba4064b8a660625653695c3ad4b736aa23f4` |
-| **`AXP3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `d614f337c946b1533a6512a9ae26f2dd` | `45cce0a382deb6c5eb031b6a039e6b742f6f6ce4a6a0a5146d6ebb63ef28721f` |
-| **`AXP3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `d56f9b7bc4ab04e5109c6042eead28f8` | `3827c1f1b7cc951fbc30333d9458b0378cd6c958d3370efdffad149677f1b788` |
+| **`AXP3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `958c36a84ea622642097f63682716729` | `13325b08fe6eb9dda91cecba6757ed5150242492c6343d0031c9ed30522bea9f` |
+| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `87f52ce253ce9106def59ab2aa71dd8e` | `fb63b5e3747812c26c81d2a29806bc3785baba5e5b02730acc5868cb66aec913` |
+| **`AXP3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `ddd366ef8eb80d61ec8a95d0cc52a13f` | `6f5e9349eca1806da5acd708a7c947ddea7f88eaf0cf071710099c3f764a1892` |
+| **`AXP3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `778b9e54f98bf1b9cc409706bdae08a4` | `72c2d6f24cf8a49f3c2d697cc6a04cc7a0166b897f36c353570ebea39e8e9458` |
 | [`bak/X99P3005.bin`](bak/X99P3005.bin) | `16,777,216` | Factory 16MB base dump (`X99P3005`, 2025-11-05) | `c5064e687c29d82e96a7a58db292370c` | `f4f705bedea5388ecc192fee59afba97927b17c510942856a5986fd945fef040` |
 
 </details>

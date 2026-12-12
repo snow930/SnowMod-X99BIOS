@@ -51,6 +51,9 @@
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路
 - 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`Y`** 启用微软签名微码安全旁路（防止系统更新自动加载 `0x306F2` 微码导致 E5 v3 鸡血失效；再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统直接用 GPU-Z 查看 `Resizable BAR` 状态即可。
@@ -122,12 +125,12 @@ Jingsha-X99-8D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `35486d58f6b0cce5499d05dd512e2eb8` | `47c103b47208a23a4ca3530bf988f9a2c16967fb86e3671036e0016ca5b99141` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `7ace95e2bef92ddf2841ed8824815812` | `3eb9157e2a7060175be399eecbd6ff75a740c36238c2a9238d3a49887ae2762a` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `6ebe51c336ea401718545bf6af793029` | `30f2dc38dc5412c00ae92a739675117b526241adeae30603bdfe919aa9af0bb8` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4149d56d300e9567d86357d56b7e9426` | `c33f85842a82636fe5ef92840cb5566a177a0eb894fec69bdcc268e974deaebb` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e05c8584038320dfeb224f0e82e541ed` | `0e8b4c1798e924430656c774b318c3cd5c30475aad631520a64e25a8a2888452` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ceb5f23506d16780758b2703dae31891` | `c1d5112a9da2ebdcaac050344fa2912addc862878eb48aca0b1419acf5269f90` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `973e78d56d05c7d119e4dd15e582ace5` | `cb34b6405c284066442f229b5d49961f71ff1cfae0728f4b65dfc996ed4a3baf` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `572cc59a24773afbf5671eb3e79c5de9` | `18cba3a95508c1a831fb4e5c20f38a43dc83a7ae02e8c135489c5ec22befe75f` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | 原厂 16MB 底包 | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
-| [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `d758ad4b355d40e4285c7ae0591e3f0a` | `f30525de523cdf9a0b6c4887aa1ba3ab52a3fe6bd86d4bfe54a13877ea04ff03` |
-| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |
+| [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 主驱动（`A134C001` v5 + PCU CSR） | `ebe0805d095be69447c2bf36515b22bd` | `436c9a440a53595de37a758668eeb49a2e3a8a677590cc73546a255c8f558ea9` |
+| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | 双路 Socket 1 伴随驱动（AP MSR + BSP CSR） | `173724e7c1055ecff902bf64ac09bea1` | `cb16a43d062d5131638148c9c8ff45b38ece1af17870a80353463befcda0c4d7` |
 
 </details>

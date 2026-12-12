@@ -51,6 +51,9 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-D8I+** 16 MB firmwar
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Setting `[+]` has no effect.**
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Safe Bypass
 - Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode safe bypass (prevents OS microcode updates from breaking E5 v3 turbo unlock; run it again to check status or press `R` to restore losslessly, and **NEVER manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses native `PciBus` Resizable BAR, so **no need to run `ReBarState.exe`** — check `Resizable BAR` status directly in GPU-Z once in Windows.
@@ -121,10 +124,10 @@ Jingsha-X99-D8I-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `eef6edda71637c0366d8c54d2f8afc28` | `b8e96fb9b1cf18ce4d43eca28aee6683eadd9fdeb0100710202536127f438ab1` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `6221491163fc137ddf37d68c36b7e651` | `458cdefec5178ebd7dc38edbb33c971640ef0c060025e1f996b30de3ec0936a1` |
-| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `abe929064abc92f49b7b810c51465a5f` | `e6d630ede8b6f25f9c11502784591f051c23a003cce74fd4f59762aa5d89abb2` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `0487e8981a083d8a8e0ad77888d5569c` | `e2b1421f4283b54f94981d2df9cbe2c339c1806e0126e45f2976e86f327a8005` |
+| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c251d1ef9d25a0400b2380e6d375b92f` | `4db1d96b077c223a0da3a25842d70d5123d1eb3838d2f4c3ce2cde9f5a889e99` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `70fe2f3f53df1f101c24b8c9a5dc15f4` | `05b97e6ec13c5b6507251f896bb9975dbba51bfcc01927f2893f00b67367b57c` |
+| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `fc12caf2574d5aea35b55aa098f660e8` | `85a00b4ae286c35ffd0f4c709b97ecf76abed7e794a5770af6303255e704fbf4` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `c7c7ed6b6b0f89cdbc89c408f977097a` | `6c84b9881389d3434475b8a36050bdbbb5023205305e807c26975d0ca0369113` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | Stock 16MB base image | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

@@ -54,6 +54,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective—always verify the prefix is `[-]`.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
 - Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. Confirm `Resizable BAR` shows `Enabled` in GPU-Z under Windows.
@@ -92,7 +95,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 3. **`A134C001` v5 Dynamic Menu-Linked Turbo Unlock + Independent 3-Rail IA / CLR / SA Undervolt Engine (Replacing Official Fixed `Ser8989_DXETurboHack`)**
    - The "turbo BIOS" bundled inside the official archive uses the fixed, non-tunable `Ser8989_DXETurboHack`, which cannot adjust ratios or independent offsets from the BIOS menu. Built on the non-turbo stock `X9MPS007.bin`, this firmware injects the `A134C001-0001-4C34-9A00-000000000001` v5 dynamic DXE driver matched to this board's `Platform` `IntelSetup` struct (total length **`0x17EC`** bytes: `OverClocking Feature = 0x163F`, `PL1/PL2 = 0x13D6/0x13DD`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset = 0x1665 / Prefix = 0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset = 0x16A0 / Prefix = 0x16A2`, `SA Voltage Offset = 0x16A5 / Prefix = 0x16A7`, `CLR Min Ratio = 0x17C8`), keeping stock `PpmInitialize` untouched;
    - **Master Switch & 3-Rail Independent Undervolt**: `超频功能总开关` (`0x163F`) is enabled by default (set to Disabled to skip in one click); writes independent negative voltage offsets for IA Core, CLR Ring, and SA via `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probed via `0x80000310` before writing `0x80000311`, `5–110 mV`, `5 mV` steps, starting safely at `0 mV`);
-   - **SDM Hardware Microcode Gating + IFR PL1/PL2 & PCU CSR Power-Limit Sync**: Self-checks via `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` with no microcode loaded (automatically skips ratio unlock when an E5 v4 is installed), reads IFR PL1/PL2 (falling back to `220 W / 250 W` when `0`/disabled) and syncs both `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, finally setting `MSR 0x194[20]` (`OC_LOCK`).
+   - **SDM Hardware Microcode Gating + IFR PL1/PL2 & PCU CSR Power-Limit Sync**: Self-checks via `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` with no microcode loaded (automatically skips ratio unlock when an E5 v4 is installed), reads IFR PL1/PL2 (falling back to `205 W / 230 W` when `0`/disabled) and syncs both `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, finally setting `MSR 0x194[20]` (`OC_LOCK`).
 4. **Hidden OC Menus Unlocked (Stock Memory Timings Already Exposed)**
    - The stock `Platform` IFR already natively exposes `页面策略` (`Page Policy`, `0x007D`), `内存训练` (`Memory Training`, `0x007E`), and `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`), so the stock layout is left intact (zero `$SPF` offset shift needed);
    - Removed `SUPPRESS_IF` hidden restrictions under Xeon E5 non-K CPUs for **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)** (`EQ(Q=0x13FD, 0x00) → 0xFF`) and **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)** (`TRUE → FALSE`).
@@ -132,10 +135,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `b5779747164873264d1e42de469ea5bd` | `90fddc7df3ae28b105946f5b3ca48ef6dbb460bc40b4994536e5b4ac4fb260c0` |
-| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `46022c955e2a01d3965c32f645f8129e` | `f99536f59d04becb4f818d302b34b1f28aa1402a24fe00893b800df17d992049` |
-| **`MGD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `619ea369bb6fae228f42ee801f0b6a64` | `4a27d5305e58946a6747134fc16aa8fb720fce048aba0ae631bdd62266ae1d65` |
-| **`MGD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `1b021de541eaff3d8d55a4604389f193` | `fa87db1623c4061815be4b76ac35b31c08fbd17adeb26daab91cf6f50e269dcc` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `9924bbd9ce0f8459fcad0c6e6c31beb7` | `939fa2169427e37f39cfb1bc956111e1388bdd6e2bad696705d20ad5f5112ae6` |
+| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `1a353b7dd8f7bc1aa9d09b140ee49b76` | `d7e15bd68dd1417b4ed9ae598c35673fd185be40de68fec4cc412d89330ee5c6` |
+| **`MGD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `0b964676ca0934d809ab8fb737289ea6` | `0c95f2203f7165ce78607322e06e8db613c9c65ab46850e58e75c4cc297d2a5e` |
+| **`MGD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `4bb0b4ba5886b15d30edf29f6b814d89` | `af6097276a00439a33c531916cafec36f36b0ce6bb83361441e90ba52254246e` |
 | [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | Official stock 16MB base image (`X9MPS007`, 2026-03-18) | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

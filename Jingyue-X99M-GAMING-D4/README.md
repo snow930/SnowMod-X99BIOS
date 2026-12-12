@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -133,10 +136,10 @@ Jingyue-X99M-GAMING-D4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `96c74b3af0f2e5636ec3155a4b1b45d2` | `67b4c23dce0c166032638297ec8807277c44b9731ec602bd465ed3be7537b060` |
-| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `a056d050dd9cfa7ccbdb101900953c55` | `87c839c32375a1907e96bb8f01cbd5f69e159c43e7c8b9c6638af2e59590783d` |
-| **`MGD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4c9d69c704f8b7165b3b1351f6ed9a6b` | `9541e09b995ed72e953fe64347ea31fa37992f0000f27e79549d6773eedd7e91` |
-| **`MGD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a7b091de6fa852fcb3fca524c24e1934` | `6e5b3e5e5795a6df97261eb7120ffc8adc7ccf072f98e9cc46cdce4476e009ed` |
+| **`MGD4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `be0284be992a91cdce8b1222c21d78aa` | `eef12ed4e94e66fe79653d5a6160c940763adea10e51161351e3d881da4fa88e` |
+| **`MGD4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `c60df857dee971c6bbf3a88aed13e840` | `116c0b4dbbe780f5e3cbb8d29562243c73183983bf8d6b8f9409c5fac497b828` |
+| **`MGD4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `72f9580d424df23b07e0a7b7b2aeade5` | `aa2e9af3ec12970785bcb859514844bae1af0057f6cf51d08760839018e1bc3f` |
+| **`MGD4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `ccdeb983aa87ce874ef7cd2aff421023` | `1e138a2d3c4c32c896ef932ca59661cdd7a96053a6093c8920efaf104850caf8` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 原厂 16MB 底包（`X9MPA002`，2024-10-09） | `01ca6353b7c48c2321721a9677221589` | `c26ee0fc1ef5e3e2bd7a1d072e1ae9636fcbe6fd2f6705abb71d394c44b9d450` |
 
 </details>

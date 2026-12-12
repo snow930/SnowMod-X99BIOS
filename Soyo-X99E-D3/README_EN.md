@@ -50,6 +50,9 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** This firmware presets all three domains' default prefix to `[-]`; do not change it to `[+]`, and always stress-test stability after lowering voltage.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 
 1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the Microsoft-signed microcode bypass (prevents Win11 24H2/25H2 from auto-loading microcode and breaking turbo unlock; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
@@ -79,7 +82,7 @@ Deeply customized from the SOYO SY-X99E-D3 stock 16 MB firmware [`bak/x9p31003-s
 Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`$FID = X9P31003`, 2025-03-26, SMBIOS Type 2 retains stock `SOYO / X99E-D3`). All FV/FFS checksums, 224 LZMA streams, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, `audit-ffs`, and `capstone` disassembly audits have been completed.
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `8a23b2a7c4fe59a5d73b40e583d50e42236e3c514d543a0a0b88d1bead472943`);
+   - The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `X99ED3ZH.ROM` and `X99ED3ZH_DEF.ROM` is byte-for-byte identical to [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) (`[:0x800000]` SHA-256 = `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05`);
    - `AMITSE.efi` header/footer bars updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, `%04x` / `%x.%02x.%04x` preserved); boot Logo (`7BB28B99`) replaced with a `1920×1080 8bpp` linear grayscale SnowMod Logo;
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`), Type 1 (`SY-X99E-D3 (SnowMod-X99BIOS)`), Type 2 Version (`V1.0 / SnowMod-X99ED3-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **completely preserving stock Type 2 vendor and model (`SOYO / X99E-D3`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -88,7 +91,7 @@ Deeply customized from the SOYO **SY-X99E-D3** stock 16 MB firmware [`bak/x9p310
 3. **`A134C001` v5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
    - Injected single-socket `A134C001` v5 driver (`11,264 B` PE, diagnostic variable `SoyoA134Dig`, `DEPEX = 665E3FF6... AND 0067835F...`) targeting this board's `IntelSetup` (total length **`0x17CB`**: `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
    - Supports independent `[-]` undervolting (`5–110 mV`, `5 mV` steps, `+` positive offsets blocked) for IA (`0x80000011`), CLR (`0x80000211`), and SA (probes `0x80000310` before writing `0x80000311`), polling `MSR 0x150[63] RUN_BUSY` before and after writes;
-   - `MSR 0x610` uses `IFR user-priority + 220W/250W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` conversion + RMW preserving `Tau/Clamp`, `bit 63` Lock never set, guaranteeing `PL2 >= PL1`), with synchronous RMW writes to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (`bit 31` Lock never set);
+   - `MSR 0x610` uses `IFR user-priority + 205W/230W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` conversion + RMW preserving `Tau/Clamp`, `bit 63` Lock never set, guaranteeing `PL2 >= PL1`), with synchronous RMW writes to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (`bit 31` Lock never set);
    - Applied the 3-site patch to `PpmInitialize (3FFCAE95)` (`0x1F93`/`0x2FF7`/`0x32BE`), bypassing `MSR 0xCE[29]` overwrites and `ExitPmAuth` locking (chips with `MSR 0xCE[29]==0` such as retail Xeon E5 v3 remain bounded by `pcode` silicon fuse limits, `[pending hardware verification]`).
 4. **Hidden Overclocking Menu Unlocks (Stock Already Exposed Memory Timings)**
    - Removed hide restrictions on `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)`, `SOCKET RAPL Config (0x03C0)`, and `CPU C State`;
@@ -124,10 +127,10 @@ Soyo-X99E-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e7b74744b706fcd53f0e6e06bbb19c27` | `e7ee5b46926358c6ee74efdf5bf348c6119118648a9247281db70dae81a3d5eb` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `fb1d2ab96151af8c5735ae38bc0889ae` | `74985eb47e2e2b305a21182c0f62d46eedd9f579af019c3c0c52a6eab3d66f09` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9bc1a096facf2e66d626fa6bc02071a8` | `8da30d55d8d66df65681924656913375fbac1a616f73ceca720ef3259984ddae` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `c0b06973f9c9fe6402bfb378b301a5d9` | `8a23b2a7c4fe59a5d73b40e583d50e42236e3c514d543a0a0b88d1bead472943` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6512f45e9427f086e3f5b5639798fe33` | `d1cf999411163d46e0ea98c620b014d80504563b54c016a3fe396b200f52cdb6` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `13de80a6e4b362295b0372a4f1c7a74c` | `4e7994a21f69400b5766f2da434bcd16efc067cedda82045cd11f93674b0c893` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c4b0e092bd2c60a45187bac74b2221b0` | `5cf8e36f6f6b9b7046ea892e92969a5231b3ff05f8bd76c969135842f28da9eb` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `3e2e8113fb4640cf4125039eedf99610` | `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | Stock 16MB base image (`X9P31003`) | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

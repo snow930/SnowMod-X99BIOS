@@ -53,6 +53,9 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 > [!WARNING]
 > **The offset prefix MUST be `[-]` (negative undervolt)!** Setting `[+]` positive values has no effect (the engine only processes negative offsets; positive values are ignored).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 1. Once in Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (to restore the official microcode later, run it again and press **`R`**).
    > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win11 24H2/25H2 will enter an automatic repair BSOD loop!
@@ -81,7 +84,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 <summary>⚙️ Click to expand: Low-level architecture & mod technical details (SnowMod v5 / Native PciBus / Defaults Sync)</summary>
 
 1. **Stock Base & Branding (IFD / ME / SMBIOS / Logo)**
-   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`bak/99F8V50.bin`](bak/99F8V50.bin) (`[:0x800000]` SHA-256 = `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4`);
+   * The first 8 MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `F8ZH_V50.ROM` is byte-for-byte identical to [`bak/99F8V50.bin`](bak/99F8V50.bin) (`[:0x800000]` SHA-256 = `68e7e1076cbf9f2cfdc49a01ce220703b9436e40fc22ad6b4f803fd648b644b2`);
    * `AMITSE.efi` top/bottom banners updated to `SnowMod-X99BIOS` (PE CheckSum recalculated, preserving `%04x` / `%x.%02x.%04x`); boot Logo (`7BB28B99`) replaced with a `1200×900 8bpp` linear-grayscale SnowMod Logo;
    * `SnowModBrandDxe` (`5A90D301`) updates Type 0 (`SnowMod-X99BIOS (AMI)` / `SnowMod-X99F8-V50` / `12/05/2026`), Type 1 (`X99-F8 (SnowMod-X99BIOS)`), Type 2 Version (`V5.0 / SnowMod-X99F8-V50`), and the first Type 11 OEM string at `ReadyToBoot`, **fully preserving stock Type 2 vendor/model (`HUANANZHI / X99-F8 GAMING`)**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
@@ -90,7 +93,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 3. **`A134C001` v5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
    * Injected single-socket `A134C001` v5 (`DEPEX = 665E3FF6... AND 0067835F...`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `CLR Min Ratio = 0x17A7`, `Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`, `PL1 = 0x13B5`, `PL2 = 0x13BC`);
    * Supports independent `[-]` undervolting across IA (`0x80000011`), CLR (`0x80000211`), and SA (`0x80000310` probe before writing `0x80000311`) (`5–110 mV`, `5 mV` steps, `+` disallowed), polling `MSR 0x150[63] RUN_BUSY` before/after writes;
-   * `MSR 0x610` uses `IFR user priority + 220W/250W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` scaling + RMW preserving `Tau/Clamp`, without setting `bit 63` Lock, ensuring `PL2 >= PL1`), synced via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock);
+   * `MSR 0x610` uses `IFR user priority + 205W/230W fallback + 300W/350W clamp` (dynamic `0x606[3:0]` scaling + RMW preserving `Tau/Clamp`, without setting `bit 63` Lock, ensuring `PL2 >= PL1`), synced via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock);
    * `PpmInitialize (3FFCAE95)` patched at 3 sites (`0x1F9B`/`0x2FFF`/`0x32C6`) to prevent `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (retail chips with `MSR 0xCE[29]==0` such as `E5-2696 v3` remain bound by the `pcode` 145W physical fuse limit, `[pending hardware verification]`).
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
    * Unlocked `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, `XE Ratio Limit (0x0381)`, etc.;
@@ -125,10 +128,10 @@ Huananzhi-X99-F8-V5.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `276ef4ef6657aee3de10d0cac8ea6d5e` | `35a13eb44ff36ac09145309a909d2dbd587a0daad8b2daed001e6e55c5eb6794` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `bc0f21bd4b2c2ed34574667a10ce9de3` | `698b1d4a49d4f8070d9ee4e7a468f249703ecd00bb92c209328ef66906c2e2b4` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `37102f855fcb6acf0ea112dcc0a2933f` | `de5219ae879d959c9fd9b7a42ca7f3dc83fe353ab717fd91e22ac11fe76f5cd4` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8ba925a4603e41474e65ba9643c7ec5c` | `50b26c8d900a0a22f9dcb7d0944ce13b5028ed88930f288e342976785fc24f1b` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `5a7f4668a7cf7ee980a0cfd4a24f75e8` | `da5188d04dbbba0007e9e928f8e1bff8c67e17aef5e04647ab607b0b07923d24` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `1a2a54f1065900907907ef2d22b31b6a` | `de06289ba7bf002b2beeea51709c9dca1f7b1b42c5d35316954d83e435da9cc2` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `64007d03bbc160a1a339d2c53fe5e936` | `68e7e1076cbf9f2cfdc49a01ce220703b9436e40fc22ad6b4f803fd648b644b2` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `cea8e9ca99f05bd057116f082608009d` | `e6bf53b071be047a674dc1d52b3e0cfd6baf85080380022c71e90a60de10859f` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

@@ -51,6 +51,9 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Setting `[+]` has no effect.**
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Safe Bypass
 - Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode safe bypass (prevents OS updates from auto-loading `0x306F2` microcode and breaking E5 v3 turbo unlock; run it again to check status or press `R` to restore losslessly, and **NEVER manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses native `PciBus` Resizable BAR, so **no need to run `ReBarState.exe`** — check `Resizable BAR` status directly in GPU-Z once in Windows.
@@ -122,12 +125,12 @@ Jingsha-X99-8D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `35486d58f6b0cce5499d05dd512e2eb8` | `47c103b47208a23a4ca3530bf988f9a2c16967fb86e3671036e0016ca5b99141` |
-| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7ace95e2bef92ddf2841ed8824815812` | `3eb9157e2a7060175be399eecbd6ff75a740c36238c2a9238d3a49887ae2762a` |
-| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `6ebe51c336ea401718545bf6af793029` | `30f2dc38dc5412c00ae92a739675117b526241adeae30603bdfe919aa9af0bb8` |
-| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `4149d56d300e9567d86357d56b7e9426` | `c33f85842a82636fe5ef92840cb5566a177a0eb894fec69bdcc268e974deaebb` |
+| **`JS8D3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e05c8584038320dfeb224f0e82e541ed` | `0e8b4c1798e924430656c774b318c3cd5c30475aad631520a64e25a8a2888452` |
+| **`JS8D3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ceb5f23506d16780758b2703dae31891` | `c1d5112a9da2ebdcaac050344fa2912addc862878eb48aca0b1419acf5269f90` |
+| **`JS8D3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `973e78d56d05c7d119e4dd15e582ace5` | `cb34b6405c284066442f229b5d49961f71ff1cfae0728f4b65dfc996ed4a3baf` |
+| **`JS8D3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `572cc59a24773afbf5671eb3e79c5de9` | `18cba3a95508c1a831fb4e5c20f38a43dc83a7ae02e8c135489c5ec22befe75f` |
 | [`bak/X99-8D3.rom`](bak/X99-8D3.rom) | `16,777,216` | Stock 16MB base image | `dd29d32cffb7727fe6d673cacd638e4b` | `21458135c0be8a4b323fde563d9dfc6cb477dbb05c77fe9447883e2d8a943dee` |
-| [`src/A134C001.efi`](src/A134C001.efi) | `11,264` | Socket 0 main driver (`A134C001` v5 + PCU CSR) | `d758ad4b355d40e4285c7ae0591e3f0a` | `f30525de523cdf9a0b6c4887aa1ba3ab52a3fe6bd86d4bfe54a13877ea04ff03` |
-| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `7,680` | Dual-socket Socket 1 companion driver (AP MSR + BSP CSR) | `e76ddffd2fdec082454768c83646b407` | `dee5a65ece3f1d7984f3f58e59b950db2f2094e9b8d00c05162d146e624cbeef` |
+| [`src/A134C001.efi`](src/A134C001.efi) | `11,776` | Socket 0 main driver (`A134C001` v5 + PCU CSR) | `ebe0805d095be69447c2bf36515b22bd` | `436c9a440a53595de37a758668eeb49a2e3a8a677590cc73546a255c8f558ea9` |
+| [`src/Js8d3MpAll.efi`](src/Js8d3MpAll.efi) | `8,192` | Dual-socket Socket 1 companion driver (AP MSR + BSP CSR) | `173724e7c1055ecff902bf64ac09bea1` | `cb16a43d062d5131638148c9c8ff45b38ece1af17870a80353463befcda0c4d7` |
 
 </details>

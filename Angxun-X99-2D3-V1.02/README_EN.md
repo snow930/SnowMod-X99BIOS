@@ -55,6 +55,9 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS [`bak/X92
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
 > If you are using an **E5 v4 processor**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
@@ -98,7 +101,7 @@ Deeply customized from Angxun's latest official **X99-2D3 V1.02** BIOS `X92D3006
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, `0x163F`, enabled by default); setting it to `禁用` (`Disabled`) bypasses all voltage and turbo modifications;
    - **IA / CLR / SA 3-Rail Independent Undervolt**: Dynamically reads Core, Ring, and SA offset settings and writes `MSR 0x150` Plane 0 / Plane 2 / Plane 3 independently (Domain 3 probes `0x80000310` before writing `0x80000311`; accepts only `[-]` negative offsets `5–110 mV`, `5 mV` steps, `0 mV` default for zero risk);
    - **SDM Standard Hardware Check**: Strictly executes `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` and unlocks Haswell-EP all-core turbo only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on microcode-loaded CPUs such as E5 v4 while preserving dynamic voltage tuning;
-   - **All-Core & Ring Multiplier Linking + IFR PL1/PL2 & PCU CSR Power-Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Automatically detects fused max single-core turbo and max Ring ratio, supporting dynamic `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio`; reads IFR PL1/PL2 (falling back to `220W / 250W` if `0`/disabled) and syncs `MSR 0x610` (RMW, without setting Lock bit) and PCU CSR `0x0A0040E8/EC`; finally sets `MSR 0x194` bit 20 (`OC_LOCK`).
+   - **All-Core & Ring Multiplier Linking + IFR PL1/PL2 & PCU CSR Power-Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Automatically detects fused max single-core turbo and max Ring ratio, supporting dynamic `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio`; reads IFR PL1/PL2 (falling back to `205W / 230W` if `0`/disabled) and syncs `MSR 0x610` (RMW, without setting Lock bit) and PCU CSR `0x0A0040E8/EC`; finally sets `MSR 0x194` bit 20 (`OC_LOCK`).
 4. **Hidden Overclocking & Memory Menu Unlocks (`Platform` IFR)**:
    - Removes the `SUPPRESS_IF` restriction for non-K Xeon E5 CPUs on **`超频设置` (`OverClocking Feature`, Form `0x03F0`)** so Xeon CPUs can access core/ring multiplier and voltage menus directly;
    - Also removes hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`)** and **`XE 倍频限制` (`XE Ratio Limit`)**.
@@ -140,10 +143,10 @@ Angxun-X99-2D3-V1.02/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `b28781708ced7f1480d24ae19393ff35` | `908f8d1c7b69f4b17264dd56e76e13b3357b554eacbde65854d9cbaccc42f3df` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `7a74ac867e1ac2527f12643f134f4d0a` | `660a82637dedfabce73483f7c87d9ab8dfdee3361f28e0df78c0379b1947a31c` |
-| **`2D3ZH.ROM`** | 16,777,216 | `64d782ae038e87d8a0c8e2f48cf09d9d` | `cbcfb4b5b93803e84a80ce5f0909e88417327a79fd2f35d6027b980896f641cb` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `4371018d990693a9cc4a11e4469eb605` | `89399bcb5832370de3e0c4c689e13a1606b0720e69a6628398cbacf5edf1b2b9` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `0041f5800664472aa1d068754106dc10` | `4daa555723ad4e35f5fe7d04ead3eb2bb5e748755d5b51579fd3300f62c0cdfd` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `bf79b609e75482faa934b38f898b6229` | `2fa2a9d6aa47ea99f846747751a17a65db162c2dd5cfde4acc881ae1fb791e8c` |
+| **`2D3ZH.ROM`** | 16,777,216 | `63b257e14f06806cd6f097e0c092d5e1` | `370be7f60fba32cf748633d883da698b6bcf84e80acade29d97238ced5fb1d82` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `abdea496d9af7726d9fef9b209f6635a` | `c5d5b7f6614599c74f81255f3cf8a3ef6faa244942edc582d4ef7a6bef15c3c3` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

@@ -51,6 +51,9 @@
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路
 - 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用微软签名微码安全旁路（防止系统自带微码导致 E5 v3 鸡血失效；再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统直接用 GPU-Z 查看 `Resizable BAR` 状态即可。
@@ -121,10 +124,10 @@ Jingsha-X99-D8I-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `eef6edda71637c0366d8c54d2f8afc28` | `b8e96fb9b1cf18ce4d43eca28aee6683eadd9fdeb0100710202536127f438ab1` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6221491163fc137ddf37d68c36b7e651` | `458cdefec5178ebd7dc38edbb33c971640ef0c060025e1f996b30de3ec0936a1` |
-| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `abe929064abc92f49b7b810c51465a5f` | `e6d630ede8b6f25f9c11502784591f051c23a003cce74fd4f59762aa5d89abb2` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `0487e8981a083d8a8e0ad77888d5569c` | `e2b1421f4283b54f94981d2df9cbe2c339c1806e0126e45f2976e86f327a8005` |
+| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c251d1ef9d25a0400b2380e6d375b92f` | `4db1d96b077c223a0da3a25842d70d5123d1eb3838d2f4c3ce2cde9f5a889e99` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `70fe2f3f53df1f101c24b8c9a5dc15f4` | `05b97e6ec13c5b6507251f896bb9975dbba51bfcc01927f2893f00b67367b57c` |
+| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `fc12caf2574d5aea35b55aa098f660e8` | `85a00b4ae286c35ffd0f4c709b97ecf76abed7e794a5770af6303255e704fbf4` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c7c7ed6b6b0f89cdbc89c408f977097a` | `6c84b9881389d3434475b8a36050bdbbb5023205305e807c26975d0ca0369113` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | 原厂 16MB 底包 | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

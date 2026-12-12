@@ -54,6 +54,9 @@
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路
 - 运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用微软签名微码旁路（按 `R` 可随时还原，**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 
@@ -100,10 +103,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `82d3ba1ce1fee52e00b61da3efc381fe` | `582222311894834434064d7fdff9ad8f5a15d9850b8b3d251e98e6977b018f52` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `ce4e70e04f56c4345051f10d2a8cecc5` | `f1c9deda81dcfa5cc943ffda69e4fb10b5150b913ad6819f465e92e1e868e6ac` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `72d8df9de8adabbe8c0c49b4a1abfd68` | `c3ab8fed7d5b720835f8fca771a8411198e1d3538f533ca61129c9ac5952f5cc` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `b767591d6391c44adca034996fc4ffae` | `5f13da505200bc096cca6f019cd2defa4b56a8a396ec5541b3893687a73ea4fc` |
+| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `ea8ce9d86ffd62ee410a49a6a674e056` | `26e39e10dc185ac9a67cc6a7b33fd0040fb37105a7b3e3f8134aa719984e8e5d` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `f1f8e229a4b2a33a334334e886d2c9a4` | `1f1e37f4b3cd3bfeb49e49aa923063ba3fe541f002d227a10dd12c61bfc0a1dd` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `7580831d0113cb72ba502acfb27015d4` | `198a0fc2e70ac110fc49241c61bedc00ff3113bc30d362cfab09165a8542973a` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `93037f209894cbd056404eed98aaa4c1` | `124b2419c156db42c5c5272dab5cdec43b83cd02edf4ee8ace567aaf8447f5c1` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

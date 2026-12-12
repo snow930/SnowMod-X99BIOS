@@ -51,6 +51,9 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
 > [!WARNING]
 > **When adjusting voltage offsets, the `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Entering `[+]` has no effect.**
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Safe Bypass
 - If Windows 11/10 reloads `306F2` microcode via built-in `mcupdate_GenuineIntel.dll` and disables turbo unlock, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the safe bypass (run again to check status or press `R` for lossless restore; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**; check GPU-Z in Windows to confirm `Resizable BAR` shows `Enabled`.
@@ -122,9 +125,9 @@ Koenao-X99-EV3-V1.23/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` bytes (`16MB`) | Hardware-dumped 16MB base image (actually `HUANANZHI X99-TF` / `$FID: GHX99014`, `2019-10-28`, not KOENAO factory base) | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `d0117bb1d3c61c7f1d9d61b4553ca1af` | `410c6ef0d80704c9e5bfe3dba5019eaccd3f84a316693b10633cde35b13d710d` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `1be3c028d82035bb4c8e6803868f1452` | `48d3b7e8c62d358fe05d0adc06120eeb4c989d286a6c75dc497ffc1eb98e81bc` |
-| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `4551b01dbc127d304e9981e2c33e717b` | `b470799843ff1cbdee81aeaefd991671080d6e126fb307204ba9aef22903ccd8` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `9ba9bcc4aa41fd6f0b25be0239a9bb1f` | `032a5e1b182a4093981eaddfd5d8221ccefbeca71610468a4faee11b65b242f5` |
+| `EV3V123ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `8343a43bd5f50bea059a6f7457e2c125` | `b434a1177bdf891b55ea4bb2197a3a1be043a6756f4a375edf39f7845c1802e3` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `dc77ca70aa7b3f6bb8d31e7bfc454567` | `2e7a5efbffa4e23ac005cddaaba00b1625f6739428c09f33e013e5ce045ca4bd` |
+| `EV3V123ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `ecd9549c5f36e5d571651f2368cf947d` | `3def62a5990f834db7fce89da0dc360bed90da1ef6af02e376c666f6aa097b7d` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `0a20d4749887365c396e68022082b0da` | `414d2a8d92d55a70bd2d972c3a232df0962d25100cc78841dbf09989913906ec` |
 
 </details>

@@ -51,6 +51,9 @@
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路
 - Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
@@ -85,7 +88,7 @@
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=796`，共 `899` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
 3. **动态全核睿频解锁（`A134C001` v5 E5 v3 鸡血 DXE 驱动）**
    - 针对本板 `Platform` `IntelSetup` 变量结构（总长 **`0x17CA`** 字节，对应 `OverClocking Feature @0x161E`、`PL1/PL2 @0x13B5/0x13BC`、`Core Max OC Ratio @0x1640`、`Core Voltage Offset @0x1644`/`Prefix @0x1646`、`CLR Max OC Ratio @0x167B`、`CLR Voltage Offset @0x167F`/`Prefix @0x1681`、`SA Voltage Offset @0x1684`/`Prefix @0x1686`、`CLR Min Ratio @0x17A6`）注入精确匹配的 `A134C001-0001-4C34-9A00-000000000001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`）。
-   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且 `MSR 0x8B == 0`、开启 `超频功能总开关` 时，自动解锁单核最高全核睿频，同步 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`）至 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，并动态下发 IA / CLR / SA 三路独立负压（`5–110 mV`，`5 mV` 步进，Domain 3 先以 `0x80000310` 探测，默认 `0 mV` 零风险起步）。
+   - 当识别到 `0x306F2`（Haswell-EP E5 v3）且 `MSR 0x8B == 0`、开启 `超频功能总开关` 时，自动解锁单核最高全核睿频，同步 IFR PL1/PL2（`0`/未启用回退 `205W / 230W`）至 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，并动态下发 IA / CLR / SA 三路独立负压（`5–110 mV`，`5 mV` 步进，Domain 3 先以 `0x80000310` 探测，默认 `0 mV` 零风险起步）。
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`0xEC0360..0xEC8B60`) 与 `FIT[5]` (`0xD90050`) 移除 Haswell-EP `0x000306F2 rev 0x43` 微码，**完整保留末尾 `MPDT` 结构** (`0xEC8B60`) 及 `0x000406F1 rev 0x0B000036`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码。
 5. **移植原生 Resizable BAR `PciBus` 引擎（与`大于 4G 地址解码`单开关联动，免 `ReBarState.exe`）**
@@ -127,9 +130,9 @@ Koenao-X99-EV3/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` 字节 (`16MB`) | 原厂 `ZX-99EV3 V1.51` 16MB 底包备份（`A9EV3403`） | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9b2e7331adffcd74daa594460e1714b7` | `29ba3bbc0ed1f1c4b0881a7872f8ae2b2dc1e312e2334bd7bff5232aa8ba862e` |
-| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `fba085b0f4710a94aa6cd5ea12d760d4` | `b50c73189402e222c1a43c42f9f6ccdc50d80b260a6bd733bb416f27a8199c9b` |
-| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `d34424d634b502a4eb5ab33b5aa3e6b9` | `4b6b48e97d42fe77b01a3e9e8943e4443c32248658b69c8c3a4596fa65665bc1` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2f626a5ed3e753ee0ab570b4c1a3267d` | `1972f5f862d92f8a1a1dd127ab67474284319d51f511893b3c6a0369a14e07e9` |
+| `EV3ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `69c7761fa319a6f47a2739e2099eea19` | `d2123de1f3ec2e967c981fef2441795b0d569f725afb8b77d7ec52ae82942dea` |
+| `EV3ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `a4fb35b8cfbb1c10ded693191f155048` | `47c714e1af1402006ff5d4d8eaebcc33eff5c00036eeec4e4895f00197bb8a33` |
+| `EV3ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `5aa097efbd2c7e115f75966f70180f3e` | `78cd18547b4648301aba7d979b637a185dc43db557f69d4e95d9b9793f101f17` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `5c47c0feffcfd77ab98aa2cc84621d4c` | `74555aff663a93099d0a47e7ca18e691cb1607afe038c6cb2d71d45c5b00426f` |
 
 </details>

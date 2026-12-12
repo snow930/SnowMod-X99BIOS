@@ -55,6 +55,9 @@ Deeply customized based on `99T8V20.bin` from the official HUANANZHI `X99-T8` pa
 > [!WARNING]
 > **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v4 undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop).
@@ -136,10 +139,10 @@ Huananzhi-X99-T8-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`T8V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1e8f0687b8033fd1a44febecf405c798` | `f136eeba414c53690d1ca6300237e40fbd5a8d6358e0f2edf9aa2dc08fcb3926` |
-| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `921c47bdfb2e4acaaf208c6482effb81` | `4a2d27ab365a8603a91420b6b434e03aacfdd533c252c0c6a32505dbe6b66cf5` |
-| **`T8V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e3d2e02133f263bfefbcf462b1d5b046` | `5ffb9294920b5a9656313ffba948f3e67879cd3d4bbceb4d9268a223b27a4862` |
-| **`T8V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `ae60d89c50c6d3bea0d5b23aab6809fa` | `a6feb207a2009db178cbc99fc14dc8171cb6a6c399a1488012d104ca445420d2` |
+| **`T8V20ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `f5dbcea9c2dbe1397ed5e0fa1e922b7f` | `568df7a6ac49f6a792016e2cc941c33059c16b20fb3eb2738f708983baa30585` |
+| **`T8V20ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ea976a9a23fd045c9503fff793444308` | `6c123d62d10e4e21f68d1afbb99079fcf339abbad43baedb5d7babbcd37796e0` |
+| **`T8V20ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `e70beb8e6e57eb0ef476906a5e31231e` | `0e2a94b62c0088805e688aacb1d08b267894ca2c7e3abb06a3f71a7dbc3cad6e` |
+| **`T8V20ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `3ecb5c547f2e6fb261abac792d99cb19` | `ba210774e591b19987ecaa749219040ae0be1fe4b8e5ab0d6d4276d155020438` |
 | [`bak/99T8V20.bin`](bak/99T8V20.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`, 2022-10-29) | `e7da87f3e6b5e0ec13e3a4ab79463ec8` | `e370d4da0ca59751286ae1ceb8af6076ad2d7ca171af326eed2c362ddb23aaa7` |
 
 </details>

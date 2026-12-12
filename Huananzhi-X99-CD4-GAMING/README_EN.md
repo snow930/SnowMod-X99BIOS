@@ -55,6 +55,9 @@ Deeply customized based on the official HUANANZHI `X99CD4 GAMING` production sto
 > [!WARNING]
 > **Must-Check Before Tuning Voltage: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (minus sign, pre-configured by default)!** Never change it to `[+]` (the engine safely ignores positive offsets); the valid `A134C001` v5 undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop).
@@ -133,10 +136,10 @@ Huananzhi-X99-CD4-GAMING/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3630e03fbbfeb8cc3987e047251b8e06` | `ae2c08d16291caa9702d89233cd7a34f5933a922a164337ab90bbfee543b0740` |
-| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `0e39efc6a15f34806a65502275b97a85` | `d999b484527d7746bae2319f18f5d7027e021d66c13b36313bae32f8b4ed539c` |
-| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `533846abdeed7e31b34941fbec94b0ba` | `14d10701b973cb89b2d5efac2f99a1f720d425ca2dcaeeabdcc4cce884a280dd` |
-| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `a7834ad918d032b58c32b9e7cb21fda7` | `19861ad0493699d92e35dcbb7ed91b20d8d7284a1f6afcfc7588d366e6493e62` |
+| **`CD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c633ed9f164db74f548d71ce6216ff50` | `c9fabb7fc72b897680ea8fecffbd0684525694603c6db361ca622b2b3d552a0f` |
+| **`CD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7030d122a1674b701502ef2158ddf377` | `736a0e00283175f7e256fad28b725f148ef6c6c15eadeb242237e03dc42525e3` |
+| **`CD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9859a64e8c228ddd63af43b8b3345407` | `32603842c38d9d86d429fea250e24c2d45f827f22a852cee7c8056b28998063e` |
+| **`CD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `fef7fe66f33a1dff5b25039bcfed354c` | `533e868688e27d921e6dfeeb9a83ce64c0b8ed92c4790137db13cfb0d4dfb62a` |
 | [`bak/X9CD4002.bin`](bak/X9CD4002.bin) | `16,777,216` | Stock 16MB base image (`X9CD4002`, 2025-02-12) | `c43835925809543ee5ad0c710faf2d18` | `cc3787f7e7c5dd216dd4240abf20f42bb9e4e6860da5e4b7d6a8a14e3c8723eb` |
 
 </details>

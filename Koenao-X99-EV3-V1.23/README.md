@@ -51,6 +51,9 @@
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路
 - Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
@@ -122,9 +125,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d0117bb1d3c61c7f1d9d61b4553ca1af` | `410c6ef0d80704c9e5bfe3dba5019eaccd3f84a316693b10633cde35b13d710d` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1be3c028d82035bb4c8e6803868f1452` | `48d3b7e8c62d358fe05d0adc06120eeb4c989d286a6c75dc497ffc1eb98e81bc` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `4551b01dbc127d304e9981e2c33e717b` | `b470799843ff1cbdee81aeaefd991671080d6e126fb307204ba9aef22903ccd8` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9ba9bcc4aa41fd6f0b25be0239a9bb1f` | `032a5e1b182a4093981eaddfd5d8221ccefbeca71610468a4faee11b65b242f5` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `8343a43bd5f50bea059a6f7457e2c125` | `b434a1177bdf891b55ea4bb2197a3a1be043a6756f4a375edf39f7845c1802e3` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `dc77ca70aa7b3f6bb8d31e7bfc454567` | `2e7a5efbffa4e23ac005cddaaba00b1625f6739428c09f33e013e5ce045ca4bd` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `ecd9549c5f36e5d571651f2368cf947d` | `3def62a5990f834db7fce89da0dc360bed90da1ef6af02e376c666f6aa097b7d` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `0a20d4749887365c396e68022082b0da` | `414d2a8d92d55a70bd2d972c3a232df0962d25100cc78841dbf09989913906ec` |
 
 </details>

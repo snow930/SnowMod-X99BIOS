@@ -39,10 +39,8 @@ $Variants = @(
     @{ Key = '2'; Label = '[2] ReBarDxe 原版默认版   (PF7ZH_DEF_8M.bin)  [老显卡/无 GOP 兼容]'; Desc = @(); Img = 'PF7ZH_DEF_8M.bin' }
     @{ Key = '3'; Label = '[3] 原生 ReBAR 甜点默认版 (PF7ZH_NATIVE_8M.bin)  [免 ReBarState.exe]'; Desc = @(); Img = 'PF7ZH_NATIVE_8M.bin' }
     @{ Key = '4'; Label = '[4] 原生 ReBAR 原版默认版 (PF7ZH_NATIVE_DEF_8M.bin)  [免工具 + 老显卡兼容]'; Desc = @(); Img = 'PF7ZH_NATIVE_DEF_8M.bin' }
-    @{ Key = '5'; Label = '[5] ReBarDxe v5 试验版   (PF7ZH_V5_8M.bin)  [支持 SA 负压 · 暂未实测]'; Desc = @(); Img = 'PF7ZH_V5_8M.bin' }
-    @{ Key = '6'; Label = '[6] 原生 ReBAR v5 试验版 (PF7ZH_NATIVE_V5_8M.bin)  [免工具 + SA 负压 · 暂未实测]'; Desc = @(); Img = 'PF7ZH_NATIVE_V5_8M.bin' }
 )
-$MenuPrompt = '请输入选项编号 [1-6] (其他键退出): '
+$MenuPrompt = '请输入选项编号 [1-4] (其他键退出): '
 $NoticeLines = @(
     '说明 / Note: 本脚本仅覆盖 8MB BIOS 区域，不改动原厂 ME 与描述符区。'
     'This writes ONLY the 8MB BIOS region and leaves IFD/ME intact.'

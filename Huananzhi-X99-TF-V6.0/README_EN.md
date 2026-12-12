@@ -58,6 +58,9 @@ Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bi
 > **Check the offset sign carefully: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative undervolt)!**  
 > This `A134C001` v5 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 
 1. Once in Windows, double-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) and press `Y` to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will trigger an automatic repair boot loop).
@@ -107,7 +110,7 @@ Deeply customized following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, default `启用`/`Enabled`); set to `禁用` (`Disabled`) to skip all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core / Ring / SA offset settings and writes independently to `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probes `0x80000310` before writing `0x80000311`, supporting `-5 ~ -110 mV`, `5 mV` steps, safe `0 mV` default);
    - **SDM-Standard Hardware Check**: Strictly follows `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on E5 v4 or microcode-loaded CPUs;
-   - **IFR PL1/PL2 Power Limit Sync**: Reads IFR-configured PL1/PL2 (disabled falls back to `220W / 250W`, upper-clamped with `PL2 >= PL1` enforced) and writes to `MSR 0x610` and PCU CSR.
+   - **IFR PL1/PL2 Power Limit Sync**: Reads IFR-configured PL1/PL2 (disabled falls back to `205W / 230W`, upper-clamped with `PL2 >= PL1` enforced) and writes to `MSR 0x610` and PCU CSR.
 3. **Precision Microcode Cleanup (Supports E5 v3 Turbo Unlock & E5 v4 Drop-In)**:
    - Completely removes `0x306F2` (Haswell-EP production microcode) from the microcode FFS and FIT table while fully retaining `0x306F1`, `0x406F0`, and **`0x406F1` rev `0x0B00002E` (Broadwell-EP E5 v4 production)**; remaining entries are compacted forward with `FIT` Type `0x01` pointers updated in sync, and **`MPDT` is fully preserved**;
    - `x99_rom_inspect.py verify` all checks `PASS`: first 8 MB byte-for-byte parity, 8M slice parity, 3 top-level FVs & all FFS checksums valid, `FIT` pointers valid, and `0x306F2` removed.
@@ -157,10 +160,10 @@ Huananzhi-X99-TF-V6.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `939ddeefdd039fea4ebcbaf2478c86eb` | `907fcb70c0c842c7a84a5495469accf5e2b624d857ae9221b68132c9fd83f5cf` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `db7adaca967256105930a5f2085c88ad` | `a1492f6402f946ab03dc7a89bec6da133dd589bfa371aabcd1bbb1580068beda` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `3b83abf871182995fa4f73a087c6e22d` | `e97a1cbd7535244cba222a97bd4c5d6293baa6a6808b1207cc2c5a3db0b3a92c` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `98825e349a91167cc84eab5bf4e3e676` | `92daa97642ba931528a044c798875f11cf0683cb5536e418fcb708271fac7d97` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `23e698f6d37efca9a8a3df583a88ad50` | `a7426d2fedbf55a365c931d46297ff13d5eef78dbccc428aef8b510540f1d0e8` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `f3c834f90d9637346974181432a4330a` | `1da60445948aa0f843b902124af69026d0dff1a94c8538e1e0cca109479378dd` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `04e2f613d8f4241671aacb698a4103c5` | `c4a3a3c49a9cf266f3ab2070cb71ff06cd62649e16a33cd7f6adc5626ce53096` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `89cec6354f42ff083b7bc172e925421f` | `48371d970cd616544736440c0813e64163b5700784327bf6a65b503b24da6c5f` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > Verification command (Windows PowerShell): `Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`. Verify that the MD5 / SHA-256 of `*_8M.bin` matches the table above before flashing.

@@ -7,6 +7,11 @@
 
 在需要解析、提取或查找 UEFI/BIOS 固件镜像时，优先直接调用 `G:\_x99_tools\bin` 下的对应工具（默认优先使用 64 位版本）。
 
+# 本机基准参考 BIOS
+
+`g:\DOWNS\X99-BIOS\repo\Huananzhi-X99-TF-V3.0-ReBAR-Native` 是**本机实机在用的 BIOS**（含 `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin` 等完整调试与实测产物），本机调试与验证最为方便。
+在分析、移植、排查或对比其他主板固件时，**优先以 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 作为首选参照基线进行对比**。
+
 # README 主板一览表格规范
 
 维护根目录 `README.md` 与 `README_EN.md` 的分品牌主板一览表时，必须遵循以下规范：
@@ -21,11 +26,11 @@
    - 第 1 列（`主板型号与说明`）内容较长时允许自然双行显示。
 4. **HTML 写法约束**：`<td>` 内统一使用标准 HTML 标签（`<strong>`、`<code>`、`<a href="...">`），URL 中的 `&` 转义为 `&amp;`，避免残留未解析的 Markdown 语法或 `[...][...]` 引用式链接。
 
-# X99 魔改任务分工与 `dsh` 委托规范
+# X99 魔改任务分工与 `dsh` 调用约束
 
-1. **阶段 1–5.5（底层二进制改造）主会话直出**：微码清理与 `FIT`/`MPDT` 维护、`A134C001` v5 + `PpmInitialize` 防覆写、`PciBus` 原生 ReBAR 反汇编重定位、IFR 菜单解锁与 `$SPF`/四重默认值同步、`SnowModBrandDxe` 与 `AMITSE` 顶底栏等结构性改造，直接在主会话中按成熟套路写脚本一次跑完（通常 10–15 分钟），**不要**整包外包给 `dsh`。
-2. **阶段 6（纯词条批量翻译）委托 `dsh`**：仅将 `untranslated.json` → `board_overrides.json` 这类纯耗 token 的文本翻译/校对任务委托给 `dsh`（`cospan`），本机再执行 `x99_bios_localize.py build` / `verify` 与阶段 7 终检打包。
-3. **`dsh` 模型与推理档位约束**：调用 `dsh` 时统一使用 **DeepSeek v4.1 + `--effort high`**，**禁止使用 `--effort max`**。
+1. **禁止主动 / 自动调用 `dsh`**：**仅当用户明确提出需要调用 `dsh` 时才调用 `dsh`**；未收到用户明确指令时，包括阶段 1–5.5（底层二进制改造）及阶段 6（词条翻译/校对）在内的所有任务，均直接在主会话中完成，**不要**主动或自动外包给 `dsh`（`cospan`）。
+2. **阶段 1–5.5（底层二进制改造）主会话直出**：微码清理与 `FIT`/`MPDT` 维护、`A134C001` v5 + `PpmInitialize` 防覆写、`PciBus` 原生 ReBAR 反汇编重定位、IFR 菜单解锁与 `$SPF`/四重默认值同步、`SnowModBrandDxe` 与 `AMITSE` 顶底栏等结构性改造，直接在主会话中按成熟套路写脚本一次跑完（通常 10–15 分钟）。
+3. **`dsh` 模型与推理档位约束**：仅在用户明确要求调用 `dsh` 时触发，且统一使用 **DeepSeek v4.1 + `--effort high`**，**禁止使用 `--effort max`**。
 
 # Issue 故障排查与回复规范
 

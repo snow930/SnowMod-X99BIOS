@@ -50,6 +50,9 @@ Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`b
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** This firmware presets the default prefix to `[-]`; do not change it to `[+]`, and always stress-test stability after lowering voltage.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 
 1. In Windows, double-click (or right-click → Run as administrator) **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (prevents Win11 24H2/25H2 from auto-updating microcode and breaking turbo unlock; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
@@ -87,7 +90,7 @@ Deeply customized from the hardware-dumped **8 MB BIOS-only Region** stock image
    - Built from scratch a **917-glyph** (103 half-width + 814 wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font, verified by `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, 0 terminology blacklist hits, and 100% format specifier match**.
 3. **`A134C001` v5 Full Dynamic Turbo + 3-Rail Undervolting + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
    - Injected single-socket `A134C001` v5 driver (standard dual-GUID DEPEX: `665E3FF6... AND 0067835F...`) targeting this board's `IntelSetup` (total length **`0x17EC`**: `OverClocking Feature = 0x163F`, `Core Max OC Ratio = 0x1661`, `Core Voltage Offset/Prefix = 0x1665/0x1667`, `CLR Max OC Ratio = 0x169C`, `CLR Voltage Offset/Prefix = 0x16A0/0x16A2`, `CLR Min Ratio = 0x17C8`, `Uncore(SA) Voltage Offset/Prefix = 0x16A5/0x16A7`, `PL1 = 0x13D6`, `PL2 = 0x13DD`);
-   - Supports independent `[-]` undervolting (`5–110 mV`) for IA / CLR / SA (probes `0x80000310` before writing `0x80000311`), with `RUN_BUSY` polling; RMW updates to `MSR 0x610` and PCU CSR `0x0A0040E8/EC` (220W/250W fallback + 300W/350W clamp, Lock bit never set) + 3-site `PpmInitialize` patch (retail E5 v3 CPUs remain bounded by `pcode` fuse limits, `[pending hardware verification]`).
+   - Supports independent `[-]` undervolting (`5–110 mV`) for IA / CLR / SA (probes `0x80000310` before writing `0x80000311`), with `RUN_BUSY` polling; RMW updates to `MSR 0x610` and PCU CSR `0x0A0040E8/EC` (205W/230W fallback + 300W/350W clamp, Lock bit never set) + 3-site `PpmInitialize` patch (retail E5 v3 CPUs remain bounded by `pcode` fuse limits, `[pending hardware verification]`).
 4. **Hidden Overclocking Menu Unlocks (With Anti-Gray-Out) & Stock Native ReBAR**
    - Simultaneously removed outer `SuppressIf (0x13FD==0)` and inner `GrayOutIf (0x13FC==1)` on `OverClocking Feature (0x03F0)`, and unlocked `Page Policy`, `Memory Training`, and `XE Ratio Limit`; `Form 0x0081` is already exposed in stock, so `$SPF (FE612B72)` only synchronizes 20 default items without pointer shifting;
    - Stock `PciBus (3C1DE39F)` already includes native ExtCap `0x15` ReBAR (`@0xD736` reading `Setup[0x48]/[0x49]`); `PciBus` is left untouched, with `Above 4G` + `Re-Size BAR Support` enabled and `CSM` disabled by default.
@@ -116,8 +119,8 @@ Kingbox-X99-Ultra-D4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBUD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `a1789073bf0b55cb1d5c0ae4289edbf2` | `caea53d46c54c1c9384dd4c6082b3a10e4ccf5a7e00301b0df4d192c6a102f64` |
-| **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `8972e1013a522cf52e9591804efe60cf` | `4422896c872f1accd3d31c97b20e5ff38a4d187f1aae13b8436bcdb7a56df8ed` |
+| **`KBUD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only Region (`fptw64 -bios` flash) | `192bc974c02e5cabf0dc571d3b8c0fa0` | `f1f6b03e74520b8e7eb5eac3e2a2a8078f2544a3a26b1611b552e84e6140fc6d` |
+| **`KBUD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `bcfd16a103173abd1a7216c73be0888a` | `8aa9f43574df355283916cab7790b2630cb6d4a5deb0d27e69c7f12189adb53e` |
 | [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) | `8,388,608` | Stock 8MB BIOS Region base image (`X9UD4001`) | `0cd41b5083bc3debed910be681eaaa1b` | `b062c5dd550a6f5440ca9e70a1a8e8d4e89aecaa321c128543b6856b548c3b62` |
 
 </details>

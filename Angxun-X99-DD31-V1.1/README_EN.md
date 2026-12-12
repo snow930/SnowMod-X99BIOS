@@ -21,7 +21,6 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-DD31 V1.1 Dual-Socket (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 2. **Choose `[1]`, `[2]`, or Optional `[3]` When Flashing**: The flash script prompts you to select an edition — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`DD31ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`DD31ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output); if you want to test dual-socket SA Uncore undervolting and PCU CSR sync, select **`[3]` `v5` Experimental Edition** (`DD31ZH_V5_8M.bin` / `DD31ZH_V5.ROM`, ⚠️ **not yet hardware-tested**, equipped with `A134C001` v5 + [`src/Dd31MpAll_v5.efi`](src/Dd31MpAll_v5.efi), supporting 3-rail IA/CLR/SA `5–110 mV` while preserving stock `PpmInitialize`). The safe default recommendation remains the community-verified `[1]` primary edition on dual E5-2696 v3.
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`** (automatically backs up the original BIOS to `BACKUP_BIOS_PRE_DD31.BIN`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 
 ---
@@ -53,6 +52,9 @@ Deeply customized from Angxun's official **X99-DD31 V1.1** "High-Benchmark Cross
 
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -143,8 +145,6 @@ Angxun-X99-DD31-V1.1/
 ├─ DD31ZH_DEF_8M.bin                   # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ DD31ZH.ROM                          # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ DD31ZH_DEF.ROM                      # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ DD31ZH_V5_8M.bin                    # Optional v5 experimental 8MB (A134C001 v5 + Dd31MpAll_v5 3-rail undervolt, ⚠️ untested)
-├─ DD31ZH_V5.ROM                       # Optional v5 experimental 16MB (A134C001 v5 + Dd31MpAll_v5 3-rail undervolt, ⚠️ untested)
 ├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
 ├─ FLASH_WINDOWS_DD31_FULL.bat         # Windows fallback: auto-elevate + backup + full 16MB flash
 ├─ X_DD31.bat / X_DD31_NOBACKUP.bat    # DOS: full 16MB flash scripts
@@ -157,12 +157,10 @@ Angxun-X99-DD31-V1.1/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD31ZH_8M.bin`** | 8,388,608 | `30fb1b7edd1b13483c6dea99f5900ba8` | `1f5392d5e2ac6353fba35a352de903e4ce2cb73cfe85739615b06b553f14f403` |
-| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `e8d28209636e8f75813fb06e61ec33b2` | `d88835afa58b97d1b2f109a40fa0b76573da96294f70b52e2b43b496e1952d47` |
-| **`DD31ZH.ROM`** | 16,777,216 | `38bc9c9ed25715273345d20e2cc4c8f1` | `dcdc78808607467d9ae1ab1a45b7903a2a2ab45466981898b57620a835095454` |
-| **`DD31ZH_DEF.ROM`** | 16,777,216 | `6a2cea84d9d2740bd26afa77047d1757` | `cec1697f3b549411109570aefedfd88c9bd26e9341dfc140b85e647e7138d0ca` |
-| **`DD31ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `76cf7c68dba80fb98d71ad3e947e951c` | `3c58af349ef0a142be6f346221a8239f637b693b56ce3ba320448a408623fe9e` |
-| **`DD31ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `6e99d4caf7dde2ec8be7973a6f3eb5ad` | `f59efd9dac71e913929f8e5bd37c7634858bd9a0460c90d13322087beb5c04b2` |
+| **`DD31ZH_8M.bin`** | 8,388,608 | `c8fb430595995873e20914e0439d4601` | `53f8dd207d1bd0a0b9a80675e455b19bcf8b62198714ed9bbe04f127b361c8e7` |
+| **`DD31ZH_DEF_8M.bin`** | 8,388,608 | `04d5480d900eb72d004f8c91c305c07e` | `805fc2e148c081b6fcbea7794f85331bf27eb0bda45aa4ae39473229e0e89772` |
+| **`DD31ZH.ROM`** | 16,777,216 | `bba4337801189f190be9b9e161c24840` | `c14afd7b3468fc92657a770c52959419b2ece06379b5c5dbbb77d5f87982e90f` |
+| **`DD31ZH_DEF.ROM`** | 16,777,216 | `16b894ee05d73cbc9131525964ba844d` | `33c6bbd882555e62eb33fa29e8facdce884835c4df5e4a04dca09a083e4e9bd7` |
 | [`bak/X9D31005.bin`](bak/X9D31005.bin) | 16,777,216 | `5782d68006bc1cf2a19d79864dd55338` | `f1ce7916baea89fed55af963fe91571c1d1ab38e18a971051067e12c6498fa5b` |
 
 </details>

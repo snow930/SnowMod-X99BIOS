@@ -25,6 +25,7 @@
       "OFF_CORE_VOLT_NEG": "0x1667",
       "OFF_PL1_EN": "0x13D8",
       "OFF_PL1_VAL": "0x13D6",
+      "OFF_PL1_TIME_WIN": "0x13D9",
       "OFF_PL2_EN": "0x13DC",
       "OFF_PL2_VAL": "0x13DD",
       "OFF_CLR_MAX_RATIO": "0x169C",
@@ -32,7 +33,9 @@
       "OFF_CLR_VOLT_NEG": "0x16A2",
       "OFF_CLR_MIN_RATIO": "0x17C8",
       "OFF_SA_VOLT_MV": "0x16A5",
-      "OFF_SA_VOLT_NEG": "0x16A7"
+      "OFF_SA_VOLT_NEG": "0x16A7",
+      "OFF_SVID_SUPPORT": "0x16AE",
+      "OFF_SVID_VOLT_MV": "0x16AF"
     },
     "0x17CB": {
       "INTEL_SETUP_SIZE": "0x17CB",
@@ -42,6 +45,7 @@
       "OFF_CORE_VOLT_NEG": "0x1646",
       "OFF_PL1_EN": "0x13B7",
       "OFF_PL1_VAL": "0x13B5",
+      "OFF_PL1_TIME_WIN": "0x13B8",
       "OFF_PL2_EN": "0x13BB",
       "OFF_PL2_VAL": "0x13BC",
       "OFF_CLR_MAX_RATIO": "0x167B",
@@ -49,7 +53,9 @@
       "OFF_CLR_VOLT_NEG": "0x1681",
       "OFF_CLR_MIN_RATIO": "0x17A7",
       "OFF_SA_VOLT_MV": "0x1684",
-      "OFF_SA_VOLT_NEG": "0x1686"
+      "OFF_SA_VOLT_NEG": "0x1686",
+      "OFF_SVID_SUPPORT": "0x168D",
+      "OFF_SVID_VOLT_MV": "0x168E"
     },
     "0x17CA": {
       "INTEL_SETUP_SIZE": "0x17CA",
@@ -59,6 +65,7 @@
       "OFF_CORE_VOLT_NEG": "0x1646",
       "OFF_PL1_EN": "0x13B7",
       "OFF_PL1_VAL": "0x13B5",
+      "OFF_PL1_TIME_WIN": "0x13B8",
       "OFF_PL2_EN": "0x13BB",
       "OFF_PL2_VAL": "0x13BC",
       "OFF_CLR_MAX_RATIO": "0x167B",
@@ -66,7 +73,9 @@
       "OFF_CLR_VOLT_NEG": "0x1681",
       "OFF_CLR_MIN_RATIO": "0x17A6",
       "OFF_SA_VOLT_MV": "0x1684",
-      "OFF_SA_VOLT_NEG": "0x1686"
+      "OFF_SA_VOLT_NEG": "0x1686",
+      "OFF_SVID_SUPPORT": "0x168D",
+      "OFF_SVID_VOLT_MV": "0x168E"
     },
     "0x17C5": {
       "INTEL_SETUP_SIZE": "0x17C5",
@@ -76,6 +85,7 @@
       "OFF_CORE_VOLT_NEG": "0x1641",
       "OFF_PL1_EN": "0x13B2",
       "OFF_PL1_VAL": "0x13B0",
+      "OFF_PL1_TIME_WIN": "0x13B3",
       "OFF_PL2_EN": "0x13B6",
       "OFF_PL2_VAL": "0x13B7",
       "OFF_CLR_MAX_RATIO": "0x1676",
@@ -83,7 +93,9 @@
       "OFF_CLR_VOLT_NEG": "0x167C",
       "OFF_CLR_MIN_RATIO": "0x17A1",
       "OFF_SA_VOLT_MV": "0x167F",
-      "OFF_SA_VOLT_NEG": "0x1681"
+      "OFF_SA_VOLT_NEG": "0x1681",
+      "OFF_SVID_SUPPORT": "0x1688",
+      "OFF_SVID_VOLT_MV": "0x1689"
     },
     "0x17A4": {
       "INTEL_SETUP_SIZE": "0x17A4",
@@ -93,6 +105,7 @@
       "OFF_CORE_VOLT_NEG": "0x1620",
       "OFF_PL1_EN": "0x1391",
       "OFF_PL1_VAL": "0x138F",
+      "OFF_PL1_TIME_WIN": "0x1392",
       "OFF_PL2_EN": "0x1395",
       "OFF_PL2_VAL": "0x1396",
       "OFF_CLR_MAX_RATIO": "0x1655",
@@ -100,7 +113,9 @@
       "OFF_CLR_VOLT_NEG": "0x165B",
       "OFF_CLR_MIN_RATIO": "0x1780",
       "OFF_SA_VOLT_MV": "0x165E",
-      "OFF_SA_VOLT_NEG": "0x1660"
+      "OFF_SA_VOLT_NEG": "0x1660",
+      "OFF_SVID_SUPPORT": "0x1667",
+      "OFF_SVID_VOLT_MV": "0x1668"
     }
   },
   "boards": [
@@ -137,6 +152,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -144,7 +160,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -203,11 +221,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D3MAX10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-D3MAX10-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-D3MAX (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.1 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3MAX10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.1 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3MAX10-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MD3001",
@@ -271,6 +289,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -278,7 +297,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -327,11 +348,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-2D3",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-2D3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-2D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.02 / SnowMod-2D3",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-2D3 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.02 / SnowMod-2D3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-2D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X92D3006",
@@ -395,6 +416,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -402,7 +424,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -461,11 +485,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99A3V12-V10",
-        "brand_bios_date": "12/10/2026",
+        "brand_tag": "SnowMod-X99A3V12-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-A3 V1.2 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.2 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99A3V12-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.2 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99A3V12-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99A3004",
@@ -507,21 +531,19 @@
         "def_8m": "DD31ZH_DEF_8M.bin",
         "all_8m": [
           "DD31ZH_8M.bin",
-          "DD31ZH_DEF_8M.bin",
-          "DD31ZH_V5_8M.bin"
+          "DD31ZH_DEF_8M.bin"
         ],
         "all_rom": [
           "DD31ZH.ROM",
-          "DD31ZH_DEF.ROM",
-          "DD31ZH_V5.ROM"
+          "DD31ZH_DEF.ROM"
         ]
       },
       "flash_script_prefix": "DD31",
       "sockets": 2,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "AngxuA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17EC",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17EC",
@@ -531,6 +553,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -538,17 +561,19 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
         "enabled": true,
         "module_name": "Dd31MpAll",
         "var_prefix": "Dd31",
-        "has_sa_csr": false
+        "has_sa_csr": true
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigA"
       },
       "setup": {
@@ -590,11 +615,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-DD31",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-DD31-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-DD31 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.1 / SnowMod-DD31",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-DD31 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.1 / SnowMod-DD31-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-DD31-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9D31005",
@@ -658,6 +683,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -665,7 +691,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -712,11 +740,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-DD41-V1.0",
-        "brand_bios_date": "12/04/2026",
+        "brand_tag": "SnowMod-DD41-V1.0-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-DD41 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-DD41-V1.0",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-DD41-V1.0 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-DD41-V1.0-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-DD41-V1.0-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9D41005",
@@ -780,6 +808,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -787,7 +816,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -846,11 +877,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AXP3-10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-AXP3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-P3 V5.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V5.23 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3-10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V5.23 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXP3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99P3005",
@@ -914,6 +945,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -921,7 +953,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -970,11 +1004,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-XP8D3-005",
-        "brand_bios_date": "12/03/2026",
+        "brand_tag": "SnowMod-XP8D3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-P8D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.2 / SnowMod-XP8D3-005",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XP8D3-005 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.2 / SnowMod-XP8D3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XP8D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "XP8D3005",
@@ -1016,21 +1050,19 @@
         "def_8m": "XD3ZH_DEF_8M.bin",
         "all_8m": [
           "XD3ZH_8M.bin",
-          "XD3ZH_DEF_8M.bin",
-          "XD3ZH_V5_8M.bin"
+          "XD3ZH_DEF_8M.bin"
         ],
         "all_rom": [
           "XD3ZH.ROM",
-          "XD3ZH_DEF.ROM",
-          "XD3ZH_V5.ROM"
+          "XD3ZH_DEF.ROM"
         ]
       },
       "flash_script_prefix": "XD3",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "AngxuA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17EC",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17EC",
@@ -1040,6 +1072,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -1047,14 +1080,16 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
         "enabled": false
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigA"
       },
       "setup": {
@@ -1096,11 +1131,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-XD3",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-XD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-XD3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.11 / SnowMod-XD3",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XD3 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.11 / SnowMod-XD3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9XD3003",
@@ -1164,6 +1199,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -1171,7 +1207,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -1230,11 +1268,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AXDM310",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-AXDM310-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-DM3 V3.2 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.2 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXDM310 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.2 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXDM310-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9DM3008",
@@ -1278,25 +1316,21 @@
           "PF7ZH_8M.bin",
           "PF7ZH_DEF_8M.bin",
           "PF7ZH_NATIVE_8M.bin",
-          "PF7ZH_NATIVE_DEF_8M.bin",
-          "PF7ZH_NATIVE_V5_8M.bin",
-          "PF7ZH_V5_8M.bin"
+          "PF7ZH_NATIVE_DEF_8M.bin"
         ],
         "all_rom": [
           "PF7ZH.ROM",
           "PF7ZH_DEF.ROM",
           "PF7ZH_NATIVE.ROM",
-          "PF7ZH_NATIVE_DEF.ROM",
-          "PF7ZH_NATIVE_V5.ROM",
-          "PF7ZH_V5.ROM"
+          "PF7ZH_NATIVE_DEF.ROM"
         ]
       },
       "flash_script_prefix": "PF7",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "HSGMXA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17CB",
@@ -1306,6 +1340,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -1313,24 +1348,21 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
         "enabled": false
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigA"
       },
       "setup": {
         "setup_size": "0x53",
         "sweetspot_deltas": [
-          {
-            "offset": "0xA",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -1362,11 +1394,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-PF7",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-PF7-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-PF7 (SnowMod-X99BIOS)",
-        "brand_bb_version": "PF7 / SnowMod-PF7",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-PF7 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "PF7 / SnowMod-PF7-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-PF7-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99911",
@@ -1408,21 +1440,19 @@
         "def_8m": "AD3ZH_DEF_8M.bin",
         "all_8m": [
           "AD3ZH_8M.bin",
-          "AD3ZH_DEF_8M.bin",
-          "AD3ZH_V5_8M.bin"
+          "AD3ZH_DEF_8M.bin"
         ],
         "all_rom": [
           "AD3ZH.ROM",
-          "AD3ZH_DEF.ROM",
-          "AD3ZH_V5.ROM"
+          "AD3ZH_DEF.ROM"
         ]
       },
       "flash_script_prefix": "AD3",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "HuanaA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17CB",
@@ -1432,6 +1462,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -1439,24 +1470,21 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
         "enabled": false
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigB"
       },
       "setup": {
         "setup_size": "0x7D",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x48",
             "stock": 0,
@@ -1488,11 +1516,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AD3-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-AD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-AD3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V4.4 / SnowMod-AD3-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AD3-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V4.4 / SnowMod-AD3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9AD3008",
@@ -1556,6 +1584,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -1563,7 +1592,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -1576,11 +1607,6 @@
       "setup": {
         "setup_size": "0x7E",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x48",
             "stock": 0,
@@ -1627,11 +1653,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AD3V3-V10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-AD3V3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-AD3 V3.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V4.5 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AD3V3-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V4.5 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AD3V3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9AD3010",
@@ -1695,6 +1721,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -1702,7 +1729,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -1715,11 +1744,6 @@
       "setup": {
         "setup_size": "0x7E",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x47",
             "stock": 0,
@@ -1756,11 +1780,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99BD3-135",
-        "brand_bios_date": "12/03/2026",
+        "brand_tag": "SnowMod-X99BD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-BD3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.35 / SnowMod-135",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99BD3-135 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.35 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99BD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9BD3011",
@@ -1824,6 +1848,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -1831,7 +1856,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -1890,11 +1917,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-CD4-V10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-CD4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-CD4 GAMING (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-CD4-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-CD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9CD4002",
@@ -1958,6 +1985,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -1965,7 +1993,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -1978,6 +2008,11 @@
       "setup": {
         "setup_size": "0x53",
         "sweetspot_deltas": [
+          {
+            "offset": "0xA",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -2009,11 +2044,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99F8-V50",
-        "brand_bios_date": "12/05/2026",
+        "brand_tag": "SnowMod-X99F8-V50-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-F8 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V5.0 / SnowMod-X99F8-V50",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99F8-V50 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V5.0 / SnowMod-X99F8-V50-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99F8-V50-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99916",
@@ -2080,6 +2115,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -2087,7 +2123,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -2103,11 +2141,6 @@
       "setup": {
         "setup_size": "0x7D",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x48",
             "stock": 0,
@@ -2159,11 +2192,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-F8D-V2.1",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-F8D-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-F8D V2.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.0 / SnowMod-F8D-V2.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-F8D-V2.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.0 / SnowMod-F8D-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-F8D-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9F8D006",
@@ -2215,8 +2248,8 @@
       "flash_script_prefix": "QD4",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
+        "primary_gen": "v5-C",
+        "diag_tag": "HuanaA134Dig",
         "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
@@ -2227,6 +2260,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -2234,7 +2268,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -2247,6 +2283,11 @@
       "setup": {
         "setup_size": "0x53",
         "sweetspot_deltas": [
+          {
+            "offset": "0xA",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -2278,11 +2319,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-QD4-12",
-        "brand_bios_date": "12/07/2026",
+        "brand_tag": "SnowMod-QD4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-QD4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-12",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-QD4-12 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-QD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "H81X9903",
@@ -2346,6 +2387,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -2353,7 +2395,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -2366,6 +2410,11 @@
       "setup": {
         "setup_size": "0x53",
         "sweetspot_deltas": [
+          {
+            "offset": "0xA",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -2407,11 +2456,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-T8V2010",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-T8V2010-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-T8 GAMING V2.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8V2010 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8V2010-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99916",
@@ -2478,6 +2527,7 @@
           "OFF_CORE_VOLT_NEG": "0x1620",
           "OFF_PL1_EN": "0x1391",
           "OFF_PL1_VAL": "0x138F",
+          "OFF_PL1_TIME_WIN": "0x1392",
           "OFF_PL2_EN": "0x1395",
           "OFF_PL2_VAL": "0x1396",
           "OFF_CLR_MAX_RATIO": "0x1655",
@@ -2485,7 +2535,9 @@
           "OFF_CLR_VOLT_NEG": "0x165B",
           "OFF_CLR_MIN_RATIO": "0x1780",
           "OFF_SA_VOLT_MV": "0x165E",
-          "OFF_SA_VOLT_NEG": "0x1660"
+          "OFF_SA_VOLT_NEG": "0x1660",
+          "OFF_SVID_SUPPORT": "0x1667",
+          "OFF_SVID_VOLT_MV": "0x1668"
         }
       },
       "mp_all": {
@@ -2498,6 +2550,11 @@
       "setup": {
         "setup_size": "0x7B",
         "sweetspot_deltas": [
+          {
+            "offset": "0x2A",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x42",
             "stock": 0,
@@ -2534,11 +2591,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-T8-V60",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-T8-V60-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-T8 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V6.0 / SnowMod-T8",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8-V60 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V6.0 / SnowMod-T8-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-T8-V60-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "HN368001",
@@ -2605,6 +2662,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -2612,7 +2670,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -2625,6 +2685,11 @@
       "setup": {
         "setup_size": "0x53",
         "sweetspot_deltas": [
+          {
+            "offset": "0xA",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -2660,11 +2725,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-TF-V3R-v5",
-        "brand_bios_date": "12/07/2026",
+        "brand_tag": "SnowMod-TF-V3R-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-TF (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.0 / SnowMod-V3R-v5",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V3R-v5 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.0 / SnowMod-V3R-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V3R-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "G3X99916",
@@ -2731,6 +2796,7 @@
           "OFF_CORE_VOLT_NEG": "0x1620",
           "OFF_PL1_EN": "0x1391",
           "OFF_PL1_VAL": "0x138F",
+          "OFF_PL1_TIME_WIN": "0x1392",
           "OFF_PL2_EN": "0x1395",
           "OFF_PL2_VAL": "0x1396",
           "OFF_CLR_MAX_RATIO": "0x1655",
@@ -2738,7 +2804,9 @@
           "OFF_CLR_VOLT_NEG": "0x165B",
           "OFF_CLR_MIN_RATIO": "0x1780",
           "OFF_SA_VOLT_MV": "0x165E",
-          "OFF_SA_VOLT_NEG": "0x1660"
+          "OFF_SA_VOLT_NEG": "0x1660",
+          "OFF_SVID_SUPPORT": "0x1667",
+          "OFF_SVID_VOLT_MV": "0x1668"
         }
       },
       "mp_all": {
@@ -2751,6 +2819,11 @@
       "setup": {
         "setup_size": "0x7B",
         "sweetspot_deltas": [
+          {
+            "offset": "0x2A",
+            "stock": 0,
+            "sweetspot": 2
+          },
           {
             "offset": "0x42",
             "stock": 0,
@@ -2802,11 +2875,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-TF-V60",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-TF-V60-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-TF (SnowMod-X99BIOS)",
-        "brand_bb_version": "V6.0 / SnowMod-TF",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V60 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V6.0 / SnowMod-TF-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V60-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "HN368001",
@@ -2872,6 +2945,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -2879,7 +2953,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -2895,11 +2971,6 @@
       "setup": {
         "setup_size": "0x70",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x39",
             "stock": 0,
@@ -2940,11 +3011,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-JS8D3-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-JS8D3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-8D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "1.0 / SnowMod-JS8D3-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JS8D3-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "1.0 / SnowMod-JS8D3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JS8D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "KLX99017",
@@ -3008,6 +3079,7 @@
           "OFF_CORE_VOLT_NEG": "0x1620",
           "OFF_PL1_EN": "0x1391",
           "OFF_PL1_VAL": "0x138F",
+          "OFF_PL1_TIME_WIN": "0x1392",
           "OFF_PL2_EN": "0x1395",
           "OFF_PL2_VAL": "0x1396",
           "OFF_CLR_MAX_RATIO": "0x1655",
@@ -3015,7 +3087,9 @@
           "OFF_CLR_VOLT_NEG": "0x165B",
           "OFF_CLR_MIN_RATIO": "0x1780",
           "OFF_SA_VOLT_MV": "0x165E",
-          "OFF_SA_VOLT_NEG": "0x1660"
+          "OFF_SA_VOLT_NEG": "0x1660",
+          "OFF_SVID_SUPPORT": "0x1667",
+          "OFF_SVID_VOLT_MV": "0x1668"
         }
       },
       "mp_all": {
@@ -3028,11 +3102,6 @@
       "setup": {
         "setup_size": "0x55",
         "sweetspot_deltas": [
-          {
-            "offset": "0xA",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x1E",
             "stock": 0,
@@ -3068,11 +3137,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-JSD8I-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-JSD8I-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-D8I+ (SnowMod-X99BIOS)",
-        "brand_bb_version": "1.0 / SnowMod-JSD8I-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSD8I-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "1.0 / SnowMod-JSD8I-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSD8I-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99-D007",
@@ -3136,6 +3205,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -3143,7 +3213,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -3159,11 +3231,6 @@
       "setup": {
         "setup_size": "0x70",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x39",
             "stock": 0,
@@ -3206,11 +3273,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-JSV1010-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-JSV1010-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99 V1.0 KLX99018 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSV1010-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSV1010-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "KLX99018",
@@ -3274,6 +3341,7 @@
           "OFF_CORE_VOLT_NEG": "0x1641",
           "OFF_PL1_EN": "0x13B2",
           "OFF_PL1_VAL": "0x13B0",
+          "OFF_PL1_TIME_WIN": "0x13B3",
           "OFF_PL2_EN": "0x13B6",
           "OFF_PL2_VAL": "0x13B7",
           "OFF_CLR_MAX_RATIO": "0x1676",
@@ -3281,7 +3349,9 @@
           "OFF_CLR_VOLT_NEG": "0x167C",
           "OFF_CLR_MIN_RATIO": "0x17A1",
           "OFF_SA_VOLT_MV": "0x167F",
-          "OFF_SA_VOLT_NEG": "0x1681"
+          "OFF_SA_VOLT_NEG": "0x1681",
+          "OFF_SVID_SUPPORT": "0x1688",
+          "OFF_SVID_VOLT_MV": "0x1689"
         }
       },
       "mp_all": {
@@ -3334,11 +3404,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-8D3",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-8D3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-8D3/2.5G (SnowMod-X99BIOS)",
-        "brand_bb_version": "2.5G / SnowMod-8D3",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-8D3 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "2.5G / SnowMod-8D3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-8D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "J9984301",
@@ -3380,21 +3450,19 @@
         "def_8m": "TID3ZH_DEF_8M.bin",
         "all_8m": [
           "TID3ZH_8M.bin",
-          "TID3ZH_DEF_8M.bin",
-          "TID3ZH_V5_8M.bin"
+          "TID3ZH_DEF_8M.bin"
         ],
         "all_rom": [
           "TID3ZH.ROM",
-          "TID3ZH_DEF.ROM",
-          "TID3ZH_V5.ROM"
+          "TID3ZH_DEF.ROM"
         ]
       },
       "flash_script_prefix": "TID3",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "JingyA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17CA",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17CA",
@@ -3404,6 +3472,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -3411,14 +3480,16 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
         "enabled": false
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigB"
       },
       "setup": {
@@ -3461,11 +3532,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-TID3-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-TID3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-TI D3 PLUS (SnowMod-X99BIOS)",
-        "brand_bb_version": "PLUS / SnowMod-TID3-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TID3-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "PLUS / SnowMod-TID3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TID3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "J99TI302",
@@ -3529,6 +3600,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -3536,7 +3608,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -3585,11 +3659,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MGD3",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-MGD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M GAMING D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.1 / SnowMod-MGD3",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD3 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.1 / SnowMod-MGD3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MPS007",
@@ -3653,6 +3727,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -3660,7 +3735,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -3719,11 +3796,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MGD4-10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-MGD4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M GAMING D4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD4-10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MGD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MPA002",
@@ -3787,6 +3864,7 @@
           "OFF_CORE_VOLT_NEG": "0x1620",
           "OFF_PL1_EN": "0x1391",
           "OFF_PL1_VAL": "0x138F",
+          "OFF_PL1_TIME_WIN": "0x1392",
           "OFF_PL2_EN": "0x1395",
           "OFF_PL2_VAL": "0x1396",
           "OFF_CLR_MAX_RATIO": "0x1655",
@@ -3794,7 +3872,9 @@
           "OFF_CLR_VOLT_NEG": "0x165B",
           "OFF_CLR_MIN_RATIO": "0x1780",
           "OFF_SA_VOLT_MV": "0x165E",
-          "OFF_SA_VOLT_NEG": "0x1660"
+          "OFF_SA_VOLT_NEG": "0x1660",
+          "OFF_SVID_SUPPORT": "0x1667",
+          "OFF_SVID_VOLT_MV": "0x1668"
         }
       },
       "mp_all": {
@@ -3843,11 +3923,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MHD3-10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-MHD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-H D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MHD3-10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MHD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99H8816",
@@ -3911,6 +3991,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -3918,7 +3999,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -3963,11 +4046,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99MD3-V40-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-X99MD3-V40-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-PLUS D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V3.1/V4.0 / SnowMod-V40-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-V40-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V3.1/V4.0 / SnowMod-V40-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-V40-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MP2004",
@@ -4009,21 +4092,19 @@
         "def_8m": "X99MD3ZH_DEF_8M.bin",
         "all_8m": [
           "X99MD3ZH_8M.bin",
-          "X99MD3ZH_DEF_8M.bin",
-          "X99MD3ZH_V5_8M.bin"
+          "X99MD3ZH_DEF_8M.bin"
         ],
         "all_rom": [
           "X99MD3ZH.ROM",
-          "X99MD3ZH_DEF.ROM",
-          "X99MD3ZH_V5.ROM"
+          "X99MD3ZH_DEF.ROM"
         ]
       },
       "flash_script_prefix": "X99MD3",
       "sockets": 1,
       "a134": {
-        "primary_gen": "Classic",
-        "diag_tag": null,
-        "has_opt_v5": true,
+        "primary_gen": "v5-C",
+        "diag_tag": "JingyA134Dig",
+        "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
           "INTEL_SETUP_SIZE": "0x17CB",
@@ -4033,6 +4114,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -4040,14 +4122,16 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
         "enabled": false
       },
       "ppm": {
-        "strategy": "stock",
+        "strategy": "patched_3site",
         "sig": "sigB"
       },
       "setup": {
@@ -4084,11 +4168,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99MD3-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-X99MD3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-PLUS D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V4.2 / SnowMod-MD3-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V4.2 / SnowMod-MD3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MP2009",
@@ -4154,6 +4238,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -4161,7 +4246,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -4215,11 +4302,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-MD4V41-V11",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-MD4V41-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-PLUS D4 V4.1 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V4.1 / SnowMod-V11",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MD4V41-V11 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V4.1 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-MD4V41-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MP2009",
@@ -4285,6 +4372,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -4292,7 +4380,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -4341,11 +4431,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99MD4",
-        "brand_bios_date": "12/02/2026",
+        "brand_tag": "SnowMod-X99MD4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99M-PLUS D4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V5.3 / SnowMod-MD4",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD4 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V5.3 / SnowMod-MD4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99MD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9MP2014",
@@ -4409,6 +4499,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -4416,7 +4507,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -4429,11 +4522,6 @@
       "setup": {
         "setup_size": "0x7E",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x48",
             "stock": 0,
@@ -4480,11 +4568,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-FX9D410",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-FX9D410-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "F-X9D-D4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-FX9D410 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-FX9D410-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "FX9D1001",
@@ -4548,6 +4636,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -4555,7 +4644,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -4568,11 +4659,6 @@
       "setup": {
         "setup_size": "0x7E",
         "sweetspot_deltas": [
-          {
-            "offset": "0x2A",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x48",
             "stock": 0,
@@ -4621,11 +4707,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-K9D4-10",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-K9D4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-K9 D4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V5.2 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-K9D4-10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V5.2 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-K9D4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9XK9008",
@@ -4686,6 +4772,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -4693,7 +4780,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -4742,11 +4831,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99D3-V10",
-        "brand_bios_date": "12/05/2026",
+        "brand_tag": "SnowMod-X99D3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99Ultra-D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99D3-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99D3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9UD3001",
@@ -4807,6 +4896,7 @@
           "OFF_CORE_VOLT_NEG": "0x1667",
           "OFF_PL1_EN": "0x13D8",
           "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
           "OFF_PL2_EN": "0x13DC",
           "OFF_PL2_VAL": "0x13DD",
           "OFF_CLR_MAX_RATIO": "0x169C",
@@ -4814,7 +4904,9 @@
           "OFF_CLR_VOLT_NEG": "0x16A2",
           "OFF_CLR_MIN_RATIO": "0x17C8",
           "OFF_SA_VOLT_MV": "0x16A5",
-          "OFF_SA_VOLT_NEG": "0x16A7"
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
         }
       },
       "mp_all": {
@@ -4863,11 +4955,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99UD4-V10",
-        "brand_bios_date": "12/05/2026",
+        "brand_tag": "SnowMod-X99UD4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "Kingbox X99 Ultra D4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-X99UD4-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99UD4-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-X99UD4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99UD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9UD4001",
@@ -4931,6 +5023,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -4938,7 +5031,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -4988,11 +5083,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D3M4-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-D3M4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-D3M4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "X99M4005 / SnowMod-D3M4-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M4-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "X99M4005 / SnowMod-D3M4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D3M4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99M4005",
@@ -5056,6 +5151,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5063,7 +5159,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5123,11 +5221,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-EV3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99-EV3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.51 / SnowMod-EV3-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.51 / SnowMod-EV3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "A9EV3403",
@@ -5191,6 +5289,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5198,7 +5297,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5211,11 +5312,6 @@
       "setup": {
         "setup_size": "0x72",
         "sweetspot_deltas": [
-          {
-            "offset": "0xA",
-            "stock": 2,
-            "sweetspot": 0
-          },
           {
             "offset": "0x3A",
             "stock": 0,
@@ -5263,11 +5359,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V123",
-        "brand_bios_date": "12/08/2026",
+        "brand_tag": "SnowMod-EV3-V123-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "ZX-99EV3 V1.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.23 / SnowMod-EV3-V123",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "GHX99014",
@@ -5331,6 +5427,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5338,7 +5435,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5406,11 +5505,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V2.1",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-EV3-V2-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "ZX-99EV3 V2.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.0 / SnowMod-EV3-V2.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V2.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.0 / SnowMod-EV3-V2-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V2-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "99EV3408",
@@ -5474,6 +5573,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5481,7 +5581,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5531,11 +5633,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-D4M4-V2",
-        "brand_bios_date": "12/11/2026",
+        "brand_tag": "SnowMod-D4M4-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "X99D4M4 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.13 / SnowMod-D4M4-V2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4-V2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.13 / SnowMod-D4M4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-D4M4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99M4004",
@@ -5599,6 +5701,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5606,7 +5709,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5666,11 +5771,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-ZXD3V2-V10",
-        "brand_bios_date": "12/10/2026",
+        "brand_tag": "SnowMod-ZXD3V2-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "ZX-X99D3 V2.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V2.0 / SnowMod-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-ZXD3V2-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V2.0 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-ZXD3V2-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "JX9D3205",
@@ -5734,6 +5839,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5741,7 +5847,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A6",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5801,11 +5909,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-XD3201-V11",
-        "brand_bios_date": "12/10/2026",
+        "brand_tag": "SnowMod-XD3201-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "ZX-X99D3 V2.0 (SnowMod-X99BIOS)",
-        "brand_bb_version": "X99D3201 / SnowMod-V11",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XD3201-V11 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "X99D3201 / SnowMod-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XD3201-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99D3201",
@@ -5869,6 +5977,7 @@
           "OFF_CORE_VOLT_NEG": "0x1646",
           "OFF_PL1_EN": "0x13B7",
           "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
           "OFF_PL2_EN": "0x13BB",
           "OFF_PL2_VAL": "0x13BC",
           "OFF_CLR_MAX_RATIO": "0x167B",
@@ -5876,7 +5985,9 @@
           "OFF_CLR_VOLT_NEG": "0x1681",
           "OFF_CLR_MIN_RATIO": "0x17A7",
           "OFF_SA_VOLT_MV": "0x1684",
-          "OFF_SA_VOLT_NEG": "0x1686"
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
         }
       },
       "mp_all": {
@@ -5940,11 +6051,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-X99ED3-V10",
-        "brand_bios_date": "12/07/2026",
+        "brand_tag": "SnowMod-X99ED3-v5.1",
+        "brand_bios_date": "12/12/2026",
         "brand_sys_product": "SY-X99E-D3 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.0 / SnowMod-X99ED3-V10",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99ED3-V10 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.0 / SnowMod-X99ED3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-X99ED3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9P31003",

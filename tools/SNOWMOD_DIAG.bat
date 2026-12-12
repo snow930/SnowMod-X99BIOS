@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "DIAG_BAT=%~f0"
-title SnowMod-X99BIOS - Windows Read-Only Diagnostic & Check-in Report
+title SnowMod-X99BIOS - Windows Read-Only Diagnostic ^& Check-in Report
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:DIAG_BAT -Verb RunAs"
@@ -366,8 +366,9 @@ if ($FirmwareType -ne 'UEFI') {
                 if ($val -band 0x00000100) { $flags += 'TURBO_APPLIED' }
                 if ($val -band 0x00000200) { $flags += 'CSR0_MIRRORED' }
                 if ($val -band 0x00000400) { $flags += 'CSR0_LOCKED_SKIP' }
-                if ($val -band 0x00000800) { $flags += 'PPM_PATCH_ACTIVE' }
-                if ($val -band 0x00001000) { $flags += 'DYNAMIC_UNCORE_620' }
+                if ($val -band 0x00000800) { $flags += 'TAU610_WRITTEN' }
+                if ($val -band 0x00001000) { $flags += 'SVID_DISABLED' }
+                if ($val -band 0x00002000) { $flags += 'SVID_VR_OVERRIDE' }
                 if ($val -band 0x40000000) { $flags += 'NO_V3_GATE(v4/ucode)' }
                 Add-Line ("  A134 Diag ($vn) : 0x{0:X8} [{1}]" -f $val, ($flags -join ', ')) 'Green'
             }

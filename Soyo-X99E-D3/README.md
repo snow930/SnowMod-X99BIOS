@@ -50,6 +50,9 @@
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 本固件已将三路默认符号预设为 `[-]`，请勿改为 `[+]`，调低电压后务必烤机测试稳定性。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路
 
 1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（避免 Win11 24H2/25H2 自动加载微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
@@ -79,7 +82,7 @@
 基于梅捷 **SOYO SY-X99E-D3** 原厂 16 MB 固件 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin)（`$FID = X9P31003`，2025-03-26，SMBIOS Type 2 保留原厂 `SOYO / X99E-D3`）深度定制。已完成全部 FV/FFS 校验和、224 路 LZMA 流、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验、`audit-ffs` 与 `capstone` 反汇编审计。
 
 1. **原厂基底与品牌印记（IFD / ME / SMBIOS / Logo）**
-   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `8a23b2a7c4fe59a5d73b40e583d50e42236e3c514d543a0a0b88d1bead472943`）；
+   - `X99ED3ZH.ROM` 与 `X99ED3ZH_DEF.ROM` 的前 8 MB（`0x00000000–0x007FFFFF`，IFD + Intel ME）与 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 逐字节一致（`[:0x800000]` SHA-256 = `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05`）；
    - `AMITSE.efi` 顶底栏更新为 `SnowMod-X99BIOS`（重算 PE CheckSum 并保留 `%04x` / `%x.%02x.%04x`）；开机 Logo (`7BB28B99`) 替换为 `1920×1080 8bpp` 线性灰度 SnowMod Logo；
    - `SnowModBrandDxe` (`5A90D301`, `4,184 B`) 在 `ReadyToBoot` 更新 Type 0（`SnowMod-X99BIOS (AMI)` / `SnowMod-X99ED3-V10` / `12/07/2026`）、Type 1（`SY-X99E-D3 (SnowMod-X99BIOS)`）、Type 2 Version（`V1.0 / SnowMod-X99ED3-V10`）与首条 Type 11 OEM 串，**完整保留 Type 2 原厂厂商与型号（`SOYO / X99E-D3`）**。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
@@ -88,7 +91,7 @@
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
    - 针对本板 `IntelSetup`（总长 **`0x17CB`**，`OverClocking Feature = 0x161E`、`Core Max OC Ratio = 0x1640`、`Core Voltage Offset/Prefix = 0x1644/0x1646`、`CLR Max OC Ratio = 0x167B`、`CLR Voltage Offset/Prefix = 0x167F/0x1681`、`CLR Min Ratio = 0x17A7`、`Uncore(SA) Voltage Offset/Prefix = 0x1684/0x1686`、`PL1 = 0x13B5`、`PL2 = 0x13BC`）注入单路 `A134C001` v5 驱动（`11,264 B` PE，诊断变量 `SoyoA134Dig`，`DEPEX = 665E3FF6... AND 0067835F...`）；
    - 支持 IA（`0x80000011`）、CLR（`0x80000211`）、SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`，`5 mV` 步进，禁 `+` 正压），写前后轮询 `MSR 0x150[63] RUN_BUSY`；
-   - `MSR 0x610` 采用 `IFR 用户优先 + 220W/250W 兜底 + 300W/350W 钳位`（动态 `0x606[3:0]` 换算 + RMW 保留 `Tau/Clamp`，禁设 `bit 63` Lock，保证 `PL2 >= PL1`），同步 RMW 写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock）；
+   - `MSR 0x610` 采用 `IFR 用户优先 + 205W/230W 兜底 + 300W/350W 钳位`（动态 `0x606[3:0]` 换算 + RMW 保留 `Tau/Clamp`，禁设 `bit 63` Lock，保证 `PL2 >= PL1`），同步 RMW 写入 PCU CSR **`0x0A0040E8 / 0x0A0040EC`**（禁设 `bit 31` Lock）；
    - `PpmInitialize (3FFCAE95)` 完成三点补丁（`0x1F93`/`0x2FF7`/`0x32BE`），解除 `MSR 0xCE[29]` 覆写与 `ExitPmAuth` 锁死（零售 Xeon E5 v3 等 `MSR 0xCE[29]==0` 芯片仍受 `pcode` 硅片熔丝约束，`[待实机验证]`）。
 4. **隐藏超频菜单解锁（原厂已开放内存时序）**
    - 解锁 `OverClocking Feature (0x03F0)`、`Page Policy (0x007D)`、`Memory Training (0x007E)`、`XE Ratio Limit (0x0381)`、`SOCKET RAPL Config (0x03C0)` 与 `CPU C State` 隐藏限制；
@@ -124,10 +127,10 @@ Soyo-X99E-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `e7b74744b706fcd53f0e6e06bbb19c27` | `e7ee5b46926358c6ee74efdf5bf348c6119118648a9247281db70dae81a3d5eb` |
-| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `fb1d2ab96151af8c5735ae38bc0889ae` | `74985eb47e2e2b305a21182c0f62d46eedd9f579af019c3c0c52a6eab3d66f09` |
-| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `9bc1a096facf2e66d626fa6bc02071a8` | `8da30d55d8d66df65681924656913375fbac1a616f73ceca720ef3259984ddae` |
-| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c0b06973f9c9fe6402bfb378b301a5d9` | `8a23b2a7c4fe59a5d73b40e583d50e42236e3c514d543a0a0b88d1bead472943` |
+| **`X99ED3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `6512f45e9427f086e3f5b5639798fe33` | `d1cf999411163d46e0ea98c620b014d80504563b54c016a3fe396b200f52cdb6` |
+| **`X99ED3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `13de80a6e4b362295b0372a4f1c7a74c` | `4e7994a21f69400b5766f2da434bcd16efc067cedda82045cd11f93674b0c893` |
+| **`X99ED3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c4b0e092bd2c60a45187bac74b2221b0` | `5cf8e36f6f6b9b7046ea892e92969a5231b3ff05f8bd76c969135842f28da9eb` |
+| **`X99ED3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `3e2e8113fb4640cf4125039eedf99610` | `e2e3b4e54b2e6434eb5b5c8c0bbe11ba93d971c7d1643cff3c465d2f3144be05` |
 | [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) | `16,777,216` | 原厂 16MB 底包（`X9P31003`） | `4a66901b28c128bcf01f101aa4f6b512` | `0c761eecdaf4fa87e0d4ab1466806aed67810b07bc911cc0f922e2d8804a8aac` |
 
 </details>

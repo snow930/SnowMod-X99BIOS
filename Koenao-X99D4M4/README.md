@@ -13,7 +13,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，0 缺失字形。
 - **E5 v3 全核鸡血 + 核/环/SA 降压直调**：注入 `A134C001` v5 DXE 驱动（保留原厂未改动的 `PpmInitialize`），自动应用 BIOS 中设置的 Core / Ring / SA 三路负压（`5–110 mV`）与最高/最低倍频并同步 IFR PL1/PL2 及 PCU CSR 功耗墙，在 BIOS 界面直接调校无需反复重刷。
 - **原生 Resizable BAR 开箱即用（无需 `ReBarState.exe`）**：保留原厂已原生内置 Resizable BAR 枚举逻辑的 `PciBus` 模块，甜点版默认已开启 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`。
-- **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频总开关、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并新增直达 `Memory Timings & Voltage Override` 调节内存命令率与主副时序。
+- **隐藏超频与 `0x0081` 内存时序全解锁**：开放超频总开关、页面策略、内存训练、XE 倍频限制等隐藏子菜单，并在 `Intel 平台设置 → 内存配置` 新增直达 **`内存时序与电压手动调节`** 菜单（进入后将 `DIMM 配置文件` 从 `禁用` 改为 `手动` 即可展开命令率、主副时序与内存电压调节）。
 - **精准微码清理 & 电源稳态调优**：移除 `0x000306F2` 微码并保留 `MPDT` 与 E5 v4 `0x406F1` 支持，预设 C2 封装限制与关闭 ASPM / L1 Substates / S3 休眠，降低高负载降压掉驱动风险。
 
 ---
@@ -51,6 +51,9 @@
 > [!WARNING]
 > **调整电压偏移时，下方`偏移符号`必须选择 `[-]`（负压降压）！填写 `[+]` 无效。**
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路
 - Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动重刷 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统直接用 GPU-Z 查看 `Resizable BAR` 状态即可。
@@ -59,6 +62,9 @@
 
 ## ❓ 常见问题与回退
 
+- **Q：进 BIOS 后找不到内存时序调节选项，或点进去只有频率没有 `tCL/tRP/tRCD/tRAS` 怎么办？**
+  - 完整菜单路径为：**`Intel 平台设置 → 内存配置 → 内存时序与电压手动调节`**（位于顶部 `Intel 平台设置` 页签下，不在 `高级` 或 `超频设置` 内）。
+  - 进入 `内存时序与电压手动调节` 后，默认只会显示 `DIMM 配置文件 [禁用]` 和 `内存频率 [自动]`；请先将第一行的 **`DIMM 配置文件` 从 `禁用` 改为 `手动`**，下方 `内存电压`、`命令时序 (1N/2N/3N)` 及 `CAS 延迟 (tCL)`、`tRP`、`tRCD`、`tRAS` 等主副时序选项才会展开显示。
 - **Q：刷完开机黑屏、进不去系统或老显卡不显示怎么办？**
   - 甜点默认版默认关闭 `CSM` 并开启 `Above 4G` / `Re-Size BAR`，部分老显卡或无 UEFI GOP 固件的亮机卡无法在纯 UEFI 模式下亮屏。
   - 可清 CMOS 或暂换支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；也可以重刷时直接选择 **`[2]` 原版默认版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）**。
@@ -93,7 +99,7 @@
    - 本固件保持原厂原生 `PciBus` 不做第三方替换，无需注入 `ReBarDxe`，也**无需运行 `ReBarState.exe`**，默认即启用 `Above 4G Decoding`、`Re-Size BAR Support` 并默认禁用 `CSM Support`（纯 UEFI 引导）。
 6. **隐藏超频与内存时序菜单全部解锁**
    - 解锁 `OverClocking Feature`（超频总开关）、`Page Policy`、`Memory Training` 与 `XE Ratio Limit` 隐藏子菜单。
-   - 在 `Memory Configuration` (`0x007A`) 内保留原版 `Memory Map` (`0x008A`) 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压；同步修正 `$SPF` (`FE612B72`) 内全部 `2,111` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）及 `$SPF + 0x762A4` 处的 `Platform` FormSet 包长度（`0x32882 → 0x32891`）。
+   - 在 `Memory Configuration` (`0x0004`) 内保留原版 `Memory Map` (`0x008A`) 的同时，新增直达 **`Memory Timings & Voltage Override` (`0x0081`)** 入口，可在 BIOS 中直接调节内存命令率 (1N/2N/3N)、主时序 (`tCL`/`tRCD`/`tRP`/`tRAS`)、副时序与内存电压（进入该菜单后需先将 **`DIMM 配置文件`** 从 `禁用` 改为 `手动` 才会展开各项时序与电压选项）；同步修正 `$SPF` (`FE612B72`) 内全部 `2,111` 处后移的 `Platform` 控件 IFR 偏移（`+15` 字节）及 `$SPF + 0x762A4` 处的 `Platform` FormSet 包长度（`0x32882 → 0x32891`）。
    - **`SnowMod-D4M4-V2` 修复记录**：修复 `$SPF + 0x762A4` 长度未同步导致无法进 BIOS 设置、恢复原厂未改动 `PpmInitialize` 并清除错误 `00000000` PAD 填充、修复 `FV[2]` 内 `17088572` 16 字节对齐与 `A134C001` 小端序 `DEPEX`。
 7. **四重默认存储全同步（含电源管理稳定性预设）**
    - 同步更新 `FV_NVRAM StdDefaults`、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR 默认选项标志：
@@ -127,9 +133,9 @@ Koenao-X99D4M4/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` 字节 (`16MB`) | 官方/原厂 16MB 完整底包备份（`X99M4004`） | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `be2a43f2a38306ecbef4a56f693722f1` | `7727fa935e93564c1d4cd1369c771f82816f27c8f1de64e962c3c77f6071be7b` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `59604bf7a256f71c0df0abca6ef57a97` | `cf4722c37ebce85a61f878dd642bcfd46401b7cf3fda45f553866bbf6a94ac14` |
-| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `2fe7ff5f0e709286b090d0c61b20a007` | `5e82f7fdceb56f0a73234cbc722dbe85e74e33b5426cde556e2cd6a49dc1cb3d` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `2f082b64019295cecba9e76d8f7b3c9a` | `d8528548b8f83ec060c0b24c4e391bd28c0377ee27387352e2195169a5cb8b07` |
+| `D4M4ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `48ca3dbc72c21d0aa0c27147e633c7a5` | `d7c2302eb4c7cfcc2a731c58496d5ffda086fd1793bdbe11f529ca38f861700c` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1c3f6454f3e85d22a63701281795a96b` | `145d14859458eec258b9071cdc5a0c82f4c9ead745f493c62fa8ea65208fb5d5` |
+| `D4M4ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `56345f60be08c4616cafb03e5474a7ca` | `14ef8c264e074621940ce2b2728457ea658de54c42cc869cd439c8ab76388a26` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `144745aaaae891d30733afe0e899e4b4` | `f3c22eecd7a2fcaccb5a782cf9e6e5acbfa1ce5112a0068e646d924cdff226c2` |
 
 </details>

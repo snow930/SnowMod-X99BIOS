@@ -21,7 +21,7 @@
 
 > [!CAUTION]
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-XD3（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
-> 2. **刷机时按显卡选择 `[1]`、`[2]` 或可选 `[3]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）；如需体验 SA 非核心降压与 PCU CSR 功耗墙同步，可选 **`[3]` `v5` 试验版**（`XD3ZH_V5_8M.bin` / `XD3ZH_V5.ROM`，⚠️ **暂未实机测试**，改用 `A134C001` v5 替换原 `PowerCut` 桩并保留原厂 `PpmInitialize`）。默认稳妥推荐仍为社区已实测的 `[1]` 主版。
+> 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`XD3ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR，已统一升级至 **`SnowMod v5.1`**，支持 IA/CLR/SA 三路 `5–110 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP 运行与 S3 唤醒保活）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`XD3ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_XD3.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
 
 ---
@@ -53,6 +53,9 @@
 
 > [!WARNING]
 > 调节电压时，**`偏移符号` 必须选择 `[-]`**！本固件仅处理负压，选 `[+]` 会被直接忽略（不会加压，也不会生效）。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -121,7 +124,7 @@
 8. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 9. **本版二进制修订（Rev `2026-12-04`，仅改 5 个 FFS，其余 307 个 FFS 逐字节未变）**：
-   - `A134C001` PE32 原位增量修补：`.text@0x403000` 尾空闲区（`0x403180`，`VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`）新增 83 B `PowerCut` 门控桩，`0x403144` 处 5 B 改为 `jmp 0x403180`（原 `mov ecx, 0x194` 移入桩尾），并重算 PE CheckSum（`0x69A6 → 0xFA50`）；`MSR 0x610` 兜底阈值保持原版 `220W/250W`（`0x6E0/0x7D0`）未改；
+   - `A134C001` PE32 原位增量修补：`.text@0x403000` 尾空闲区（`0x403180`，`VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`）新增 83 B `PowerCut` 门控桩，`0x403144` 处 5 B 改为 `jmp 0x403180`（原 `mov ecx, 0x194` 移入桩尾），并重算 PE CheckSum（`0x69A6 → 0xFA50`）；`MSR 0x610` 兜底阈值保持原版 `205W/230W`（`0x6E0/0x7D0`）未改；
    - `IntelSetup[0x006C] Package C State limit` 四重默认存储统一改回 `C0/C1 state (0)`：`FV_NVRAM StdDefaults` 尾节点（`0x800304`）、`9221315B` 模板、`FE612B72 ($SPF)` 默认记录（`+0x18/+0x19`）、`Platform (ABBCE13D)` IFR 的 `EFI_IFR_ONE_OF_OPTION`（`C0/C1` 选项 `flags 0x00 → 0x30`、`C2` 选项 `flags 0x30 → 0x00`，与原厂 `bak` 完全一致）；
    - 三个 LZMA 容器（`9221315B` / `$SPF` / `Platform IFR`）仅重压改动字节并保留原 13 B LZMA 头（`props`/`dict`/`usize` 全不变），FFS 尺寸与 `FV_MAIN` 布局零位移；`AMITSE`、点阵字库、全部汉化字符串与 `SMBIOS (DAF4BF89)` 逐字节未动（`missing_glyphs == 0`）。
 
@@ -136,8 +139,6 @@ Angxun-X99-XD3/
 ├─ XD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ XD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ XD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ XD3ZH_V5_8M.bin                   # 可选 v5 试验版 8MB（A134C001 v5 IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
-├─ XD3ZH_V5.ROM                      # 可选 v5 试验版 16MB（A134C001 v5 IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -150,12 +151,10 @@ Angxun-X99-XD3/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `70c71c884c673d3c64477dd06b8270b4` | `28d191b52937a8503f62d94b8ac6018a5a1dd35b5726e193baa1413d5ea4a7a8` |
-| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `4717f792d985e975828b88037098071f` | `aa954155457791f76818203969ad070f1d781d87eaf897801e7f71d5569c8e45` |
-| **`XD3ZH.ROM`** | 16,777,216 | `2d7404f895af4d0bb535276cb225c48d` | `d63f331e71819dcd454ec3a8312a9a916e6a16369a987a02d81615858053e4d8` |
-| **`XD3ZH_DEF.ROM`** | 16,777,216 | `cb7ad30b6e86d2d641c6fa724fdecbfc` | `596e1c5518e55c4ebec0378544310f489f258444c912541784205fe8d57640a6` |
-| **`XD3ZH_V5_8M.bin`** | 8,388,608（v5 试验版 ⚠️ 未实测） | `86aa21d42bdfc58d855ac55952815b68` | `88d3cf87f97ce04eede11cef5dde5acca5f45bbba3405a0ed2dbbf902ecf50c6` |
-| **`XD3ZH_V5.ROM`** | 16,777,216（v5 试验版 ⚠️ 未实测） | `cbd3919ab6b30c8e9ac1dbb520f78132` | `64813fd4ff7eb8030389de053089f4e42cab9bda018bf4ae4e552c4bb09bb9f6` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `282a80852b10dc60f98adae1d995fc6a` | `beb875c1acf2834e03b4a66a38e6b87df4032815e2486b9cad76074fbaf58d75` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `f8e0268be686a30e3de195c584bfdcc8` | `7eb95d8dbccd51f3511070bcbee024d0f695919d8439dc5014ad58db403ffd18` |
+| **`XD3ZH.ROM`** | 16,777,216 | `4c459a8e7e04ea1b2df182018a7ee105` | `b8fa593efd8e9ba282421c9bdc0993944d04357dd11b24d40073985fb88fa5c5` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `10c63a4460be62f7f860c64827f5742a` | `f70c00d3de07474d0ee5dba778a13b929db0e3f25e1efd8c916195d228cd0c05` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

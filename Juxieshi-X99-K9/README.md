@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -133,10 +136,10 @@ Juxieshi-X99-K9/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9e86c8714a0bf42cf3b7ef050a9a9034` | `b9e0af1b6cf0aeb7db7cb83e33a4401ab5b4cfeef6cc3279818e015f867dcdec` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `33333a5ff6695c8fea31941d4e4437bc` | `79277a063ccddfc4cf748e06f8b486d0017175688b8b0bf4a7b7736ebc84d3bc` |
-| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `c5646b178155c90a8ca88fe0f1330ca1` | `968ef16d83b05da3378fb2159b8f9b8ec48bdef704c17bc95ec78cc106258f3f` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d0dac14820edfe62ce494f661dc83400` | `2f02df49cd0ae33e5c735e997eb76cdc3141995da9eee6d95d366d4a07c636ed` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3e2b4611b270486ad204ea775f8f4864` | `aaf58aad75c4c7fcf63e71eb3932824d70b2750efe16d564c02790475e0bf852` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `043592fa01461ec4fd90bef6452dc659` | `066c127bdbc182bc942cbc904d08d694ec3e6fb6ad35e7c1014e72b71acfc833` |
+| **`K9D4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `10c03937c00d391cecbea234c0b1db46` | `9d31c947bdcf1f54a5abdccd91f00b0ea94d3f629aa86900f19072802c1cb692` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `b4b35c408b8c57c291e9bc2f060cffbe` | `85375b9efef1156f3683d1a793dc5867cb090be5ebdbde993efba03f1efa0a71` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | 原厂 16MB 底包（`X9XK9008`，2025-05-05） | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

@@ -50,6 +50,9 @@
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 本固件已将默认符号预设为 `[-]`，请勿改为 `[+]`，每次调低电压后务必烤机验证稳定性。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路
 
 1. 进入 Windows 后，双击（或右键以管理员身份运行） **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（防止 Win11 24H2/25H2 系统自动更新微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
@@ -87,7 +90,7 @@
    - 从零构建 **913 字形**（103 半角 + 810 宽字形）`SimSun 16px` 1bpp `SimpleFont` 点阵字库，经 `x99_bios_localize.py verify` 验证 **0 缺字、0 空白点阵、0 术语黑名单命中、格式符 100% 一致**。
 3. **`A134C001` v5 全动态鸡血 + 三路负压 + PCU CSR RAPL 同步 + `PpmInitialize` 解耦**
    - 针对本板 `IntelSetup`（总长 **`0x17EC`**，`OverClocking Feature = 0x163F`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset/Prefix = 0x1665/0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset/Prefix = 0x16A0/0x16A2`、`CLR Min Ratio = 0x17C8`、`Uncore(SA) Voltage Offset/Prefix = 0x16A5/0x16A7`、`PL1 = 0x13D6`、`PL2 = 0x13DD`）注入单路 `A134C001` v5 驱动（标准双 GUID DEPEX：`665E3FF6... AND 0067835F...`）；
-   - 支持 IA / CLR / SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`），`RUN_BUSY` 轮询；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` RMW（220W/250W 兜底 + 300W/350W 钳位，禁设 Lock）+ `PpmInitialize` 三点补丁（零售 E5 v3 仍受 `pcode` 熔丝上限约束，`[待实机验证]`）。
+   - 支持 IA / CLR / SA（`0x80000310` 探测后写 `0x80000311`）三路独立 `[-]` 负压（`5–110 mV`），`RUN_BUSY` 轮询；`MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` RMW（205W/230W 兜底 + 300W/350W 钳位，禁设 Lock）+ `PpmInitialize` 三点补丁（零售 E5 v3 仍受 `pcode` 熔丝上限约束，`[待实机验证]`）。
 4. **隐藏超频菜单解锁（含防灰显）与原厂原生 ReBAR**
    - 同步解除 `OverClocking Feature (0x03F0)` 外层 `SuppressIf (0x13FD==0)` 与内层 `GrayOutIf (0x13FC==1)`，并解锁 `Page Policy`、`Memory Training`、`XE Ratio Limit`；`Form 0x0081` 原厂已开放，`$SPF (FE612B72)` 仅同步 19 项默认值，无需指针平移；
    - 原厂 `PciBus (3C1DE39F)` 已内置原生 ExtCap `0x15` ReBAR（`@0xD736` 读取 `Setup[0x48]/[0x49]`），保持 `PciBus` 零改动，默认开启 `Above 4G` + `Re-Size BAR Support` 并禁用 `CSM`。
@@ -116,8 +119,8 @@ Kingbox-X99-Ultra-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `6425e7300a020933ad4379884ceea3f7` | `9458d01df640c0ea9af1ede4a9658c300a34c973f7c3cae98075798a3cda9d9a` |
-| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `d4c948df345434d00f6055adff718248` | `60ea3d6d512b6fa15352e161e281b1878b9c28e43d79152e821f08bb8b442c65` |
+| **`KBD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS Region（`fptw64 -bios` 刷写） | `c5b205469613aabbfaee6fa73a637db3` | `b2fe9399b5e263078dde762351f980caa31734806f640601b4f22beddaddedc0` |
+| **`KBD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f268ed0594e5af5b8aa0305cbfbd6c1e` | `1b57d4a194fbd10a1d2af5ea07b8cf7bb4583502a94bc0f8240230e960f47f6e` |
 | [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) | `8,388,608` | 原厂 8MB BIOS Region 底包（`X9UD3001`） | `16b067c34990fb37c9f388746562ebfe` | `f50cbd2f949932242b8eda6783fc5c119efd8d1482b2a0f6521558a1203cd9f0` |
 
 </details>

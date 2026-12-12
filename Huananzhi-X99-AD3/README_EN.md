@@ -25,7 +25,6 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 > 2. **Choose Correctly Between `[1]` Sweet-Spot Default Edition and `[2]` Stock-Defaults Edition (`_DEF`)**:
 >    - **`[1]` Sweet-Spot Default Edition** (`AD3ZH_8M.bin` / `AD3ZH.ROM`, top choice for most users): Enables the master turbo switch, Package C2 limit (C3/C6 off), pure UEFI (CSM off), and native ReBAR (via `Above 4G`) by default — ideal for mainstream UEFI GOP GPUs from the past decade.
 >    - **`[2]` Stock-Defaults Edition** (`AD3ZH_DEF_8M.bin` / `AD3ZH_DEF.ROM`, for legacy / non-GOP display-only GPUs): Keeps 100% of modded features while restoring factory default settings (**CSM enabled, Above 4G/ReBAR disabled by default**) to prevent black screens on older GPUs.
->    - **`[3]` Optional `v5` Experimental Edition (`AD3ZH_V5_8M.bin` / `AD3ZH_V5.ROM`, ⚠️ v5 not yet hardware-tested)**: Upgrades the primary build to `A134C001` v5 (3-rail IA / CLR / SA `[-]` negative offsets `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` sync, preserving stock `PpmInitialize`); the safe default recommendation remains the community-verified `[1]` primary edition.
 > 3. **Strongly Prefer Flashing Only the 8MB BIOS Region**: Use [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat) first (flashes only the upper 8MB BIOS region without touching factory IFD/ME, with hardware pre-check, backup, and read-back verification) — safest and easiest to roll back. Use [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat) only if writing the full 16MB image is genuinely needed.
 
 ---
@@ -55,6 +54,9 @@ Deeply customized from HUANANZHI's official **X99-AD3 V4.4 (2023-03-01)** stock 
 > [!WARNING]
 > **Always verify the voltage sign: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative undervolt)!**  
 > If `偏移符号` (`Offset Prefix`) is set to `[+]` (positive), the engine does not take effect; supported range is `20–110 mV` (`5 mV` steps).
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify ReBAR
 
@@ -137,8 +139,6 @@ Huananzhi-X99-AD3/
 ├─ AD3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ AD3ZH.ROM                         # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ AD3ZH_DEF.ROM                     # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ AD3ZH_V5_8M.bin                   # Optional v5 experimental 8MB (IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
-├─ AD3ZH_V5.ROM                      # Optional v5 experimental 16MB (IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
 ├─ FLASH_WINDOWS_AD3_BIOS_ONLY.bat   # Windows preferred: elevate + backup + 8MB BIOS-only flash + verify
 ├─ FLASH_WINDOWS_AD3_FULL.bat        # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_AD3.bat / X_AD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
@@ -151,12 +151,10 @@ Huananzhi-X99-AD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `b6c66f295b57abee5fb5f6c763b6495c` | `3acae5a75da65f6b3a82247fe6d16cf51e160e508e8793d80f9c138cf740dbac` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `1dda1cc2c977e6d9c90d77cd59514fa7` | `b75172b965aaeeecad9409511219107282d1e9e39ecf922b1e88e3e59239fa31` |
-| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `edf82874134c36d2664bcf5f2813f935` | `33fb205310ab8f4f826658aed8ff52223c922b72e26c18e2e14c22d46df6ea7e` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `f4e105bd72eae22798c17ec3709a8303` | `e2a2149b7fe7fd21684a521d0b1ed71beb039c1c298bcad0b02082445228f127` |
-| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: upgrades `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `32a6ee174a10882dda328fcffd90288a` | `07b967dc0650976f59af4c28e80815161ebe6dacfcf24ed43669d984d37b9db9` |
-| **`AD3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ not yet hardware-tested)**: 16MB full image (same as above, first 8MB factory IFD/ME) | `e2cf5f58ab8e209424a32d884bb0e1a1` | `3966541c4f8c52d8c385ad4b73ac0e0a05e3bd4a5a0ced2e3664d11c303f3398` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for `-bios` in Windows) | `e2a2fb544a3d0a668bf4f8a768ef8368` | `19cfc8c6238376eea250f2aa03bb7806c99ebceeb933ca4ea2fb8a3e40b5156b` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `38f234a7a59f3f22bef74affe54fd45b` | `bea949a0ad2b98492942b23e949cb5523f4a4b96b52c15788a35f4df02cc5afc` |
+| **`AD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `ef42945fd85d63a7d0629cfc4641fc99` | `7fe72d8972cf62f40626e4921e5096e68f6d549d9c7fdbf58a24fb84350eed20` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `76ecdfdd479763d8d72c088b61ef6db8` | `15f9e86d5e0a9636eedc10723fccf85845a90103e3db23c442b422cb7ce9c9af` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | Official factory 16MB base dump (`X9AD3008`, 2023-03-01) | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

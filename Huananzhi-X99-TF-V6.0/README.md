@@ -58,6 +58,9 @@
 > **调压务必注意符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
 > 本版 `A134C001` v5 引擎支持 `-5 ~ -110 mV`（`5 mV` 步进），若 `偏移符号` 留在 `[+]`，对应的电压偏移将无效。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路
 
 1. 进入 Windows 后，双击运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会触发开机修复循环）。
@@ -107,7 +110,7 @@ A：
    - **总闸门**：绑定 `超频功能总开关`（默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心/环形总线/SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，支持 `-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁；
-   - **IFR PL1/PL2 功耗墙同步**：读取 IFR 中设定的 PL1/PL2（未启用回退 `220W / 250W`，上限钳位并保证 `PL2 >= PL1`）写入 `MSR 0x610` 与 PCU CSR。
+   - **IFR PL1/PL2 功耗墙同步**：读取 IFR 中设定的 PL1/PL2（未启用回退 `205W / 230W`，上限钳位并保证 `PL2 >= PL1`）写入 `MSR 0x610` 与 PCU CSR。
 3. **精准微码清理（兼容 E5 v3 鸡血与 E5 v4 直插）**：
    - 从微码 FFS 与 FIT 表中彻底移除 `0x306F2`（Haswell-EP 正式版微码），完整保留 `0x306F1`、`0x406F0` 与 **`0x406F1` rev `0x0B00002E`（Broadwell-EP E5 v4 正式版）**，剩余条目前移对齐并同步更新 `FIT` Type `0x01` 指针，**`MPDT` 结构完整保留**；
    - `x99_rom_inspect.py verify` 全项 `PASS`：前 8 MB 逐字节一致、8M 切片一致、3 个顶级 FV 与全部 FFS 校验和合法、`FIT` 指针有效且 `0x306F2` 已清除。
@@ -157,10 +160,10 @@ Huananzhi-X99-TF-V6.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`TFZH_V60.ROM`** | 16,777,216 | `939ddeefdd039fea4ebcbaf2478c86eb` | `907fcb70c0c842c7a84a5495469accf5e2b624d857ae9221b68132c9fd83f5cf` |
-| **`TFZH_V60_8M.bin`** | 8,388,608 | `db7adaca967256105930a5f2085c88ad` | `a1492f6402f946ab03dc7a89bec6da133dd589bfa371aabcd1bbb1580068beda` |
-| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `3b83abf871182995fa4f73a087c6e22d` | `e97a1cbd7535244cba222a97bd4c5d6293baa6a6808b1207cc2c5a3db0b3a92c` |
-| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `98825e349a91167cc84eab5bf4e3e676` | `92daa97642ba931528a044c798875f11cf0683cb5536e418fcb708271fac7d97` |
+| **`TFZH_V60.ROM`** | 16,777,216 | `23e698f6d37efca9a8a3df583a88ad50` | `a7426d2fedbf55a365c931d46297ff13d5eef78dbccc428aef8b510540f1d0e8` |
+| **`TFZH_V60_8M.bin`** | 8,388,608 | `f3c834f90d9637346974181432a4330a` | `1da60445948aa0f843b902124af69026d0dff1a94c8538e1e0cca109479378dd` |
+| **`TFZH_V60_DEF.ROM`** | 16,777,216 | `04e2f613d8f4241671aacb698a4103c5` | `c4a3a3c49a9cf266f3ab2070cb71ff06cd62649e16a33cd7f6adc5626ce53096` |
+| **`TFZH_V60_DEF_8M.bin`** | 8,388,608 | `89cec6354f42ff083b7bc172e925421f` | `48371d970cd616544736440c0813e64163b5700784327bf6a65b503b24da6c5f` |
 | `bak/TFV60.bin` | 16,777,216 | `e2548f8e26887df3bce619cd26a44cf2` | `ed70ab6b5318c7c030ef6600974a3f5768cff0d344ee4f3b102f14126d36a6c2` |
 
 > 校验方式（Windows PowerShell）：`Get-FileHash .\TFZH_V60_8M.bin -Algorithm SHA256`。刷写前建议先核对 `*_8M.bin` 的 MD5 / SHA-256 是否与上表一致。

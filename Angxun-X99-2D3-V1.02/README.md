@@ -55,6 +55,9 @@
 > [!WARNING]
 > 调节电压时，**`偏移符号` 必须选择 `[-]`**！本固件仅处理负压，选 `[+]` 会被直接忽略（不会加压，也不会生效）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
@@ -98,7 +101,7 @@
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x163F`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心、环形总线与 SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，仅处理 `[-]` 负偏移 `5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁，仅保留动态调压；
-   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`）同步写入 `MSR 0x610`（RMW，不置 Lock 位）与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
+   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `205W / 230W`）同步写入 `MSR 0x610`（RMW，不置 Lock 位）与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
 4. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，确保至强处理器可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
@@ -140,10 +143,10 @@ Angxun-X99-2D3-V1.02/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`2D3ZH_8M.bin`** | 8,388,608 | `b28781708ced7f1480d24ae19393ff35` | `908f8d1c7b69f4b17264dd56e76e13b3357b554eacbde65854d9cbaccc42f3df` |
-| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `7a74ac867e1ac2527f12643f134f4d0a` | `660a82637dedfabce73483f7c87d9ab8dfdee3361f28e0df78c0379b1947a31c` |
-| **`2D3ZH.ROM`** | 16,777,216 | `64d782ae038e87d8a0c8e2f48cf09d9d` | `cbcfb4b5b93803e84a80ce5f0909e88417327a79fd2f35d6027b980896f641cb` |
-| **`2D3ZH_DEF.ROM`** | 16,777,216 | `4371018d990693a9cc4a11e4469eb605` | `89399bcb5832370de3e0c4c689e13a1606b0720e69a6628398cbacf5edf1b2b9` |
+| **`2D3ZH_8M.bin`** | 8,388,608 | `0041f5800664472aa1d068754106dc10` | `4daa555723ad4e35f5fe7d04ead3eb2bb5e748755d5b51579fd3300f62c0cdfd` |
+| **`2D3ZH_DEF_8M.bin`** | 8,388,608 | `bf79b609e75482faa934b38f898b6229` | `2fa2a9d6aa47ea99f846747751a17a65db162c2dd5cfde4acc881ae1fb791e8c` |
+| **`2D3ZH.ROM`** | 16,777,216 | `63b257e14f06806cd6f097e0c092d5e1` | `370be7f60fba32cf748633d883da698b6bcf84e80acade29d97238ced5fb1d82` |
+| **`2D3ZH_DEF.ROM`** | 16,777,216 | `abdea496d9af7726d9fef9b209f6635a` | `c5d5b7f6614599c74f81255f3cf8a3ef6faa244942edc582d4ef7a6bef15c3c3` |
 | [`bak/X92D3006.bin`](bak/X92D3006.bin) | 16,777,216 | `0671b228dbb6f59eef0e6c5ddfbc4b67` | `064491b0ea9a2d800861f9d04fa54afbb147660ad551958005adb53646d49f7d` |
 
 </details>

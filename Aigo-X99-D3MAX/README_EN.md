@@ -55,6 +55,9 @@ Deeply customized from the factory full-dump base image `fullbackup_020826_11550
 > [!WARNING]
 > **Check before tuning voltage: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative sign, pre-set in this firmware)!** Never switch it to `[+]` (the engine safely skips positive offsets); the `A134C001` v4 effective undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** and **Run as administrator**, then press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
@@ -133,10 +136,10 @@ Aigo-X99-D3MAX/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3MAXZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c81fa39afd7f81213443838fe7a2e807` | `35b2da18486158223930de1abdeb4ef924b26845229062d5adb9ded74171db5e` |
-| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `820ea57b13214ff8704e4bb7d04d0f9a` | `eaa6f47587f6f2a18d8a4620aaae299c52167979cc95462fc2059f8b31eecf06` |
-| **`D3MAXZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `fb4a2c900ff218b28621841ff056eeba` | `ee85010a07668ffe247c098ad8903553afed6b148db7a2700203e1b0c17e6e83` |
-| **`D3MAXZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `4dd2e9e5be623b638d03805231b9a0ae` | `f30ef9ecfebc03094cdcf2192ed2fe342d88d9bd912a6419c027301cbbac41da` |
+| **`D3MAXZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6815284a300114df0248112c688660a3` | `a94554a8144733958fa0758577c543fd44cccae08548629b22eac16852c7a046` |
+| **`D3MAXZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `b3f31d3364a0172bf430b10e5dfb0693` | `94551a0c81026c6871116da8eb12e2c484c2799dd731fd5bb7dff08540a0b3a7` |
+| **`D3MAXZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `d34432550fb33fdb136bae71e29688b8` | `28d3aeddf72dc047f94fcd536d5783bb640a38c45d57c92a4be8c32aedacf6c3` |
+| **`D3MAXZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `5455cdbb3bfcc18d21b49b0b00373861` | `d6471f36314cbc9081e705b87f463a01c7aa568c4f2c3842f1273b6cd3167ebd` |
 | [`bak/fullbackup_020826_115501.bin`](bak/fullbackup_020826_115501.bin) | `16,777,216` | Factory 16MB base dump (`X9MD3001`, 2024-11-05) | `7d2694db41149eff999b159a80682f67` | `7e54f10a445312f64490b95d85f138568b32a910c0cf97ddce2bb3025b260259` |
 
 </details>

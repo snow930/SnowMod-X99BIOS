@@ -55,6 +55,9 @@ Deeply customized based on the stock restore base image `X99MHD3HY.rom` inside t
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, pre-set in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); valid undervolt range for `A134C001` v4 is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Bypass & Verify
 
 1. After booting into Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as Administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
@@ -136,10 +139,10 @@ Jingyue-X99M-H-D3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MHD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `5ef4f990d66a67ba6277b670ffc8e61a` | `9495ddc156984c884a08108925689a0a658927cda302106f89191c580c1f4574` |
-| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `5b8ac6a73c5f95305aa773d03774e590` | `327a0fc398d7c2f5a1ad63e6c00b82d0b5a09fd00526da3324986cf90ab23a66` |
-| **`MHD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `4b89b47bf001968b4af80d00ad133f5f` | `ec75f855f2b741c628459784ec3c521a4a8c968f3e7c4612571cf206dda363f8` |
-| **`MHD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `da1c9eb87dce3fb9d763ddc313d7e067` | `5db36b1e6aa44333de3a3c617502be94ae1515828b812fe2c728695ab4fec85c` |
+| **`MHD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `6e2599cebdfe1f52dd5fa8c6ce063bac` | `1775c07fbb87831563925308baeed2f5b3f7484223749b39a770bc2a4d4efaab` |
+| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `3927fe68ae5e6e6993a875c60a248ed6` | `a2ced4b44046df7d382e0d44635f5f0130eeab139f9a71c4d16eccddd690c9d2` |
+| **`MHD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `58e58a47b28529d71e5574958ee734b0` | `1e905969d645bc821f9939cbd72fdaf6fedfd9494635d98f04476397448eea45` |
+| **`MHD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `db52ceaf73dd0585530e1dcb281d40ff` | `46492c3504e8a15d8c2411236b213ad7387ade214703ddd970afefa5af4886a8` |
 | [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) | `16,777,216` | Stock 16MB base image (`X99H8816`, 2023-07-21) | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
 
 </details>

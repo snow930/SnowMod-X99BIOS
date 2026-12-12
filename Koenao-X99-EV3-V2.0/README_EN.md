@@ -51,6 +51,9 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 - Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **never directly delete `System32\mcupdate_GenuineIntel.dll`**).
 
@@ -99,10 +102,10 @@ Koenao-X99-EV3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `8a8760c6bbbd5c9f4c458e6aa16d7276` | `6af72a75928c24d4b3dbe95f7544dffff9402f768a270f3254ef9db3484f89dd` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `8cf90ac2f7742ef020386fc7e3b05a8b` | `3483a457c1c5753030bf3adc40951d7db2b4e355ed314e42d5b40da2342064a1` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `14cfed8142db620db81cfbfc66b0448f` | `58288b14dfc86783dc32ffce05cc194d6144dced73f7d1f67486ff7afd869844` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `cd69fb555e9ac4f9d269376826963eeb` | `0c5826eff0cf0e9b0bb19d70b3fa3198f96575b1df98da533fddd30bab8931ea` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `f9b6bab15f611220a99fb7755b8b8a3e` | `1dac5efca4376ec45e8456d8361e89dc58b4f5f141c13437944cda7ad4c2b697` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `043df92ce8815ffc50f84769815deb2e` | `5074e18bd2c356dfab695da99fd8499f07c247c0f2bb6a5a2f41f749bb7870af` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `98797c36a8f4f04c52d9730627749161` | `444b41b2881a80e88ebb8f0d85b47b39dba23449e936f59764bbd631fee73d5a` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `ad20b25829bd7595714c56aebbd88dad` | `f1f16375f5105bef27e7dfede8d685388e26daf883337df42c8908da0406707e` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

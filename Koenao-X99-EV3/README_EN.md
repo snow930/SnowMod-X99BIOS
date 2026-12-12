@@ -51,6 +51,9 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 > [!WARNING]
 > **When adjusting voltage offsets, the `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Entering `[+]` has no effect.**
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Safe Bypass
 - If Windows 11/10 reloads `306F2` microcode via built-in `mcupdate_GenuineIntel.dll` and disables turbo unlock, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the safe bypass (run again to check status or press `R` for lossless restore; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**; check GPU-Z in Windows to confirm `Resizable BAR` shows `Enabled`.
@@ -85,7 +88,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
    - Built from scratch and embedded in `AMITSE` a **SimSun 16px 1bpp `SimpleFontPkg`** (`narrow=103`, `wide=796`, total `899` glyphs), independently verified across all firmware strings with **0 missing glyphs** and **0 machine-translation blacklist words**.
 3. **Dynamic All-Core Turbo Unlock (`A134C001` v5 E5 v3 Turbo DXE Driver)**
    - Injected an exact-matched `A134C001-0001-4C34-9A00-000000000001` v5 DXE driver targeting this board's `Platform` `IntelSetup` variable layout (total length **`0x17CA`** bytes: `OverClocking Feature @0x161E`, `PL1/PL2 @0x13B5/0x13BC`, `Core Max OC Ratio @0x1640`, `Core Voltage Offset @0x1644`/`Prefix @0x1646`, `CLR Max OC Ratio @0x167B`, `CLR Voltage Offset @0x167F`/`Prefix @0x1681`, `SA Voltage Offset @0x1684`/`Prefix @0x1686`, `CLR Min Ratio @0x17A6`; unmodified stock `PpmInitialize` retained).
-   - When `0x306F2` (Haswell-EP E5 v3) is detected with `MSR 0x8B == 0` and `超频功能总开关` (`OverClocking Feature`) enabled, automatically unlocks max all-core turbo, syncs IFR PL1/PL2 (`220W / 250W` fallback when `0`/disabled) to `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, and dynamically applies IA / CLR / SA 3-rail independent undervolts (`5–110 mV`, `5 mV` steps; Domain 3 probed via `0x80000310` first; starts safely at `0 mV` default).
+   - When `0x306F2` (Haswell-EP E5 v3) is detected with `MSR 0x8B == 0` and `超频功能总开关` (`OverClocking Feature`) enabled, automatically unlocks max all-core turbo, syncs IFR PL1/PL2 (`205W / 230W` fallback when `0`/disabled) to `MSR 0x610` and PCU CSR `0x0A0040E8/EC`, and dynamically applies IA / CLR / SA 3-rail independent undervolts (`5–110 mV`, `5 mV` steps; Domain 3 probed via `0x80000310` first; starts safely at `0 mV` default).
 4. **Precision Microcode Cleanup & Compatibility Preservation**
    - Removed Haswell-EP `0x000306F2 rev 0x43` microcode from the `FV_BB` microcode region (`0xEC0360..0xEC8B60`) and `FIT[5]` (`0xD90050`), **completely preserving the trailing `MPDT` structure** (`0xEC8B60`) plus `0x000406F1 rev 0x0B000036` (Broadwell-EP E5 v4), `0x000406F0`, `0x000306F0`, and `0x000306F1`.
 5. **Transplanted Native Resizable BAR `PciBus` Engine (Single-Switch Linked to `大于 4G 地址解码`, No `ReBarState.exe`)**
@@ -127,9 +130,9 @@ Koenao-X99-EV3/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) | `16,777,216` bytes (`16MB`) | Stock `ZX-99EV3 V1.51` 16MB base image backup (`A9EV3403`) | `a7030e1c38acf8245fcc83eb81bfcaa6` | `375734107e30855a40ab459a4d63aeda12cb10788d9ebc22f7767f0487a6d756` |
-| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `9b2e7331adffcd74daa594460e1714b7` | `29ba3bbc0ed1f1c4b0881a7872f8ae2b2dc1e312e2334bd7bff5232aa8ba862e` |
-| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `fba085b0f4710a94aa6cd5ea12d760d4` | `b50c73189402e222c1a43c42f9f6ccdc50d80b260a6bd733bb416f27a8199c9b` |
-| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `d34424d634b502a4eb5ab33b5aa3e6b9` | `4b6b48e97d42fe77b01a3e9e8943e4443c32248658b69c8c3a4596fa65665bc1` |
-| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `2f626a5ed3e753ee0ab570b4c1a3267d` | `1972f5f862d92f8a1a1dd127ab67474284319d51f511893b3c6a0369a14e07e9` |
+| `EV3ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `69c7761fa319a6f47a2739e2099eea19` | `d2123de1f3ec2e967c981fef2441795b0d569f725afb8b77d7ec52ae82942dea` |
+| `EV3ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `a4fb35b8cfbb1c10ded693191f155048` | `47c714e1af1402006ff5d4d8eaebcc33eff5c00036eeec4e4895f00197bb8a33` |
+| `EV3ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `5aa097efbd2c7e115f75966f70180f3e` | `78cd18547b4648301aba7d979b637a185dc43db557f69d4e95d9b9793f101f17` |
+| `EV3ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `5c47c0feffcfd77ab98aa2cc84621d4c` | `74555aff663a93099d0a47e7ca18e691cb1607afe038c6cb2d71d45c5b00426f` |
 
 </details>

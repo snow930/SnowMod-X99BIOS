@@ -53,6 +53,9 @@ Deeply customized based on the stock HUANANZHI **X99-QD4 V1.0** 16MB firmware [`
 > [!WARNING]
 > **The offset prefix MUST be `[-]` (negative undervolt)!** Setting `[+]` positive values has no effect (the engine only processes negative offsets; positive values are ignored).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 1. Once in Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (to restore the official microcode later, run it again and press **`R`**).
    > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win11 24H2/25H2 will enter an automatic repair BSOD loop!
@@ -125,10 +128,10 @@ Huananzhi-X99-QD4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `6da68f41cfb257e86077800bd375cf69` | `71432e97e333581d6daa9d5b4318172666d41a1d4b32cd80bc6098df6051b330` |
-| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `537c7a6d02f64f576fa7c64936ec38f7` | `9592f08c919a51a5b61a45814cd498a182268ca20233561761e0e9db6a360767` |
-| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c2c8fa8a4f9a935184a93c0d10b2b75c` | `09cc1e0f253a2e3cab50440a7dbfe540d669f8e49a05616beb4b8eec4a2ad298` |
-| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `0dca66596cfd093e16a55769058a5e8e` | `368272763b7e65ca0c5cea0d6fd46ab265b015b12f41c9296c769b37fb7342ea` |
+| **`QD4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e86d1a71b0b808d6f66d9005311047be` | `cce6d88860c37c69b8098af930e65a6861530e76451088e05219a0540f7d0885` |
+| **`QD4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `840e1c8dd7a53095208f22bc33761157` | `4be8cb7e2c45ecc6f79a77a1dded70aa46421045752855f57c971efbd7c62a78` |
+| **`QD4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `89cf95d820e52d38cdfa4d41264d5883` | `268177d7527a260bfc42679e12a50027eb18cdb973e36505cb4f296ac648782a` |
+| **`QD4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `f32b8d2c06ad2b955b113ec844f1efc2` | `f70f57f51b51c45b2e2b1cb72e4fb9c523aa60a588386730bfab1c899afad54a` |
 | [`bak/QD4V10.bin`](bak/QD4V10.bin) | `16,777,216` | Stock 16MB base image (`H81X9903`, 2022-10-10) | `1b8da14b7968af4f76f35c1204ccd7e5` | `67fb351308197c5a4fa4dd9343b0470ed99a682e7e6e4f18ee060337ea2447c0` |
 
 </details>

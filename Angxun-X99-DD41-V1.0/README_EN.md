@@ -10,7 +10,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 ## ✨ What Does This Flash Bring?
 
 - **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds the same-lineage `SimSun 16px` bitmap font (`917` glyphs) with 0 missing glyphs and 0 blank bitmaps.
-- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `220W/250W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
+- **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Single-Switch Native Resizable BAR**: Transplants the same-lineage `X99-DD31` native `PciBus` ReBAR engine bound to `Above 4G Decoding` (no standalone ReBAR item in the menu is expected by design), enabled out of the box with `CSM` disabled — no need to run `ReBarState.exe`.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
 - **Win11 24H2/25H2 Microcode Safe Bypass**: Bundled with `WIN11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
@@ -52,10 +52,13 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` (`Uncore Voltage Offset / Offset Prefix`) | `0` ~ `30` / **`[-]`** | Safely skipped by the driver if retail Xeon does not support Domain 3; will not affect boot |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 | `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` (`Bi-directional PROCHOT#`) | `Bidirectional (normal input response)` (default) | Preserves normal bi-directional PROCHOT response |
-| `功耗限制 → 长时/短时功耗限制` (`Long/Short Dur Pwr Limit`) | `220` / `250` (or up to `300` / `350` if cooling allows) | Driver falls back to `220 W / 250 W` when disabled or `0`; automatically clamps and enforces `PL2 ≥ PL1` |
+| `功耗限制 → 长时/短时功耗限制` (`Long/Short Dur Pwr Limit`) | `220` / `250` (or up to `300` / `350` if cooling allows) | Driver falls back to `205 W / 230 W` when disabled or `0`; automatically clamps and enforces `PL2 ≥ PL1` |
 
 > [!WARNING]
 > **For all three voltage offset rails, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** The driver only handles negative offsets; `[+]` positive offsets are ignored (no overvoltage is applied).
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -102,7 +105,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
    - Both drivers share the **`VariableWriteArch AND CpuCsrAccess`** dependency (`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`), guaranteeing `Dd41MpAll` dispatches strictly after `A134C001` and before `ExitPmAuth` lock;
    - **IA / CLR / SA 3-Rail `[-]` Undervolt**: Dynamically reads `Core / CLR / Uncore Voltage Offset` and `Offset Prefix`, writing `MSR 0x150` Plane 0 / Plane 2 / Plane 3 independently (Domain 3 probes `0x80000310` first and writes `0x80000311` only when `DL == 0`); accepts only negative offsets in `5–110 mV`, polling `bit 63 RUN_BUSY` before/after every access;
    - **SDM Standard Microcode Gating**: `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)`, executing all-core turbo unlock only when `CPUID == 0x000306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on E5 v4 while keeping dynamic voltage tuning;
-   - **PL1/PL2 "IFR Priority + Safe Fallback"**: Reads `Long Pwr Limit Ovrd`/`Long Dur Pwr Limit` and `Short Dur Pwr Limit En`/`Short Dur Pwr Limit`, falling back to `220 W / 250 W` when `0`/disabled, clamping `PL1 ≤ 300 W`, `PL2 ≤ 350 W`, and enforcing `PL2 ≥ PL1`; performs RMW on `MSR 0x610` (preserving `Tau/Clamp`, **never setting `bit 63 Lock`**); syncs Socket 0 PCU CSR `0x0A0040E8` / `0x0A0040EC` via RMW (**never setting `0x0A0040EC[31]`**);
+   - **PL1/PL2 "IFR Priority + Safe Fallback"**: Reads `Long Pwr Limit Ovrd`/`Long Dur Pwr Limit` and `Short Dur Pwr Limit En`/`Short Dur Pwr Limit`, falling back to `205 W / 230 W` when `0`/disabled, clamping `PL1 ≤ 300 W`, `PL2 ≤ 350 W`, and enforcing `PL2 ≥ PL1`; performs RMW on `MSR 0x610` (preserving `Tau/Clamp`, **never setting `bit 63 Lock`**); syncs Socket 0 PCU CSR `0x0A0040E8` / `0x0A0040EC` via RMW (**never setting `0x0A0040EC[31]`**);
    - **`PpmInitialize` (`3FFCAE95`) 3-Site Patch Decoupling** (identical 5 bytes to the `Angxun-X99-P8D3` / `Jingsha-X99-8D3` release builds):
      * `+0x1FA0`: `jb` → `jmp`, preventing `PpmInitialize` from ever setting PCU `0x0A0040EC[31]` lock;
      * `+0x3003`: `jae` → `nop; jmp`, skipping PL1/PL2 reprogramming on `MSR 0x610` (no longer gated by `MSR 0xCE[29]`);
@@ -212,14 +215,14 @@ Angxun-X99-DD41-V1.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `3cc0b3b05418d43805e719961d2ee83f` | `2c4c214d8aa4c6fe24436622026cfa7f1ef4719b25de0457c2f95f9e05f29c0f` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `180380a465aee50b165d5157971e7778` | `6a9d361cba74f77b6ab71abbb1cf043e90255492d69d64014c7540b3ce13baa4` |
-| **`DD41ZH.ROM`** | 16,777,216 | `77510a44f2c3659f2eca2bbafcbf337d` | `ecc29358e12b7b786b22730e7b0c45921ffb378318484de2e2cdc9f7be3f7286` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `cbc10c6594aba164625beb36de544e23` | `bfac195533897cebe06ce259c8156fffd7cd321c6d1a019c3ee73df857ed972a` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `190c215ab6774bba3f61a0f8d625819e` | `4dbec1d7036c1da2ed72e4830a7cfe7dbbb837d584f01a4b7dae7a33777aa5fe` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `18d687e1eba5533d807047fb4cf6cf09` | `fe093974aa027a030c0b40c5b77d060341590d557b684046bdc4dd38ab2f1a56` |
+| **`DD41ZH.ROM`** | 16,777,216 | `e072d1c67656b232afed7ede7c60d336` | `2ef2cd208fd69ede507fb5585e152379ab4ead2e24555ace8f1b80b6ea006105` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `3cb1d743a10410dce46db2ce566ed476` | `b82b4512c8497f5cd897305e91b07af5f146fc065090b3264158f7ee05286ba4` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
-| `src/A134C001.efi` | 11,264 | `44ff5572c8b9bfabba05a0cee43041ff` | `293e25942e756798ee30d2f96b07715b5d857bb9398f7b6f8a45ba4c1bf4494d` |
-| `src/Dd41MpAll.efi` | 7,680 | `be09c9c2c62ffa87e2ec587b94bfbe73` | `4200b85ab24afb671a4e41b3dc833610b252fc743e0d6b7ec70ed2b412292274` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `295d4f1e5186956a74b6c7fac215d5ca` | `21040baccf718d9089db47c6baec4a554f41f8c25ca42f58c4c2ec184d18181b` |
+| `src/A134C001.efi` | 11,776 | `89d0e6c0e1d862f49cb19d3ec54f6437` | `a100002a42ec5572a6ba65fd20b448133bf405fd6a395b4648a0c90fbb3b8b27` |
+| `src/Dd41MpAll.efi` | 7,680 | `46a538a12cff8833819271c2a7c4320e` | `f66c61963496c1ba3568069aebc6953c911a0c2b65ffb2b53621723213f60e48` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `f9cd6bba25939530c3c6ae3048f428e2` | `1f0e22ac7ed70fe0d55ffc0a64267dc45d2466a94c2b1221df3475b54a000fe0` |
 | `fparts.txt` | 9,290 | `5db816980d2544868d6ce050d62a67e7` | `bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

@@ -21,7 +21,6 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 > [!CAUTION]
 > 1. **Verify Motherboard Model & Hardware Specs**: Confirm your board is **Angxun X99-XD3 (16 MB SPI Flash)** before flashing. Never blind-flash across different board revisions.
-> 2. **Choose `[1]`, `[2]`, or Optional `[3]` When Flashing**: The flash script prompts you to select an edition — for mainstream UEFI GOP-capable GPUs + GPT OS drives, select **`[1]` Sweet-Spot Default Edition** (`XD3ZH_8M.bin`, CSM disabled, native ReBAR enabled out of the box); if you use a legacy GPU, mining card, non-GOP GPU, or are unsure about compatibility, select **`[2]` Stock-Defaults Edition** (`XD3ZH_DEF_8M.bin`, keeps all modded features while keeping CSM enabled at factory defaults for safe display output); to try SA Uncore undervolting and PCU CSR power-limit sync, select **`[3]` `v5` Experimental Edition** (`XD3ZH_V5_8M.bin` / `XD3ZH_V5.ROM`, ⚠️ **not yet hardware-tested**, using `A134C001` v5 in place of the original `PowerCut` stub while preserving stock `PpmInitialize`). The safe default recommendation remains the community-tested `[1]` primary edition.
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Preferentially run **`FLASH_WINDOWS_XD3_BIOS_ONLY.bat`** (automatically backs up the original BIOS to `BACKUP_BIOS_PRE_XD3.BIN`), leaving factory IFD/ME and NIC MAC untouched for lower risk and easy rollback.
 
 ---
@@ -53,6 +52,9 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 
 > [!WARNING]
 > **When adjusting voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]`!** This firmware only applies negative offsets; selecting `[+]` is ignored (no overvoltage is applied).
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
@@ -121,7 +123,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base `X9XD3003_ZH_
 8. **Windows 11 24H2 / 25H2 Microsoft-Signed Microcode Safe Bypass (`WIN11_MCUPDATE_TOGGLE.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the file directly.
 9. **Binary Revision Notes (Rev `2026-12-04`, only 5 FFS modified; remaining 307 FFS byte-identical)**:
-   - In-place incremental patch to `A134C001` PE32: added an 83 B `PowerCut` gated stub in the trailing free space of `.text@0x403000` (`0x403180`, `VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`), patched 5 B at `0x403144` to `jmp 0x403180` (moving the original `mov ecx, 0x194` to the end of the stub), and recalculated PE CheckSum (`0x69A6 → 0xFA50`); `MSR 0x610` fallback thresholds remain unchanged at `220W/250W` (`0x6E0/0x7D0`);
+   - In-place incremental patch to `A134C001` PE32: added an 83 B `PowerCut` gated stub in the trailing free space of `.text@0x403000` (`0x403180`, `VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`), patched 5 B at `0x403144` to `jmp 0x403180` (moving the original `mov ecx, 0x194` to the end of the stub), and recalculated PE CheckSum (`0x69A6 → 0xFA50`); `MSR 0x610` fallback thresholds remain unchanged at `205W/230W` (`0x6E0/0x7D0`);
    - Restored `IntelSetup[0x006C] Package C State limit` across all 4 default stores back to `C0/C1 state (0)`: `FV_NVRAM StdDefaults` tail node (`0x800304`), `9221315B` template, `FE612B72 ($SPF)` default record (`+0x18/+0x19`), and `Platform (ABBCE13D)` IFR `EFI_IFR_ONE_OF_OPTION` (`C0/C1` option `flags 0x00 → 0x30`, `C2` option `flags 0x30 → 0x00`, identical to stock `bak`);
    - Recompressed only changed bytes in the 3 LZMA containers (`9221315B` / `$SPF` / `Platform IFR`) while retaining the original 13 B LZMA headers (`props`/`dict`/`usize` unchanged), with zero FFS size or `FV_MAIN` layout shift; `AMITSE`, bitmap font, all localized strings, and `SMBIOS (DAF4BF89)` remain byte-identical (`missing_glyphs == 0`).
 
@@ -136,8 +138,6 @@ Angxun-X99-XD3/
 ├─ XD3ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ XD3ZH.ROM                         # 16MB full image (factory IFD/ME + modded BIOS region)
 ├─ XD3ZH_DEF.ROM                     # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ XD3ZH_V5_8M.bin                   # Optional v5 experimental 8MB (A134C001 v5 IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
-├─ XD3ZH_V5.ROM                      # Optional v5 experimental 16MB (A134C001 v5 IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
 ├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows fallback: auto-elevate + backup + full 16MB flash
 ├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
@@ -150,12 +150,10 @@ Angxun-X99-XD3/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`XD3ZH_8M.bin`** | 8,388,608 | `70c71c884c673d3c64477dd06b8270b4` | `28d191b52937a8503f62d94b8ac6018a5a1dd35b5726e193baa1413d5ea4a7a8` |
-| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `4717f792d985e975828b88037098071f` | `aa954155457791f76818203969ad070f1d781d87eaf897801e7f71d5569c8e45` |
-| **`XD3ZH.ROM`** | 16,777,216 | `2d7404f895af4d0bb535276cb225c48d` | `d63f331e71819dcd454ec3a8312a9a916e6a16369a987a02d81615858053e4d8` |
-| **`XD3ZH_DEF.ROM`** | 16,777,216 | `cb7ad30b6e86d2d641c6fa724fdecbfc` | `596e1c5518e55c4ebec0378544310f489f258444c912541784205fe8d57640a6` |
-| **`XD3ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `86aa21d42bdfc58d855ac55952815b68` | `88d3cf87f97ce04eede11cef5dde5acca5f45bbba3405a0ed2dbbf902ecf50c6` |
-| **`XD3ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `cbd3919ab6b30c8e9ac1dbb520f78132` | `64813fd4ff7eb8030389de053089f4e42cab9bda018bf4ae4e552c4bb09bb9f6` |
+| **`XD3ZH_8M.bin`** | 8,388,608 | `282a80852b10dc60f98adae1d995fc6a` | `beb875c1acf2834e03b4a66a38e6b87df4032815e2486b9cad76074fbaf58d75` |
+| **`XD3ZH_DEF_8M.bin`** | 8,388,608 | `f8e0268be686a30e3de195c584bfdcc8` | `7eb95d8dbccd51f3511070bcbee024d0f695919d8439dc5014ad58db403ffd18` |
+| **`XD3ZH.ROM`** | 16,777,216 | `4c459a8e7e04ea1b2df182018a7ee105` | `b8fa593efd8e9ba282421c9bdc0993944d04357dd11b24d40073985fb88fa5c5` |
+| **`XD3ZH_DEF.ROM`** | 16,777,216 | `10c63a4460be62f7f860c64827f5742a` | `f70c00d3de07474d0ee5dba778a13b929db0e3f25e1efd8c916195d228cd0c05` |
 | [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) | 16,777,216 | `3eae0638019b24f40311fcc36a4629c3` | `db1ed70886abff3ef781e964ddb2d4af69406cedefc78393a744fccbfbf3a0d5` |
 
 </details>

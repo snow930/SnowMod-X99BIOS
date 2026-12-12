@@ -54,6 +54,9 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB hardware dump [`ba
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 - Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **never directly delete `System32\mcupdate_GenuineIntel.dll`**).
 
@@ -100,10 +103,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `82d3ba1ce1fee52e00b61da3efc381fe` | `582222311894834434064d7fdff9ad8f5a15d9850b8b3d251e98e6977b018f52` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `ce4e70e04f56c4345051f10d2a8cecc5` | `f1c9deda81dcfa5cc943ffda69e4fb10b5150b913ad6819f465e92e1e868e6ac` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `72d8df9de8adabbe8c0c49b4a1abfd68` | `c3ab8fed7d5b720835f8fca771a8411198e1d3538f533ca61129c9ac5952f5cc` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `b767591d6391c44adca034996fc4ffae` | `5f13da505200bc096cca6f019cd2defa4b56a8a396ec5541b3893687a73ea4fc` |
+| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `ea8ce9d86ffd62ee410a49a6a674e056` | `26e39e10dc185ac9a67cc6a7b33fd0040fb37105a7b3e3f8134aa719984e8e5d` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `f1f8e229a4b2a33a334334e886d2c9a4` | `1f1e37f4b3cd3bfeb49e49aa923063ba3fe541f002d227a10dd12c61bfc0a1dd` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `7580831d0113cb72ba502acfb27015d4` | `198a0fc2e70ac110fc49241c61bedc00ff3113bc30d362cfab09165a8542973a` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `93037f209894cbd056404eed98aaa4c1` | `124b2419c156db42c5c5272dab5cdec43b83cd02edf4ee8ace567aaf8447f5c1` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | Stock 16MB backup base image (`X99D3201`) | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

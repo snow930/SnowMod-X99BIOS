@@ -22,7 +22,6 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 >    - **`[3]` Native ReBAR Sweet-Spot Default Edition (`PF7ZH_NATIVE_8M.bin`, top recommendation for modern GPUs)**: Disables CSM by default, enables Above 4G and native ReBAR, taking effect right after clearing CMOS **without running `ReBarState.exe`**.
 >    - **`[1]` ReBarDxe Sweet-Spot Default Edition (`PF7ZH_8M.bin`)**: Uses the `ReBarDxe` approach with CSM disabled by default; requires running `ReBarState.exe` once in Windows and entering `32` to enable ReBAR.
 >    - **`[2]` / `[4]` Stock-Defaults Editions (`*_DEF_*`, legacy GPU compatible)**: Keeps all modded features and localized menus while restoring defaults to stock factory values (CSM enabled, Above 4G/ReBAR disabled), **specifically for legacy / non-GOP GPUs that black-screen when CSM is disabled**.
->    - **`[5]` / `[6]` Optional `v5` Experimental Editions (`PF7ZH_V5*` / `PF7ZH_NATIVE_V5*`, ⚠️ v5 not yet hardware-tested)**: Upgrades `[1]` / `[3]` to `A134C001` v5 (3-rail IA / CLR / SA `[-]` negative offsets `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` sync, preserving stock `PpmInitialize`); the safe default recommendation remains the hardware-tested `[1]` / `[3]`.
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: After extracting, place the folder in a **short ASCII-only path** (e.g., `C:\PF7\`) and preferentially run **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** to flash only the 8 MB BIOS region — preserving your board's factory IFD/ME and NIC MAC address with lowest risk.
 
 ## 🚀 3-Step Flashing & Setup
@@ -51,6 +50,9 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 
 > [!WARNING]
 > **When undervolting, `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative)!** Choosing the wrong sign causes overvoltage or an ignored setting; test stability with stress tools (e.g., AIDA64 / Prime95 / R23) rather than dropping too low in one step.
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify ReBAR
 
@@ -130,10 +132,6 @@ HSGM-X99-PF7/
 ├─ PF7ZH_NATIVE_DEF_8M.bin         # Stock-defaults 8MB BIOS region (stock defaults, legacy GPU compatible)
 ├─ PF7ZH_NATIVE.ROM                # 16MB full image (New: transplanted native PciBus ReBAR, factory IFD/ME + modded BIOS region)
 ├─ PF7ZH_NATIVE_DEF.ROM            # Stock-defaults 16MB full image (stock defaults, legacy GPU compatible)
-├─ PF7ZH_V5_8M.bin                 # Optional ReBarDxe v5 experimental 8MB (IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
-├─ PF7ZH_V5.ROM                    # Optional ReBarDxe v5 experimental 16MB (IA/CLR/SA 3-rail undervolt + PCU CSR, ⚠️ untested)
-├─ PF7ZH_NATIVE_V5_8M.bin          # Optional Native ReBAR v5 experimental 8MB (tool-free + 3-rail undervolt, ⚠️ untested)
-├─ PF7ZH_NATIVE_V5.ROM             # Optional Native ReBAR v5 experimental 16MB (tool-free + 3-rail undervolt, ⚠️ untested)
 ├─ FLASH_WINDOWS_PF7_BIOS_ONLY.bat # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows fallback: auto-elevate + backup + full 16MB flash
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS: full 16MB flash scripts
@@ -147,18 +145,14 @@ HSGM-X99-PF7/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`PF7ZH_8M.bin`** | 8,388,608 | `5ed8cbcef2f24d2be55c901b578608fc` | `8574256d769f8fbd4087bea762aaaac41308fe7265a129bf2d0d2cf48fba9a16` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `9451ff891e067d47d70aaf9e59ab75a5` | `6ebb3a9e8b917f837bff4f7719ec83cd2e27fa68e09589a656caf393e1318cf0` |
-| **`PF7ZH.ROM`** | 16,777,216 | `cb1ef6b2c3a9c129417dec905ec70a4e` | `55e97d3de7fee42287bec1046deae31ddb5f5f64e348773710bb77ccbebd654a` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `3fd9fb0066b74fa64c15222949ed21a2` | `8f078996554a4a64e946471b83a14c25d4de2d36fa7c835f000652e5d71e7b85` |
-| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `24e4fa660bf349c485a022213811bb1a` | `4b525f25e98d2be8e57bece44eaf3e9066f7ca495b968044b58d41c810d2b686` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `688dfa7487bfae54f6ce9869033e28da` | `617d10d51c30cfb155d3a54d9fa997379429acced634d54f6c1d73fcfcb9dc8d` |
-| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `40c7988a05b602b58ea9009313cb78ac` | `e8b65d7ec3a5fbe0d5c8547ddffbf16031c11a11a82a94d7ca334f507e09e4fe` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `0a8fd48abf9da9eb984b526eb947d22a` | `fab93f0c78b1b96a4f73a97b11281629e8c24eaa170cf33ef5c213d7139c8316` |
-| **`PF7ZH_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `228f2f4bbdde70721a4ab4a41963b1b4` | `7ce6a369f45af034bde5b02b37696791e8a356b994ad02e6595284a5c27862ae` |
-| **`PF7ZH_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `37772d58f28cd2e5fafcf9377d834cac` | `1a5f8ab4839ec8b72474ca858ab7fe1adf1a5e8a2d453a368b4aedaa48272825` |
-| **`PF7ZH_NATIVE_V5_8M.bin`** | 8,388,608 (v5 experimental ⚠️ untested) | `90656f1b0c4289272c73e4015d90efdf` | `3b15554ca7b302852cc12de0a28e1d05785f4a5becf18c59815b5381f1c3b7c6` |
-| **`PF7ZH_NATIVE_V5.ROM`** | 16,777,216 (v5 experimental ⚠️ untested) | `cc5bacf0b368e8f78194ac70d39c8ab1` | `beab3d4698e7e7aaf617744c9aed2dd55f49e7b0946ed9cbe7ae2ab8a085cfef` |
+| **`PF7ZH_8M.bin`** | 8,388,608 | `56797afd1ca53c04667e42a3f9958e1c` | `603a71d2d06338a8f4e02fed06a81708f3c13e5ade1b0b899e1639eabb9a3485` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `91517d31d874f9f75b67d80caf224f09` | `51f300c211e21b970ca45877e0860558e9cd801aec0bf7f2d611dea1214315de` |
+| **`PF7ZH.ROM`** | 16,777,216 | `6b016daedcd19109be02683daaf171c2` | `98ec641e92b4445dd10aa5a9e026bcf0de51a23ba4ffaa3297f3d61e7b7d69ce` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `40b32a8372224ed34bb0995653c4db8f` | `5989556b5b04e052fa518f4ce00b768307989506db63be9f4100fb71b405de06` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `cb02a459e4a9438fe8365c6db93d7236` | `4fc6e742c57d4d6920cfe7bc38bf51d82f1f4d3067c7e5c203648147d8b5a227` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `c2cd0d26adc72d87caec640ca6a2767b` | `7f9690d19174455d3b2c3958f387fa67a8113b0ee887019a3db2854ea7e5e84d` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `fd1dd8eb4068db4b4014fae1aea9a766` | `be6ee0a9e0b149a61e7f74303d1daf31e89d9739ceb0b6e06216a297f5e9e26f` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `2d405b442010f61b48730859c80368fb` | `b895f05b62c669f9a49f8686f9890246a7e0b27d92cf212265bc5e856ef60b3c` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

@@ -13,7 +13,7 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
 - **Enthusiast-Focused Chinese–English Reference & Annotation Menus**: Concise professional Chinese in the left pane, `[Original English Name]` pinned at the top of the right-hand help pane, and `[本固件]` practical firmware notes on key items; built-in `SimSun 16px` bitmap font with 0 missing glyphs.
 - **E5 v3 All-Core Turbo + Direct Core/Ring/SA Undervolting**: Injects the `A134C001` v5 DXE driver (keeping unmodified stock `PpmInitialize`) to automatically apply BIOS-configured Core / Ring / SA 3-rail negative voltage offsets (`5–110 mV`) and min/max multipliers while syncing IFR PL1/PL2 and PCU CSR power limits—tune directly inside BIOS without repeated re-flashing.
 - **Native Resizable BAR Out of the Box (No `ReBarState.exe` Needed)**: Preserves the stock `PciBus` module that already has native Resizable BAR enumeration built in; the Sweet-Spot edition enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default.
-- **Hidden Overclocking & `0x0081` Memory Timings Fully Unlocked**: Unlocks hidden submenus including OverClocking Feature, Page Policy, Memory Training, and XE Ratio Limit, and adds direct access to `Memory Timings & Voltage Override` to tune command rate and primary/secondary timings.
+- **Hidden Overclocking & `0x0081` Memory Timings Fully Unlocked**: Unlocks hidden submenus including OverClocking Feature, Page Policy, Memory Training, and XE Ratio Limit, and adds direct access under `Intel 平台设置 → 内存配置` (`Intel Platform Setup → Memory Configuration`) to **`内存时序与电压手动调节`** (`Memory Timings & Voltage Override`; change `DIMM 配置文件` / `DIMM Profile` from `禁用` / `Disabled` to `手动` / `Manual` to reveal Command Rate, primary/secondary timings, and DIMM voltage options).
 - **Precision Microcode Cleanup & Power-State Stability Tuning**: Removes `0x000306F2` microcode while keeping `MPDT` and E5 v4 `0x406F1` support, with Package C2 limit preset and ASPM / L1 Substates / S3 Sleep disabled to reduce driver-drop risk under high-load undervolting.
 
 ---
@@ -51,6 +51,9 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
 > [!WARNING]
 > **When adjusting voltage offsets, the `偏移符号` (`Offset Prefix`) below MUST be set to `[-]` (negative undervolt)! Entering `[+]` has no effect.**
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Safe Bypass
 - If Windows 11/10 reloads `306F2` microcode via built-in `mcupdate_GenuineIntel.dll` and disables turbo unlock, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the safe bypass (run again to check status or press `R` for lossless restore; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**; check `Resizable BAR` status directly in GPU-Z after booting into Windows.
@@ -59,6 +62,9 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
 
 ## ❓ FAQ & Rollback
 
+- **Q: Cannot find memory timing options in BIOS, or only see Memory Frequency without `tCL/tRP/tRCD/tRAS`?**
+  - The full menu path is: **`Intel 平台设置 → 内存配置 → 内存时序与电压手动调节`** (`Intel Platform Setup → Memory Configuration → Memory Timings & Voltage Override`, under the top-level `Intel 平台设置` tab, not under `Advanced` or `OverClocking Feature`).
+  - Inside `内存时序与电压手动调节`, only `DIMM 配置文件 [禁用]` (`DIMM Profile [Disabled]`) and `内存频率 [自动]` (`Memory Frequency [Auto]`) are visible by default—change **`DIMM 配置文件` (`DIMM Profile`) from `禁用` (`Disabled`) to `手动` (`Manual`)** to reveal `内存电压` (`Memory Voltage`), `命令时序` (`Command Timing 1N/2N/3N`), and primary/secondary timings (`tCL`, `tRP`, `tRCD`, `tRAS`, etc.).
 - **Q: Black screen on boot, cannot enter OS, or older GPU shows no display?**
   - The Sweet-Spot edition disables `CSM` and enables `Above 4G` / `Re-Size BAR` by default; some older GPUs or non-UEFI-GOP display cards cannot initialize display output in pure UEFI mode.
   - Clear CMOS or temporarily swap in a UEFI-capable GPU to enable `CSM 兼容支持` (`CSM Support`) in BIOS; or re-flash selecting **`[2]` Stock-Defaults Edition (`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`)**.
@@ -93,7 +99,7 @@ This modded BIOS is built from the **KOENAO X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: 
    - Keeps stock native `PciBus` untouched with no third-party replacement, no `ReBarDxe` injection, and **no `ReBarState.exe` required**, enabling `Above 4G Decoding` and `Re-Size BAR Support` and disabling `CSM Support` (pure UEFI boot) by default.
 6. **Hidden Overclocking & Memory Timings Menus Fully Unlocked**
    - Unlocked hidden submenus: `OverClocking Feature` (overclocking master switch), `Page Policy`, `Memory Training`, and `XE Ratio Limit`.
-   - Kept stock `Memory Map` (`0x008A`) inside `Memory Configuration` (`0x007A`) while adding direct access to **`Memory Timings & Voltage Override` (`0x0081`)** to adjust memory Command Rate (1N/2N/3N), primary timings (`tCL`/`tRCD`/`tRP`/`tRAS`), secondary timings, and DIMM voltages; synchronized all `2,111` shifted `Platform` IFR offsets (`+15` bytes) and updated the `Platform` FormSet length field at `$SPF + 0x762A4` (`0x32882 → 0x32891`).
+   - Kept stock `Memory Map` (`0x008A`) inside `Memory Configuration` (`0x0004`) while adding direct access to **`Memory Timings & Voltage Override` (`0x0081`)** to adjust memory Command Rate (1N/2N/3N), primary timings (`tCL`/`tRCD`/`tRP`/`tRAS`), secondary timings, and DIMM voltages (switch **`DIMM 配置文件` / `DIMM Profile`** from `禁用` / `Disabled` to `手动` / `Manual` inside this menu to expand all timing and voltage items); synchronized all `2,111` shifted `Platform` IFR offsets (`+15` bytes) and updated the `Platform` FormSet length field at `$SPF + 0x762A4` (`0x32882 → 0x32891`).
    - **`SnowMod-D4M4-V2` Fix Notes**: Fixed stale `$SPF + 0x762A4` FormSet length causing Setup entry hang/failure, restored unmodified stock `PpmInitialize` while removing the invalid `00000000` PAD, fixed 16-byte alignment for `17088572` in `FV[2]`, and fixed `A134C001` little-endian `DEPEX`.
 7. **Full 4-Store Default Synchronization (Including Power-Management Stability Presets)**
    - Synchronized `FV_NVRAM StdDefaults`, `9221315B`, `FE612B72 ($SPF)`, and `Setup`/`Platform` IFR default option flags:
@@ -127,9 +133,9 @@ Koenao-X99D4M4/
 | File | Size | Description | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) | `16,777,216` bytes (`16MB`) | Official/stock 16MB full base image backup (`X99M4004`) | `be54a67067be40407e3c471a7e393621` | `383d618828c9de9202b06f4d3247f1a583b6cc3a45ce16514092ddd2ba40d522` |
-| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `be2a43f2a38306ecbef4a56f693722f1` | `7727fa935e93564c1d4cd1369c771f82816f27c8f1de64e962c3c77f6071be7b` |
-| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `59604bf7a256f71c0df0abca6ef57a97` | `cf4722c37ebce85a61f878dd642bcfd46401b7cf3fda45f553866bbf6a94ac14` |
-| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `2fe7ff5f0e709286b090d0c61b20a007` | `5e82f7fdceb56f0a73234cbc722dbe85e74e33b5426cde556e2cd6a49dc1cb3d` |
-| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `2f082b64019295cecba9e76d8f7b3c9a` | `d8528548b8f83ec060c0b24c4e391bd28c0377ee27387352e2195169a5cb8b07` |
+| `D4M4ZH.ROM` | `16,777,216` bytes (`16MB`) | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `48ca3dbc72c21d0aa0c27147e633c7a5` | `d7c2302eb4c7cfcc2a731c58496d5ffda086fd1793bdbe11f529ca38f861700c` |
+| `D4M4ZH_DEF.ROM` | `16,777,216` bytes (`16MB`) | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `1c3f6454f3e85d22a63701281795a96b` | `145d14859458eec258b9071cdc5a0c82f4c9ead745f493c62fa8ea65208fb5d5` |
+| `D4M4ZH_8M.bin` | `8,388,608` bytes (`8MB`) | Modded 8MB BIOS-only region (`0x800000..0xFFFFFF`, recommended for Windows FPT `-bios`) | `56345f60be08c4616cafb03e5474a7ca` | `14ef8c264e074621940ce2b2728457ea658de54c42cc869cd439c8ab76388a26` |
+| `D4M4ZH_DEF_8M.bin` | `8,388,608` bytes (`8MB`) | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `144745aaaae891d30733afe0e899e4b4` | `f3c22eecd7a2fcaccb5a782cf9e6e5acbfa1ce5112a0068e646d924cdff226c2` |
 
 </details>

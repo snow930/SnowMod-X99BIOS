@@ -294,11 +294,11 @@ static int WriteOcMailboxOffset(u32 domain, u32 encodedOffset)
 }
 
 #if MP_ENABLE_SA_CSR
-static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 pl2Raw,
+static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 pl2Raw, u32 tauRaw,
                                 u32 *ecOut, u32 *e8Out)
 {
     EFI_CPU_CSR_ACCESS_PROTOCOL *csr = 0;
-    u32 ec, e8;
+    u32 ec, e8, newE8;
 
     if (bs == 0 || bs->LocateProtocol == 0) return 0;
     if (pl1Raw == 0U && pl2Raw == 0U) return 0;
@@ -311,8 +311,11 @@ static int ApplyCsrRaplOnSocket(boot_services_t *bs, u8 socId, u32 pl1Raw, u32 p
 
     e8 = csr->ReadCpuCsr(socId, 0, 0x0A0040E8U);
     if (e8Out) *e8Out = e8;
-    csr->WriteCpuCsr(socId, 0, 0x0A0040E8U,
-                     (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU));
+    newE8 = (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU);
+    if (tauRaw != 0U) {
+        newE8 = (newE8 & ~(0x7FU << 17)) | ((tauRaw & 0x7FU) << 17);
+    }
+    csr->WriteCpuCsr(socId, 0, 0x0A0040E8U, newE8);
     csr->WriteCpuCsr(socId, 0, 0x0A0040ECU,
                      (ec & 0x7FFF0000U) | (1U << 15) | (pl2Raw & 0x7FFFU));
     return 1;
@@ -580,10 +583,11 @@ static int RunSync(system_table_t *st, u8 phase)
     if (payload.ApplyTurboAndLimits) {
         u32 pl1Raw = (u32)(payload.Msr610 & 0x7FFFU);
         u32 pl2Raw = (u32)((payload.Msr610 >> 32) & 0x7FFFU);
+        u32 tauRaw = (u32)((payload.Msr610 >> 17) & 0x7FU);
         gDiagLog.CsrEcSocket1 = 0U;
         gDiagLog.CsrE8Socket1 = 0U;
         gDiagLog.CsrAppliedS1 = (u32)ApplyCsrRaplOnSocket(
-            bs, 1U, pl1Raw, pl2Raw, &gDiagLog.CsrEcSocket1, &gDiagLog.CsrE8Socket1);
+            bs, 1U, pl1Raw, pl2Raw, tauRaw, &gDiagLog.CsrEcSocket1, &gDiagLog.CsrE8Socket1);
     }
 #endif
 

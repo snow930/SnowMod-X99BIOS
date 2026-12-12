@@ -37,9 +37,8 @@ $BannerLines = @(
 $Variants = @(
     @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (DD31ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'DD31ZH.ROM' }
     @{ Key = '2'; Label = '[2] 原版默认版 / Stock Defaults      (DD31ZH_DEF.ROM)'; Desc = @('保持原厂默认设置（老显卡/无 GOP 兼容防黑屏，保留全部魔改功能与菜单解锁）'); Img = 'DD31ZH_DEF.ROM' }
-    @{ Key = '3'; Label = '[3] v5 试验版 / v5 Untested (DD31ZH_V5.ROM)'; Desc = @('支持 IA/CLR/SA 三路负压(5-110 mV) + PCU CSR，保留原厂 PpmInitialize [暂未实测]'); Img = 'DD31ZH_V5.ROM' }
 )
-$MenuPrompt = '请输入选项编号 [1/2/3] (其他键退出): '
+$MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '建议优先使用 FLASH_WINDOWS_DD31_BIOS_ONLY.bat 仅刷 8MB BIOS 区。'
     '本脚本适用于需要完整写入 16MB 镜像的场景。'

@@ -50,6 +50,9 @@
 > [!WARNING]
 > **调压时 `偏移符号` 必须选 `[-]`（负号）！** 填 `[+]` 不会生效。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路
 - 运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用微软签名微码旁路（按 `R` 可随时还原，**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 
@@ -96,10 +99,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `831623eb4a44cb1791deab1f06001a8f` | `6de1e80496249ad9b995ff7610003ed89474ca2d8e8fc3d80d074a3d5d9cf838` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `17b37df172b0cd5b63f6abd32ff938db` | `bae598ce8fe09bb9b75ab60e333a17e69bb87e23c4875c614db8b8361c41f54d` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `6753232d2b0328bcf3abd01d1245c4a8` | `19a12a33f916a26fab68b8ae6700f7df44fe4707a6ae63d18397d0de98360c76` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `e21b71f099befb48e356d257db03f480` | `82477ea378087e6a6d75b71bf89bc6b0c0dea19b390551251654fb6a277ced7a` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `017150e41d65219f49975af6ce896d18` | `ed56d508c0482b26cc0a035ea126ccb721e8ef17207560aef7b53c9ed31db67c` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `464dd965fb455acedbde04252fcb68fe` | `02b921dcc42b19b44e496dc963ec0d715f240110b28291f0dcf13be150772a91` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `c9ca412692e3b26167bf34c6d8f49a9b` | `17602fe83269b7f67fae4b918c9144435ecdaa743f79225717d26e53b9809cf2` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `74ff56813c82b699e4e6888e8ba4ed31` | `31ecaa09760b36111c516b62b617ca38df8bb8b609bc65baeb70967e20c0d29d` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | 原厂 16MB 公包底包（`JX9D3205`） | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

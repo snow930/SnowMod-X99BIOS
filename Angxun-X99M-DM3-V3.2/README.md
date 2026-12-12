@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -133,10 +136,10 @@ Angxun-X99M-DM3-V3.2/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDM3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `9d9aa26cbffdf800aa9e7fb750727a0f` | `687ce939718e2a317af66cc65aa8c5f0073671fd414cc208493628a45735fcc4` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ebd42f7a592fa322ebd0885fb1942dfe` | `1b87945eea5c5706ef21c48793f8ccb1adbfeb8657dbb0ebbc5334475fa1f158` |
-| **`AXDM3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `db0395df35b6066f729b5344fe200a9b` | `6b455c80563b9968af0639722239f28d5c0faad2457e017cb15ea9ea4c163f7c` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `857df02287ece85c52679e86b0a416cf` | `116be4bf3e90e8b0619a0d8b3da9e2b8f327ba67335ee4fd906b8c10754f38e6` |
+| **`AXDM3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `20f234e76c37bb0164a6a7475048ff01` | `3b67869a3f9487b3a37df2b86533c75fcea8978caf560b1a57a17ceeb3ee03e5` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `6bb46f1b36a327fe98924c88f9fe7bd2` | `1770fdbeba24ee150020b37f8344eaa3b3e4b2d01584e13945f6949ad4816eea` |
+| **`AXDM3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0fa4d0c0d8b0ba3113d254bb2777037f` | `8251261dc9fb38326efc853ca2fbe5f7fd0be8c1dc0b408497cd532f27cae94d` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8bfea886599d607d95ff01bdd7d5b644` | `a2ff44a9fa1922b10d9dba5a5794eec08e39a4aa58495ad6b79b041dcbd7316b` |
 | [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | 原厂 16MB 底包（`X9DM3008`，2024-07-19） | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
 
 </details>

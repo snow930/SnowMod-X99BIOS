@@ -145,6 +145,9 @@ typedef struct {
 #ifndef OFF_PL1_VAL
 #define OFF_PL1_VAL           0x13D6U
 #endif
+#ifndef OFF_PL1_TIME_WIN
+#define OFF_PL1_TIME_WIN      (OFF_PL1_EN + 1U)
+#endif
 #ifndef OFF_PL2_EN
 #define OFF_PL2_EN            0x13DCU
 #endif
@@ -169,6 +172,12 @@ typedef struct {
 #ifndef OFF_SA_VOLT_NEG
 #define OFF_SA_VOLT_NEG       0x16A7U
 #endif
+#ifndef OFF_SVID_SUPPORT
+#define OFF_SVID_SUPPORT      (OFF_CLR_VOLT_NEG + 0x0CU)
+#endif
+#ifndef OFF_SVID_VOLT_MV
+#define OFF_SVID_VOLT_MV      (OFF_SVID_SUPPORT + 1U)
+#endif
 #ifndef DIAG_VAR_NAME
 #define DIAG_VAR_NAME         "Dd41A134Dig"
 #endif
@@ -188,6 +197,9 @@ typedef struct {
 #define DIAG_TURBO      0x00000100U
 #define DIAG_CSR0       0x00000200U
 #define DIAG_CSR0_LOCK  0x00000400U
+#define DIAG_TAU610     0x00000800U
+#define DIAG_SVID_DIS   0x00001000U
+#define DIAG_SVID_VR    0x00002000U
 
 /* Non-zero sentinel keeps this array in .data with a real RawSize (no .bss). */
 static u8  gSetup[INTEL_SETUP_SIZE] = { 0xA5 };
@@ -256,6 +268,50 @@ static int ApplyDomain(u32 domain, u32 encoded)
     return 0;
 }
 
+static u32 EncodeVccinU2_10(u32 mv)
+{
+    if (mv == 0U) return 0U;
+    if (mv > 4095U) mv = 4095U;
+    return (mv << 10) / 1000U;
+}
+
+static void ApplySvidConfig(const u8 *s, u32 *diag)
+{
+    u8 svidSup = s[OFF_SVID_SUPPORT];
+    u16 svidMv = Rd16(s + OFF_SVID_VOLT_MV);
+    u64 cmd, resp;
+    u32 data = 0U, bit = 0U, i;
+
+    if (svidSup == 0U) {
+        data = (1U << 31) | 0x79AU;
+        bit = DIAG_SVID_DIS;
+    } else if (svidSup == 1U && svidMv >= 1200U && svidMv <= 2400U) {
+        data = EncodeVccinU2_10((u32)svidMv) & 0xFFFU;
+        bit = DIAG_SVID_VR;
+    } else {
+        return;
+    }
+
+    cmd = 0x80000012ULL << 32;
+    if (!WaitRunBusy()) return;
+    __writemsr(0x150UL, cmd);
+    if (!WaitRunBusy()) return;
+    resp = __readmsr(0x150UL);
+    if (((resp >> 32) & 0xFFULL) != 0ULL) return;
+
+    cmd = (0x80000013ULL << 32) | (u64)data;
+    for (i = 0U; i < 3U; i++) {
+        if (!WaitRunBusy()) return;
+        __writemsr(0x150UL, cmd);
+        if (!WaitRunBusy()) return;
+        resp = __readmsr(0x150UL);
+        if (((resp >> 32) & 0xFFULL) == 0ULL) {
+            *diag |= bit;
+            return;
+        }
+    }
+}
+
 /* --------------------------------------------------------------- turbo ---- */
 static u32 MaxTurboRatio(u64 msr)
 {
@@ -313,52 +369,101 @@ static void ApplyTurbo(const u8 *s)
 }
 
 /* ------------------------------------------------------------ 0x610 RMW --- */
-static void ApplyPowerLimit(const u8 *s, u32 *diag, u32 *pl1Raw, u32 *pl2Raw)
+static u32 EncodeTau7(u32 sec, u32 timeUnit)
+{
+    static const u8 secs[19] = { 1,2,3,4,5,6,7,8,10,12,14,16,20,24,28,32,40,48,56 };
+    static const u8 codes[19] = {
+        0x0A,0x0B,0x4B,0x0C,0x2C,0x4C,0x6C,0x0D,0x2D,0x4D,
+        0x6D,0x0E,0x2E,0x4E,0x6E,0x0F,0x2F,0x4F,0x6F
+    };
+    u32 i, code = 0x0AU;
+    int y;
+    if (sec == 0U) return 0U;
+    for (i = 0U; i < 19U; i++) {
+        if (sec >= (u32)secs[i]) code = (u32)codes[i];
+    }
+    y = (int)(code & 0x1FU) + ((int)timeUnit - 10);
+    if (y < 0) y = 0;
+    if (y > 31) y = 31;
+    return (code & 0x60U) | (u32)y;
+}
+
+static void ApplyPowerLimit(const u8 *s, u32 *diag, u32 *pl1Raw, u32 *pl2Raw, u32 *tauRaw)
 {
     u64 msr610 = __readmsr(0x610UL);
-    u64 msr606;
-    u32 unit, pl1, pl2, v1, v2;
+    u64 msr606, msr614;
+    u32 unit, timeUnit, tdpRaw, pl1, pl2, v1, v2, tau;
     u16 raw1 = Rd16(s + OFF_PL1_VAL);
     u16 raw2 = Rd16(s + OFF_PL2_VAL);
 
     *pl1Raw = 0U;
     *pl2Raw = 0U;
-
-    pl1 = (s[OFF_PL1_EN] == 1U && raw1 != 0U) ? (u32)raw1 : 220U;
-    pl2 = (s[OFF_PL2_EN] == 1U && raw2 != 0U) ? (u32)raw2 : 250U;
-    if (pl1 > 300U) pl1 = 300U;
-    if (pl2 > 350U) pl2 = 350U;
-    if (pl2 < pl1) pl2 = pl1;
+    *tauRaw = 0U;
 
     msr606 = __readmsr(0x606UL);
+    msr614 = __readmsr(0x614UL);
     unit = (u32)(msr606 & 0xFULL);
+    timeUnit = (u32)((msr606 >> 16) & 0xFULL);
     if (unit > 10U) unit = 10U;
-    v1 = (u32)((u64)pl1 << unit);
-    v2 = (u32)((u64)pl2 << unit);
+    tdpRaw = (u32)(msr614 & 0x7FFFULL);
+
+    if (s[OFF_PL1_EN] == 1U && raw1 != 0U) {
+        pl1 = (u32)raw1;
+        if (pl1 > 300U) pl1 = 300U;
+        v1 = (u32)((u64)pl1 << unit);
+        if (v1 == 0U) v1 = 1U;
+    } else {
+        v1 = tdpRaw;
+    }
+    if (s[OFF_PL2_EN] == 1U && raw2 != 0U) {
+        pl2 = (u32)raw2;
+        if (pl2 > 350U) pl2 = 350U;
+        v2 = (u32)((u64)pl2 << unit);
+        if (v2 == 0U) v2 = 1U;
+    } else {
+        v2 = (tdpRaw * 6U) / 5U;
+    }
     if (v1 > 0x7FFFU) v1 = 0x7FFFU;
     if (v2 > 0x7FFFU) v2 = 0x7FFFU;
-    if (v1 == 0U) v1 = 1U;
-    if (v2 == 0U) v2 = 1U;
+    if (v2 < v1) v2 = v1;
+
+    if (v1 == 0U && v2 == 0U) {
+        return;
+    }
+
+    tau = (s[OFF_PL1_EN] == 1U && s[OFF_PL1_TIME_WIN] > 0U)
+              ? EncodeTau7((u32)s[OFF_PL1_TIME_WIN], timeUnit)
+              : 0U;
 
     *pl1Raw = v1;
     *pl2Raw = v2;
+    *tauRaw = tau;
 
     if ((msr610 & (1ULL << 63)) != 0ULL) {
         *diag |= DIAG_PL_LOCKED;
         return;
     }
 
-    msr610 &= ~((0x7FFFULL) | (1ULL << 15));
-    msr610 |= (u64)v1 | (1ULL << 15);
-    msr610 &= ~((0x7FFFULL << 32) | (1ULL << 47));
-    msr610 |= ((u64)v2 << 32) | (1ULL << 47);
+    if (v1 != 0U) {
+        msr610 &= ~((0x7FFFULL) | (1ULL << 15));
+        msr610 |= (u64)v1 | (1ULL << 15);
+    }
+    if (tau != 0U) {
+        msr610 &= ~(0x7FULL << 17);
+        msr610 |= ((u64)(tau & 0x7FU)) << 17;
+        *diag |= DIAG_TAU610;
+    }
+    if (v2 != 0U) {
+        msr610 &= ~((0x7FFFULL << 32) | (1ULL << 47));
+        msr610 |= ((u64)v2 << 32) | (1ULL << 47);
+    }
     msr610 &= ~(1ULL << 63);
     __writemsr(0x610UL, msr610);
     *diag |= DIAG_PL610;
 }
 
 /* ------------------------------------------------- PCU CSR PL1/PL2 mirror -- */
-static int ApplyCsrRapl(boot_services_t *bs, u32 pl1Raw, u32 pl2Raw, u32 *diag)
+static int ApplyCsrRapl(boot_services_t *bs, u32 pl1Raw, u32 pl2Raw, u32 tauRaw, u32 *diag)
 {
     EFI_CPU_CSR_ACCESS_PROTOCOL *csr = 0;
     efi_status_t status;
@@ -376,8 +481,11 @@ static int ApplyCsrRapl(boot_services_t *bs, u32 pl1Raw, u32 pl2Raw, u32 *diag)
         return 0;
     }
     e8 = csr->ReadCpuCsr(0U, 0U, 0x0A0040E8U);
-    csr->WriteCpuCsr(0U, 0U, 0x0A0040E8U,
-                     (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU));
+    e8 = (e8 & 0xFFFF0000U) | (1U << 15) | (pl1Raw & 0x7FFFU);
+    if (tauRaw != 0U) {
+        e8 = (e8 & ~(0x7FU << 17)) | ((tauRaw & 0x7FU) << 17);
+    }
+    csr->WriteCpuCsr(0U, 0U, 0x0A0040E8U, e8);
     csr->WriteCpuCsr(0U, 0U, 0x0A0040ECU,
                      (ec & 0x7FFF0000U) | (1U << 15) | (pl2Raw & 0x7FFFU));
     *diag |= DIAG_CSR0;
@@ -457,10 +565,12 @@ efi_status_t EFIAPI EfiDriverEntry(void *ImageHandle, system_table_t *SystemTabl
         if (enc != 0U && ApplyDomain(DOMAIN_SA, enc)) diag |= DIAG_SA_UV;
     }
 
+    ApplySvidConfig(gSetup, &diag);
+
     {
-        u32 pl1Raw = 0U, pl2Raw = 0U;
-        ApplyPowerLimit(gSetup, &diag, &pl1Raw, &pl2Raw);
-        ApplyCsrRapl(SystemTable->BootServices, pl1Raw, pl2Raw, &diag);
+        u32 pl1Raw = 0U, pl2Raw = 0U, tauRaw = 0U;
+        ApplyPowerLimit(gSetup, &diag, &pl1Raw, &pl2Raw, &tauRaw);
+        ApplyCsrRapl(SystemTable->BootServices, pl1Raw, pl2Raw, tauRaw, &diag);
     }
 
     msr194 = __readmsr(0x194UL);

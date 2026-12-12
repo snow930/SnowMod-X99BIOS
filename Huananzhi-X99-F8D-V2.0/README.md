@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：基于原厂英文 `AMITSE`、`Setup` 与 `Platform` 汉化，右栏帮助置顶 `[Original English Name]` 英文原名对照与 **`[本固件]`** 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`103` 窄 + `813` 宽，共 `916` 字形），**0 缺字**、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `F8dv2MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `220W/250W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `F8dv2MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **同系 `F8DV311` 原生 Resizable BAR**：从华南同系列新版 `F8DV311`（`$FID = X9F8D012`）移植原生 ReBAR `PciBus`（含 PCIe ExtCap `0x15` 枚举）并按 `F8DV27` 真实 `Setup`（`0x7D` 字节）指令级重定位 `GetPolicy`，绑定至 **`大于 4G 地址解码`（`Above 4G Decoding`）**，开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **完整保留 Super I/O / WOL / ACPI 原厂底座并解锁隐藏菜单**：保留 `F8DV27` 原厂 `GenericSio`、`SioDxeInit` 与板载 Realtek 双网口 (`RTLG`/`RTLA`) `_PRW` 及 **`Lan Wake up Control = Enabled`** 默认值；默认开启超频、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`，并解锁 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 与原厂遗漏入口的 `Memory Timings & Voltage Override` (`Form 0x81`)。
 - **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -53,10 +53,13 @@
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / **`[-]`** | 有效 `5–110 mV`；须选 **`[-]`** |
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售版 Xeon 若不支持 Domain 3 会自动安全跳过 |
 | `CPU C 状态控制 → 封装 C 状态 / C3 / C6` | `C2 状态` / `禁用` / `禁用` | 降低负压轻重负载切换掉压风险与核间唤醒延迟 |
-| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（上限 `300` / `350`） | 填 `0` 回退 `220W/250W`，保证 `PL2 ≥ PL1` |
+| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（上限 `300` / `350`） | 填 `0` 回退 `205W/230W`，保证 `PL2 ≥ PL1` |
 
 > [!WARNING]
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被忽略。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第 3 步：Win11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -102,14 +105,14 @@
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`F8DV2ZH_8M.bin`** | 8,388,608 | `7bc3fe0e8debb32689e5882f915c7728` | `241918d0637bf82d3fda6fbabad0ed548ea501d45ad644ada46a144310f15a00` |
-| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `4f3083713655b3c2132ef918d9d6ebf4` | `9a2cfd7152423953e03bde4a9391321fa78607faaad6cec4a6e40f5476f214a8` |
-| **`F8DV2ZH.ROM`** | 16,777,216 | `31f4ea445535e3ce402590c37be97aee` | `0d010273b511b93ebd6d5909021c18586429e37bb2b370a7b447edc24b16a668` |
-| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `8a5e0a95605c7765b5ea026f5df79670` | `93751322f7cd9423d8f0ab3c80e38fb1f5495468879ccf706577711fd6ecb5ed` |
+| **`F8DV2ZH_8M.bin`** | 8,388,608 | `098f582440c5f59cd8a5b8327391c41a` | `914673612dd0e2ac39f787d721e43eea26d17438014b6c2245064815e6cd6f34` |
+| **`F8DV2ZH_DEF_8M.bin`** | 8,388,608 | `b50d423e031aa01f3239bb1b83867c3f` | `69dfc793ad9b18d9d80ad514da734d9fdd6b5bfc6967244d56763f52645a56a9` |
+| **`F8DV2ZH.ROM`** | 16,777,216 | `ef200659c85354a6072635697f8c4825` | `7a4caaaea5c2928800e715d2a63cfc6f9ef802455eef0338597f45e7d76ec99d` |
+| **`F8DV2ZH_DEF.ROM`** | 16,777,216 | `d9da85f83637ff18cc55a6dc63376eb2` | `f8d05c53c151c8b0690919a1b5419321fb2813cdcec34f589a8a313d291334b1` |
 | [`bak/F8DV27.bin`](bak/F8DV27.bin) | 16,777,216 | `ff1890bd5dd163b29a25ff2a17cff29b` | `b83be0b49c0bfc036a9fa4d5c4491375f190edb485be444ddc1f61bcd4395e30` |
-| `src/A134C001.efi` | 9,728 | `1ac3725e7cf7d31a7a66a66ab7b7475e` | `85bb9e6b8ab3052e151c5a78792bc8aa7b8719a8e37aab184387b8118fee0335` |
-| `src/F8dv2MpAll.efi` | 5,632 | `bd114c3f3a7ef73e7a5110ef6c815a2f` | `aad341ad689ca0e51f86156fa58fb2eedf77e795f80a2acec69716179692f238` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `28798f0cfd745abf0248717428c2ddcd` | `51f645a21787f7a7b29300dd7ca2b7d0358221e1ac7fb194f4f379693b2dab19` |
+| `src/A134C001.efi` | 11,776 | `ccedc21ed2d5e53c131d9831f6957953` | `255ebc9c9809ee9dda7013801400ed1a0d1af9e7b700aa93b834fe0a4f03abe6` |
+| `src/F8dv2MpAll.efi` | 8,192 | `4f5273ea66407a6b74c64d6d8e504dd6` | `54ad3f300f7a729760a3ce97648ee9320b90925642731ac524ddf818cd894cbe` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `3bb52551626ea773d668ed931b7615b4` | `2bf83111728ae647cffe5d271c68f2a611c7da98c2155d41b04d4bb1d66b6ef8` |
 | `fparts.txt` | 9,857 | `98e6115a9af61d0e3ccbd4d92bad7177` | `85692f7cfe2488c15329660461bc79991288ca917df36703d08e972ac11cf9f` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

@@ -39,10 +39,8 @@ $Variants = @(
     @{ Key = '2'; Label = '[2] ReBarDxe 原版默认版   (PF7ZH_DEF.ROM)  [老显卡/无 GOP 兼容]'; Desc = @(); Img = 'PF7ZH_DEF.ROM' }
     @{ Key = '3'; Label = '[3] 原生 ReBAR 甜点默认版 (PF7ZH_NATIVE.ROM)  [免 ReBarState.exe]'; Desc = @(); Img = 'PF7ZH_NATIVE.ROM' }
     @{ Key = '4'; Label = '[4] 原生 ReBAR 原版默认版 (PF7ZH_NATIVE_DEF.ROM)  [免工具 + 老显卡兼容]'; Desc = @(); Img = 'PF7ZH_NATIVE_DEF.ROM' }
-    @{ Key = '5'; Label = '[5] ReBarDxe v5 试验版   (PF7ZH_V5.ROM)  [支持 SA 负压 · 暂未实测]'; Desc = @(); Img = 'PF7ZH_V5.ROM' }
-    @{ Key = '6'; Label = '[6] 原生 ReBAR v5 试验版 (PF7ZH_NATIVE_V5.ROM)  [免工具 + SA 负压 · 暂未实测]'; Desc = @(); Img = 'PF7ZH_NATIVE_V5.ROM' }
 )
-$MenuPrompt = '请输入选项编号 [1-6] (其他键退出): '
+$MenuPrompt = '请输入选项编号 [1-4] (其他键退出): '
 $NoticeLines = @(
     '本脚本将依次执行 / This script will:'
     '  1. 备份当前主板整片固件至 BACKUP_FULL_PRE_PF7.BIN'

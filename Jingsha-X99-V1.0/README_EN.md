@@ -55,6 +55,9 @@ Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base i
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, pre-set in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); valid undervolt range for `A134C001` v4 is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Bypass & Verify
 
 1. After booting into Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as Administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
@@ -137,10 +140,10 @@ Jingsha-X99-V1.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `0bebce0b30bd5358c1dafbb7f8ad710f` | `dd30fdbdc7d6f4f1b76d2df7f9762fa7f862fc38dee1b4f93e94b57df4e513e0` |
-| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `98b285d00ca9c7ae1b9001e19f6590e7` | `2ff064f6b50d4ddea25bd41accef044c4a7ae91e60985c3f2cc464ce9e5a3a07` |
-| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `9ca83cb94521e534e62153d9bb5b07be` | `a2f76f110ec55b50eb1463b8b89c821f662b04ed9c21dbaf56da7b020ab2c4b6` |
-| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `1d1e4d6d4149f9a9a5f444d3589e7ea3` | `1bfe8a9ec08d51ca35f8169ff4de3d6460430a54a02866cde8a33aa680d3e29b` |
+| **`JSV10ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `3e6785ac1776380c57a6b0089282411e` | `4dd1c42c45bbd8ebaff7e0d2fa6fa2f920cf9930ecd5dec5e3fa2e160ced6480` |
+| **`JSV10ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `94cdf4d05da955ddd4be414231bb92ef` | `f47edf4f7c303e0329dcf530d513b73224240c8046763cddb0dc02b2de85039a` |
+| **`JSV10ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `da7cd43c4707a12714ed82c648cc9cf8` | `ce19a6daa42929053b4c6a93773963eb033a2e9c5669bf8694939736cc34a4f5` |
+| **`JSV10ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `f8b71857be6b18be9ce382b1fe84d9e0` | `92891772768b2e2992bc9fd4a4c5bfadfd1b9fbb7d3c767981a7404fda00d6f4` |
 | [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) | `16,777,216` | Stock 16MB base image (`KLX99018`, 2023-04-21) | `317f4f488b2a55b13beba918e4932970` | `75e969fe379af247292e9537aff5d4d007619b9061222f3344d5ee1f60690a1b` |
 
 </details>

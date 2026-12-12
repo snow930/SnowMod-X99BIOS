@@ -55,6 +55,9 @@
 > [!WARNING]
 > **调压前必看：`偏移符号` 必须选 `[-]`（负号，本固件已预设）！** 切勿改成 `[+]`（引擎会安全跳过正压）；`A134C001` v4 有效降压范围为 `5–110 mV`（`5 mV` 步进）。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Win11 微码安全旁路与验证
 
 1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
@@ -133,10 +136,10 @@ Angxun-X99-P3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXP3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `057c652beb7ca1dd85ed21ecd454cfe8` | `599e849b18eb789c5eac59852fbdc141d49a433d02ab032ade13ab870daad155` |
-| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `b66a1eb2e1128c12cbe303738854af2c` | `63373eacc4242ea4cbd4289da610ba4064b8a660625653695c3ad4b736aa23f4` |
-| **`AXP3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `d614f337c946b1533a6512a9ae26f2dd` | `45cce0a382deb6c5eb031b6a039e6b742f6f6ce4a6a0a5146d6ebb63ef28721f` |
-| **`AXP3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d56f9b7bc4ab04e5109c6042eead28f8` | `3827c1f1b7cc951fbc30333d9458b0378cd6c958d3370efdffad149677f1b788` |
+| **`AXP3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `958c36a84ea622642097f63682716729` | `13325b08fe6eb9dda91cecba6757ed5150242492c6343d0031c9ed30522bea9f` |
+| **`AXP3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `87f52ce253ce9106def59ab2aa71dd8e` | `fb63b5e3747812c26c81d2a29806bc3785baba5e5b02730acc5868cb66aec913` |
+| **`AXP3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ddd366ef8eb80d61ec8a95d0cc52a13f` | `6f5e9349eca1806da5acd708a7c947ddea7f88eaf0cf071710099c3f764a1892` |
+| **`AXP3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `778b9e54f98bf1b9cc409706bdae08a4` | `72c2d6f24cf8a49f3c2d697cc6a04cc7a0166b897f36c353570ebea39e8e9458` |
 | [`bak/X99P3005.bin`](bak/X99P3005.bin) | `16,777,216` | 原厂 16MB 底包（`X99P3005`，2025-11-05） | `c5064e687c29d82e96a7a58db292370c` | `f4f705bedea5388ecc192fee59afba97927b17c510942856a5986fd945fef040` |
 
 </details>

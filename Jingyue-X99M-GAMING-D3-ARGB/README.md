@@ -54,6 +54,9 @@
 > [!WARNING]
 > **调压必看：`偏移符号` 必须选择 `[-]`（负压降压）！** 填 `[+]` 无效，请务必确认符号为 `[-]`。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
 - 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，直接在 Windows 下使用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
@@ -92,7 +95,7 @@
 3. **`A134C001` v5 全动态菜单联动鸡血 + IA / CLR / SA 三路独立负压引擎（取代官方套件固定 `Ser8989_DXETurboHack`）**
    - 官方压缩包内附带的“鸡血BIOS”使用固定不可调的 `Ser8989_DXETurboHack`，无法通过 BIOS 菜单调节倍频或独立负压。本固件以原厂未鸡血 `X9MPS007.bin` 为基底，针对本板 `Platform` `IntelSetup` 结构体（总长 **`0x17EC`** 字节：`OverClocking Feature = 0x163F`、`PL1/PL2 = 0x13D6/0x13DD`、`Core Max OC Ratio = 0x1661`、`Core Voltage Offset = 0x1665 / Prefix = 0x1667`、`CLR Max OC Ratio = 0x169C`、`CLR Voltage Offset = 0x16A0 / Prefix = 0x16A2`、`SA Voltage Offset = 0x16A5 / Prefix = 0x16A7`、`CLR Min Ratio = 0x17C8`）注入精准匹配的 `A134C001-0001-4C34-9A00-000000000001` v5 动态 DXE 驱动（完整保留原厂未改动的 `PpmInitialize`）；
    - **总开关与三路独立调压**：`超频功能总开关`（`0x163F`）默认开启（设为禁用可一键跳过）；通过 `MSR 0x150` Plane 0 / Plane 2 / Plane 3 独立下发 IA 核心、CLR 环形总线与 SA 负压（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，`5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
-   - **SDM 硬件微码门控 + IFR PL1/PL2 & PCU CSR 功耗墙同步**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），读取 IFR PL1/PL2（`0`/未启用回退 `220 W / 250 W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
+   - **SDM 硬件微码门控 + IFR PL1/PL2 & PCU CSR 功耗墙同步**：通过 `wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)` 自检，仅在 `CPUID == 0x306F2` 且无微码加载时执行 Haswell-EP 全核睿频解锁（插 E5 v4 时自动跳过倍频解锁），读取 IFR PL1/PL2（`0`/未启用回退 `205 W / 230 W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`，最终置位 `MSR 0x194[20]` (`OC_LOCK`)。
 4. **解锁隐藏超频菜单（保留原厂已开放内存时序）**
    - 本板原厂 `Platform` IFR 已原生开放 `页面策略` (`Page Policy`, `0x007D`)、`内存训练` (`Memory Training`, `0x007E`) 与 `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, `0x0081`)，因此保持原厂布局不变（`$SPF` 偏移零改动）；
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关` (`OverClocking Feature`, `0x03F0`)**（`EQ(Q=0x13FD, 0x00) → 0xFF`）与 **`至尊版 (XE) 倍频限制` (`XE Ratio Limit`, `0x0381`)**（`TRUE → FALSE`）的 `SUPPRESS_IF` 隐藏限制。
@@ -132,10 +135,10 @@ Jingyue-X99M-GAMING-D3-ARGB/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `b5779747164873264d1e42de469ea5bd` | `90fddc7df3ae28b105946f5b3ca48ef6dbb460bc40b4994536e5b4ac4fb260c0` |
-| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `46022c955e2a01d3965c32f645f8129e` | `f99536f59d04becb4f818d302b34b1f28aa1402a24fe00893b800df17d992049` |
-| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `619ea369bb6fae228f42ee801f0b6a64` | `4a27d5305e58946a6747134fc16aa8fb720fce048aba0ae631bdd62266ae1d65` |
-| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `1b021de541eaff3d8d55a4604389f193` | `fa87db1623c4061815be4b76ac35b31c08fbd17adeb26daab91cf6f50e269dcc` |
+| **`MGD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `9924bbd9ce0f8459fcad0c6e6c31beb7` | `939fa2169427e37f39cfb1bc956111e1388bdd6e2bad696705d20ad5f5112ae6` |
+| **`MGD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1a353b7dd8f7bc1aa9d09b140ee49b76` | `d7e15bd68dd1417b4ed9ae598c35673fd185be40de68fec4cc412d89330ee5c6` |
+| **`MGD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0b964676ca0934d809ab8fb737289ea6` | `0c95f2203f7165ce78607322e06e8db613c9c65ab46850e58e75c4cc297d2a5e` |
+| **`MGD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4bb0b4ba5886b15d30edf29f6b814d89` | `af6097276a00439a33c531916cafec36f36b0ce6bb83361441e90ba52254246e` |
 | [`bak/X9MPS007.bin`](bak/X9MPS007.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MPS007`，2026-03-18） | `b62f01a279a195a18cd700e56e66a5ba` | `9d52305975bcf093741eb7f0c39bfa95cabd12c3d3ab3f82f8ae7ab9b68713fd` |
 
 </details>

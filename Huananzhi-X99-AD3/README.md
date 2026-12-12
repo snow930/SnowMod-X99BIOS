@@ -25,7 +25,6 @@
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`AD3ZH_8M.bin` / `AD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR（通过 `Above 4G` 开启），适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`AD3ZH_DEF_8M.bin` / `AD3ZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
->    - **`[3]` 可选 `v5` 试验版（`AD3ZH_V5_8M.bin` / `AD3ZH_V5.ROM`，⚠️ v5 暂未实机测试）**：在主版基础上升级 `A134C001` v5（支持 IA / CLR / SA 三路 `[-]` 负压 `5–110 mV` + IFR PL1/PL2 & PCU CSR `0x0A0040E8/EC` 同步，完整保留原厂 `PpmInitialize`）；默认稳妥推荐仍为社区已实测的 `[1]` 主版。
 > 3. **强烈建议优先仅刷 8MB BIOS 区**：请优先使用 [`FLASH_WINDOWS_AD3_BIOS_ONLY.bat`](FLASH_WINDOWS_AD3_BIOS_ONLY.bat)（仅刷后 8MB BIOS 区，不动原厂 IFD/ME，自带硬件预检、备份与回读校验），最安全也最方便回退；如确需写入完整 16MB 镜像再使用 [`FLASH_WINDOWS_AD3_FULL.bat`](FLASH_WINDOWS_AD3_FULL.bat)。
 
 ---
@@ -55,6 +54,9 @@
 > [!WARNING]
 > **调压务必确认符号：`偏移符号` 必须选 `[-]`（负压降压）！**  
 > 若 `偏移符号` 选为 `[+]`（正压），引擎将不生效；调节范围支持 `20–110 mV`（`5 mV` 步进）。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第三步：开启 Win11 微码安全旁路并验证 ReBAR
 
@@ -137,8 +139,6 @@ Huananzhi-X99-AD3/
 ├─ AD3ZH_DEF_8M.bin                  # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ AD3ZH.ROM                         # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ AD3ZH_DEF.ROM                     # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ AD3ZH_V5_8M.bin                   # 可选 v5 试验版 8MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
-├─ AD3ZH_V5.ROM                      # 可选 v5 试验版 16MB（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_AD3_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_AD3_FULL.bat        # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_AD3.bat / X_AD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
@@ -151,12 +151,10 @@ Huananzhi-X99-AD3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `b6c66f295b57abee5fb5f6c763b6495c` | `3acae5a75da65f6b3a82247fe6d16cf51e160e508e8793d80f9c138cf740dbac` |
-| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `1dda1cc2c977e6d9c90d77cd59514fa7` | `b75172b965aaeeecad9409511219107282d1e9e39ecf922b1e88e3e59239fa31` |
-| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `edf82874134c36d2664bcf5f2813f935` | `33fb205310ab8f4f826658aed8ff52223c922b72e26c18e2e14c22d46df6ea7e` |
-| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `f4e105bd72eae22798c17ec3709a8303` | `e2a2149b7fe7fd21684a521d0b1ed71beb039c1c298bcad0b02082445228f127` |
-| **`AD3ZH_V5_8M.bin`** | `8,388,608` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：升级 `A134C001` v5（IA/CLR/SA 三路 `5–110 mV` + PCU CSR） | `32a6ee174a10882dda328fcffd90288a` | `07b967dc0650976f59af4c28e80815161ebe6dacfcf24ed43669d984d37b9db9` |
-| **`AD3ZH_V5.ROM`** | `16,777,216` | **可选 `v5` 试验版（⚠️ 暂未实机测试）**：16MB 完整镜像（同上，前 8MB 原厂 IFD/ME） | `e2cf5f58ab8e209424a32d884bb0e1a1` | `3966541c4f8c52d8c385ad4b73ac0e0a05e3bd4a5a0ced2e3664d11c303f3398` |
+| **`AD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `e2a2fb544a3d0a668bf4f8a768ef8368` | `19cfc8c6238376eea250f2aa03bb7806c99ebceeb933ca4ea2fb8a3e40b5156b` |
+| **`AD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `38f234a7a59f3f22bef74affe54fd45b` | `bea949a0ad2b98492942b23e949cb5523f4a4b96b52c15788a35f4df02cc5afc` |
+| **`AD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `ef42945fd85d63a7d0629cfc4641fc99` | `7fe72d8972cf62f40626e4921e5096e68f6d549d9c7fdbf58a24fb84350eed20` |
+| **`AD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `76ecdfdd479763d8d72c088b61ef6db8` | `15f9e86d5e0a9636eedc10723fccf85845a90103e3db23c442b422cb7ce9c9af` |
 | [`bak/AD3V44.bin`](bak/AD3V44.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9AD3008`，2023-03-01） | `be755fc9775ca79f8f4ce800417c08f2` | `7df684454181f8fa439e59be0a57c95dc10f0fa78922988997c772cbab395fe6` |
 
 </details>

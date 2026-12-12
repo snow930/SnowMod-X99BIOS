@@ -10,7 +10,7 @@
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入同源 `SimSun 16px` 点阵字库（`917` 字形），全固件 0 缺字、无空白点阵。
-- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `220W/250W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
+- **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
 - **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
@@ -52,10 +52,13 @@
 | `非核心 (Uncore) → 非核心电压偏移 / 偏移符号` | `0` ~ `30` / **`[-]`** | 零售 Xeon 若不支持 Domain 3 会被驱动安全跳过，不影响点亮 |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C3 / C6 报告` | `C2 状态` / `禁用` / `禁用`（已默认） | 防止大幅负压下轻重负载切换瞬间掉压冻屏 |
 | `CPU C 状态控制 → 双路温控降频 (PROCHOT#)` | `Bidirectional (normal input response)`（已默认） | 保持双向 PROCHOT 正常响应 |
-| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（或按散热上探至 `300` / `350`） | 未启用或填 `0` 时驱动回退 `220 W / 250 W`；驱动自动钳位并保证 `PL2 ≥ PL1` |
+| `功耗限制 → 长时/短时功耗限制` | `220` / `250`（或按散热上探至 `300` / `350`） | 未启用或填 `0` 时驱动回退 `205 W / 230 W`；驱动自动钳位并保证 `PL2 ≥ PL1` |
 
 > [!WARNING]
 > 三路电压偏移的 **`偏移符号` 必须选 `[-]`**！驱动只处理负压，`[+]` 正压会被直接忽略（不会加压，也不会生效）。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
 
@@ -102,7 +105,7 @@
    - 两个驱动共用 **`VariableWriteArch AND CpuCsrAccess`** 依赖（`02 f63f5e66cc46d4119a380090273fc14d 02 5f836700509a3a438cbb852078197814 03 08`），保证 `Dd41MpAll` 严格排在 `A134C001` 之后、`ExitPmAuth` 锁死之前派发；
    - **IA / CLR / SA 三路 `[-]` 负压**：动态读取 `Core / CLR / Uncore Voltage Offset` 与 `偏移符号`，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测、仅 `DL == 0` 时写 `0x80000311`）；仅处理负压，有效范围 `5–110 mV`，每次访问前后轮询 `bit 63 RUN_BUSY`；
    - **SDM 标准微码门控**：`wrmsr(0x8B,0) → cpuid(1) → rdmsr(0x8B)`，仅当 `CPUID == 0x000306F2` 且 `MSR 0x8B == 0` 时执行全核睿频解锁；插 E5 v4 时自动跳过倍频解锁、仅保留动态调压；
-   - **PL1/PL2「IFR 优先 + 安全兜底」**：读取 `Long Pwr Limit Ovrd`/`Long Dur Pwr Limit` 与 `Short Dur Pwr Limit En`/`Short Dur Pwr Limit`，`0`/未启用时回退 `220 W / 250 W`，并钳位 `PL1 ≤ 300 W`、`PL2 ≤ 350 W` 且保证 `PL2 ≥ PL1`；对 `MSR 0x610` 执行 RMW（保留 `Tau/Clamp`，**绝不置位 `bit 63 Lock`**）；同步 RMW Socket 0 的 PCU CSR `0x0A0040E8` / `0x0A0040EC`（**禁设 `0x0A0040EC[31]`**）；
+   - **PL1/PL2「IFR 优先 + 安全兜底」**：读取 `Long Pwr Limit Ovrd`/`Long Dur Pwr Limit` 与 `Short Dur Pwr Limit En`/`Short Dur Pwr Limit`，`0`/未启用时回退 `205 W / 230 W`，并钳位 `PL1 ≤ 300 W`、`PL2 ≤ 350 W` 且保证 `PL2 ≥ PL1`；对 `MSR 0x610` 执行 RMW（保留 `Tau/Clamp`，**绝不置位 `bit 63 Lock`**）；同步 RMW Socket 0 的 PCU CSR `0x0A0040E8` / `0x0A0040EC`（**禁设 `0x0A0040EC[31]`**）；
    - **`PpmInitialize` (`3FFCAE95`) 3 处补丁解耦**（与 `Angxun-X99-P8D3` / `Jingsha-X99-8D3` 发布版完全一致的 5 字节）：
      * `+0x1FA0`：`jb` → `jmp`，令 `PpmInitialize` 永不置位 PCU `0x0A0040EC[31]` 锁位；
      * `+0x3003`：`jae` → `nop; jmp`，跳过对 `MSR 0x610` 的 PL1/PL2 重编程（不再被 `MSR 0xCE[29]` 门控左右）；
@@ -212,14 +215,14 @@ Angxun-X99-DD41-V1.0/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`DD41ZH_8M.bin`** | 8,388,608 | `3cc0b3b05418d43805e719961d2ee83f` | `2c4c214d8aa4c6fe24436622026cfa7f1ef4719b25de0457c2f95f9e05f29c0f` |
-| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `180380a465aee50b165d5157971e7778` | `6a9d361cba74f77b6ab71abbb1cf043e90255492d69d64014c7540b3ce13baa4` |
-| **`DD41ZH.ROM`** | 16,777,216 | `77510a44f2c3659f2eca2bbafcbf337d` | `ecc29358e12b7b786b22730e7b0c45921ffb378318484de2e2cdc9f7be3f7286` |
-| **`DD41ZH_DEF.ROM`** | 16,777,216 | `cbc10c6594aba164625beb36de544e23` | `bfac195533897cebe06ce259c8156fffd7cd321c6d1a019c3ee73df857ed972a` |
+| **`DD41ZH_8M.bin`** | 8,388,608 | `190c215ab6774bba3f61a0f8d625819e` | `4dbec1d7036c1da2ed72e4830a7cfe7dbbb837d584f01a4b7dae7a33777aa5fe` |
+| **`DD41ZH_DEF_8M.bin`** | 8,388,608 | `18d687e1eba5533d807047fb4cf6cf09` | `fe093974aa027a030c0b40c5b77d060341590d557b684046bdc4dd38ab2f1a56` |
+| **`DD41ZH.ROM`** | 16,777,216 | `e072d1c67656b232afed7ede7c60d336` | `2ef2cd208fd69ede507fb5585e152379ab4ead2e24555ace8f1b80b6ea006105` |
+| **`DD41ZH_DEF.ROM`** | 16,777,216 | `3cb1d743a10410dce46db2ce566ed476` | `b82b4512c8497f5cd897305e91b07af5f146fc065090b3264158f7ee05286ba4` |
 | [`bak/X9D41005.bin`](bak/X9D41005.bin) | 16,777,216 | `cb34f9dc34092d180e87054992324e1a` | `2d85edcbde64d7b8e9b0371b725b41ca1b87895052b6fcc14a459ba289b281d9` |
-| `src/A134C001.efi` | 11,264 | `44ff5572c8b9bfabba05a0cee43041ff` | `293e25942e756798ee30d2f96b07715b5d857bb9398f7b6f8a45ba4c1bf4494d` |
-| `src/Dd41MpAll.efi` | 7,680 | `be09c9c2c62ffa87e2ec587b94bfbe73` | `4200b85ab24afb671a4e41b3dc833610b252fc743e0d6b7ec70ed2b412292274` |
-| `src/SnowModBrandDxe.efi` | 4,096 | `295d4f1e5186956a74b6c7fac215d5ca` | `21040baccf718d9089db47c6baec4a554f41f8c25ca42f58c4c2ec184d18181b` |
+| `src/A134C001.efi` | 11,776 | `89d0e6c0e1d862f49cb19d3ec54f6437` | `a100002a42ec5572a6ba65fd20b448133bf405fd6a395b4648a0c90fbb3b8b27` |
+| `src/Dd41MpAll.efi` | 7,680 | `46a538a12cff8833819271c2a7c4320e` | `f66c61963496c1ba3568069aebc6953c911a0c2b65ffb2b53621723213f60e48` |
+| `src/SnowModBrandDxe.efi` | 4,096 | `f9cd6bba25939530c3c6ae3048f428e2` | `1f0e22ac7ed70fe0d55ffc0a64267dc45d2466a94c2b1221df3475b54a000fe0` |
 | `fparts.txt` | 9,290 | `5db816980d2544868d6ce050d62a67e7` | `bdfa0e3bcb17185892978d563055ae3e3f2cb3548b080cc7ef78e06b92363c96` |
 | `fpt.exe` | 688,816 | `ba1f937958ddf06165b5323332b86414` | `96f4785b1488b9b2dbe7a33aa32fcadceb79ef7f28d0296bb183355fc002598b` |
 | `fptw64.exe` | 1,325,016 | `7ca20261da7995b382c11a15b2171553` | `b7e942e903f5f6bba84c3e9294edc8cc097c1173ca249a41a4cca1ab9e15a697` |

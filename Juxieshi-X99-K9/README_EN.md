@@ -55,6 +55,9 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 > [!WARNING]
 > **Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, preset by default in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); `A134C001` v4 valid undervolt range is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass & Verify
 
 1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**never directly delete `System32\mcupdate_GenuineIntel.dll`**, or Win11 24H2/25H2 will enter a Startup Repair BSOD loop).
@@ -133,10 +136,10 @@ Juxieshi-X99-K9/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `9e86c8714a0bf42cf3b7ef050a9a9034` | `b9e0af1b6cf0aeb7db7cb83e33a4401ab5b4cfeef6cc3279818e015f867dcdec` |
-| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `33333a5ff6695c8fea31941d4e4437bc` | `79277a063ccddfc4cf748e06f8b486d0017175688b8b0bf4a7b7736ebc84d3bc` |
-| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `c5646b178155c90a8ca88fe0f1330ca1` | `968ef16d83b05da3378fb2159b8f9b8ec48bdef704c17bc95ec78cc106258f3f` |
-| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `d0dac14820edfe62ce494f661dc83400` | `2f02df49cd0ae33e5c735e997eb76cdc3141995da9eee6d95d366d4a07c636ed` |
+| **`K9D4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3e2b4611b270486ad204ea775f8f4864` | `aaf58aad75c4c7fcf63e71eb3932824d70b2750efe16d564c02790475e0bf852` |
+| **`K9D4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `043592fa01461ec4fd90bef6452dc659` | `066c127bdbc182bc942cbc904d08d694ec3e6fb6ad35e7c1014e72b71acfc833` |
+| **`K9D4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `10c03937c00d391cecbea234c0b1db46` | `9d31c947bdcf1f54a5abdccd91f00b0ea94d3f629aa86900f19072802c1cb692` |
+| **`K9D4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `b4b35c408b8c57c291e9bc2f060cffbe` | `85375b9efef1156f3683d1a793dc5867cb090be5ebdbde993efba03f1efa0a71` |
 | [`bak/X99K9D450.bin`](bak/X99K9D450.bin) | `16,777,216` | Stock 16MB base image (`X9XK9008`, 2025-05-05) | `d0002b68b7d0823fc06983bdde20fbb8` | `743e3b15a83282961127db3ad8aba03579d335095144e2f553e7221eace717d8` |
 
 </details>

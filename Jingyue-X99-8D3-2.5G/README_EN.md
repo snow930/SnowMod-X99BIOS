@@ -55,6 +55,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative)!** Leaving it at default or selecting `[+]` will not apply an undervolt; always verify the prefix is `[-]` when tuning `Core` or `CLR` voltage offsets.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Windows 11 Microcode Bypass & Verify
 - **Windows 11 Users**: Right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (prevents Windows Update from hot-loading Haswell-EP `0x306F2` microcode and disabling turbo unlock; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - **ReBAR Note**: This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. Verify `Resizable BAR` shows `Enabled` in GPU-Z inside Windows.
@@ -129,12 +132,12 @@ Jingyue-X99-8D3-2.5G/
 
 | File | Size (Bytes) | MD5 | SHA-256 | Description |
 | :--- | ---: | :--- | :--- | :--- |
-| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `8c02ff382ecefca61b89125fb331f387` | `fdf8556416388f8735e99b1f0ef330f9810076b78cc79da657db86e8dcf385bf` | Full 16 MB modded image (programmer / DOS full-chip flash) |
-| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `24f3cb563088c9e5b5f6fba42f01f8f0` | `70d220585e8ebfbbffa8652dcba9e9fe70fbe97b0c20f4920db6db6be030d52b` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
-| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `33ba2bb8b566fecff0e66690e7a43740` | `1de13a26bb8e035bd495d8416734233f6eb07b8b63263f45e4b05c2c46226bf0` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
-| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `17d49c7bb3f66847723473eb307209ba` | `b3826304381cac7bd4270ae34bf42ff36a062f3ca00a68aaacb3623f39d6d67c` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
+| [`8D3ZH.ROM`](8D3ZH.ROM) | `16,777,216` | `2f50fcf3ab88fefab138f16ffe42d803` | `d7e95f98f6522516911daca733d800a0dc54c4fb80dd296f75fac986ad9120e8` | Full 16 MB modded image (programmer / DOS full-chip flash) |
+| [`8D3ZH_DEF.ROM`](8D3ZH_DEF.ROM) | `16,777,216` | `9203cf1912de19548834142c83e6061d` | `df81f21a0c7b397cfd649791d0477555e20137c0a0c33623ff16499cfda4425f` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) |
+| [`8D3ZH_8M.bin`](8D3ZH_8M.bin) | `8,388,608` | `100aeb65e77d8a1ea2c81074d113b1e3` | `bb78025ce8bd4ea63abb2233923bb4089acb61549e8d2c076574886a86a009c3` | Upper 8 MB pure BIOS region image (recommended for Windows `-bios`) |
+| [`8D3ZH_DEF_8M.bin`](8D3ZH_DEF_8M.bin) | `8,388,608` | `03d381ae86f3b8124e29e80e3c32eb00` | `29bf66c4d68976726fc2cbe348f00c654c814ed86557f2b333271ef28e41abe3` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) |
 | [`bak/J9984301.bin`](bak/J9984301.bin) | `16,777,216` | `e824f4e33f5718364b96df0311179707` | `8ec1eb8f3868b6058e61ad06cf05fde2f40a7adde92aa0b84d4a8757d8f5a07e` | JGINYUE stock `J9984301` (2024-09-20) backup image |
-| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `3c7b10ffc20e63474af293d773f1a081` | `fb5974ca28a040e45f5e3e72b33182a411e5f14c275ae4b182fa58b10034926b` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
+| [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) | `7,680` | `cb420272d386326da7f0cf6fa78aac78` | `fe1c57ecd286b4ef04e05b313d24d1beeb5ac4a58db44cfc700258cd0544dfc7` | Dual-socket Socket 1 sync driver (PE CheckSum `0x0000708D`) |
 
 **Bundled Scripts & Tools**:
 - [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat): **Windows Admin recommended** (backs up stock BIOS to `BACKUP_BIOS_PRE_8D3.BIN`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).

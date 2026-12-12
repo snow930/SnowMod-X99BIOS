@@ -7,7 +7,7 @@
 | 文件 | 说明 |
 |---|---|
 | [`A134C001.c`](A134C001.c) | 集中参数化 `A134C001` v5-C 主引擎源码（支持全部 5 种 `IntelSetup` 偏移模板及自定义诊断变量名 `/DDIAG_VAR_NAME`；修复 `MSR 0x620` `[6:0]=MAX/[14:8]=MIN` 与 `MSR 0x610` 左移功耗编码） |
-| [`X99MpAll.c`](X99MpAll.c) | 集中参数化双路 Socket 1 伴随同步驱动源码（覆盖 `Dd41MpAll`、`Js8d3MpAll`（含 `Jingsha-X99-8D3` 与单/双路兼容 `Jingsha-X99-V1.0`）、`F8dv2MpAll`、`J8d3MpAll`、`Dd31MpAll` / `Dd31MpAll_v5`） |
+| [`X99MpAll.c`](X99MpAll.c) | 集中参数化双路 Socket 1 伴随同步驱动源码（覆盖 `Dd41MpAll`、`Js8d3MpAll`（含 `Jingsha-X99-8D3` 与单/双路兼容 `Jingsha-X99-V1.0`）、`F8dv2MpAll`、`J8d3MpAll`、`Dd31MpAll`） |
 | [`SnowModBrandDxe.c`](SnowModBrandDxe.c) | 集中参数化 SMBIOS 品牌印记驱动（支持 `/DBRAND_*` 宏注入 Type 0 / Type 1 / Type 2 Version / Type 11） |
 | [`chkstk.asm`](chkstk.asm) | 修正后的 x64 `__chkstk` 栈探测汇编（先比较后减防无符号下溢） |
 | [`../boards.json`](../boards.json) | 全 45 款主板单一事实清单（记录 `$FID`、`IntelSetup`/`Setup` 偏移、ReBAR 路径、微码清理策略、`PpmInitialize` 策略、品牌字段、刷写前置校验规则） |

@@ -24,7 +24,6 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 > [!CAUTION]
 > 1. **Verify Hardware Revision (V4.1/V4.2 vs V3.1/V4.0)**: This kit ONLY supports **JGINYUE X99M-PLUS D3 V4.1 / V4.2 (`$FID = X9MP2009`, `2024-07-03` package)**; if your board is the earlier **V3.1 / V4.0 (`$FID = X9MP2004`, `2022-02-23`)**, please go to [`Jingyue-X99M-PLUS-D3-V4.0/`](../Jingyue-X99M-PLUS-D3-V4.0/README.md). Even though this build has community V4.2 verification feedback, always back up your stock BIOS or keep an SPI programmer ready before flashing.
-> 2. **Interactive Prompt Choice `[1]` Sweet-Spot Default vs `[2]` Stock Default (`_DEF`) vs `[3]` Optional `A134C001` v5 Test Build**: The flash script asks you to pick a variant—**for modern UEFI-capable GPUs, pick `[1]` first (community-tested Sweet-Spot Default, classic `A134C001` + dual-rail `IA/CLR` undervolt)**, which disables CSM and enables Above 4G (linked to ReBAR) plus turbo efficiency tuning by default; if you use a **legacy GPU / non-GOP display card that shows no output with CSM disabled**, choose **`[2]` (community-tested Stock Default `X99MD3ZH_DEF_8M.bin` / `X99MD3ZH_DEF.ROM`)**, which restores stock default switches (CSM Enabled, Above 4G/ReBAR Disabled); if you want `SA` Uncore negative voltage tuning and PCU CSR power-limit sync, you may choose **`[3]` (`X99MD3ZH_V5_8M.bin` / `X99MD3ZH_V5.ROM`, ⚠️ v5 is untested on real hardware—back up your stock image before flashing)**.
 > 3. **Prefer the 8 MB BIOS-Only Flash Script ([`FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat`](FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME—lowest risk, with hardware pre-checks, auto-backup, and read-back verification; extract to a **short ASCII-only path** (e.g. `D:\X99MD3\`) and run as Administrator, and never cut power during flashing.
 
 ---
@@ -52,6 +51,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective—always verify the prefix is `[-]` when tuning Core or CLR voltage offsets.
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
 - Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
@@ -122,8 +124,6 @@ Jingyue-X99M-PLUS-D3-V4.1/
 ├─ X99MD3ZH_DEF_8M.bin                   # Stock-default 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ X99MD3ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ X99MD3ZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ X99MD3ZH_V5_8M.bin                    # Optional v5 8MB pure BIOS region (3-rail IA/CLR/SA undervolt, ⚠️ untested on real hardware)
-├─ X99MD3ZH_V5.ROM                       # Optional v5 16MB full image (3-rail IA/CLR/SA undervolt, ⚠️ untested on real hardware)
 ├─ FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
 ├─ FLASH_WINDOWS_X99MD3_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_X99MD3.bat / X_X99MD3_NOBACKUP.bat  # DOS: full 16MB flash scripts
@@ -136,12 +136,10 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `9900858181d5743f50bbdc55fd0eef02` | `91369e94f334af28fde5b6ed76464e37effb949cf5f3b2f8d8d771174fee05ef` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `dc4ac43c18a98902472bfcacbc08b879` | `dc52c61ab0f809a83410b8965459e75808223ed83721ff38d3cba6819c3b2276` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `2ce45cb36493db51f1e3f3fa6bc511e6` | `87dc330f6be6fcedc665c202623e2c33765401e16d68468c37a9f2050f60e662` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `9d42065a8510da72acbde101c80fe491` | `4cf8440580eccaa738a8f00f5d29f6a855b5c7653cf9d41b605398aacee94927` |
-| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | Optional `A134C001` v5 8MB pure BIOS region (3-rail IA/CLR/SA undervolt + PCU CSR, ⚠️ untested on real hardware) | `16082e9fa5c7717593fcbb5e737f67f5` | `2ef280570b1aad76820c1070d3a990c6ae74f0aba4373e3db8cc9c4b183e05f6` |
-| **`X99MD3ZH_V5.ROM`** | `16,777,216` | Optional `A134C001` v5 16MB full image (lower 8MB stock IFD/ME + v5 BIOS region, ⚠️ untested on real hardware) | `e14e5c2c8f277a7b146e151467d1a78a` | `f93de9bff079e17e3be48d84d2ed59178f1ded9a05df19d681520e414a59049e` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `2f03132a78dea50cb0b574506bfd98c4` | `d3813903447d7a020f28aeedf9f24bee053172be32015b9b74cb0253aa990197` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `3e924ee1f9f57ff3424937c324d167dd` | `838f3fa3a4511f0293a65537d2bb49727af471b567204bc88d1bfaa2caaf1efe` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `1a500b440c62f10784867f7979d6ed0a` | `332cb480810a4dec23aede113d264d26f592e606a0b30f643732efba8dda7296` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `216ece53cd6d85672dfa6360d0dd25c0` | `f71f21e41d25278247fbc57ad7b1ca53d1486985b636962719fe8428fecf5fd5` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Official stock 16MB base image (`X9MP2009`, 2024-07-03 package) | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

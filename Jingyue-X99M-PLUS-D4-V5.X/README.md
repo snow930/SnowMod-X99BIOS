@@ -54,6 +54,9 @@
 > [!WARNING]
 > **调压必看：`偏移符号` 必须选择 `[-]`（负压降压）！** 填 `[+]` 无效，调节 Core 或 CLR 电压偏移时请务必确认符号设为 `[-]`。
 
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
+
 ### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
 - 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后即可在 HWiNFO / CPU-Z / GPU-Z 确认全核鸡血、IA/CLR/SA 独立负压与 Resizable BAR 全部生效。
@@ -94,7 +97,7 @@
    - **总闸门**：绑定 `超频功能总开关`（`OverClocking Feature`，`0x161E`，已默认 `启用`），设为 `禁用` 即可一键跳过全部调压与鸡血修改；
    - **IA / CLR / SA 三路独立负压**：动态读取核心、环形总线与 SA 偏移设置，独立写入 `MSR 0x150` Plane 0 / Plane 2 / Plane 3（Domain 3 先以 `0x80000310` 探测再写 `0x80000311`，仅处理 `[-]` 负偏移 `5–110 mV`，`5 mV` 步进，默认 `0 mV` 零风险起步）；
    - **SDM 标准硬件自检**：严格按 `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` 检测，仅当 `CPUID == 0x306F2` 且 `MSR 0x8B == 0` 时执行 Haswell-EP 全核睿频解锁；更换 E5 v4 等带微码 CPU 时自动跳过倍频解锁，仅保留动态调压；
-   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `220W / 250W`，上限钳位 `300W / 350W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
+   - **全核与 Ring 倍频联动 + IFR PL1/PL2 & PCU CSR 功耗墙同步 (`MSR 0x610` + `0x0A0040E8/EC`)**：自动识别硬件熔丝最高单核睿频与最大 Ring 倍频，支持 `Core Max OC Ratio` / `CLR Max OC Ratio` / `CLR Min Ratio` 动态联动；读取 IFR PL1/PL2（`0`/未启用回退 `205W / 230W`，上限钳位 `300W / 350W`）同步写入 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC`；最后置位 `MSR 0x194` bit 20 (`OC_LOCK`)。
 4. **解锁隐藏超频与内存菜单（`Platform` IFR）**
    - 解除 Xeon E5 非 K 处理器下对 **`超频设置`（`OverClocking Feature`，Form `0x03F0`）** 的 `SUPPRESS_IF` 隐藏限制，确保至强处理器可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`）** 的隐藏限制。
@@ -135,10 +138,10 @@ Jingyue-X99M-PLUS-D4-V5.X/
 
 | 文件 | 大小 (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`X99MZH_8M.bin`** | 8,388,608 | `574d1a5caea5164cca8ddc9e187d19c6` | `44a8ee2ca6bd4e1e3be9d7175308c46883c23de08f31f85567049155c32e8e96` |
-| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `36c34a259c34584df7d5878c54eafc8d` | `a2cfd25f86e78aeb9b96e94fb4390bb7c729e64b3e89f42daba4151c31e889ec` |
-| **`X99MZH.ROM`** | 16,777,216 | `94761a06783beafaea99e34c9afe5c71` | `ca53311d3ab4fdb1594e103460df6dc626b20ceab433d02bae375f83e1e53501` |
-| **`X99MZH_DEF.ROM`** | 16,777,216 | `bb0f1dd1933b008b1b6cdbbea257fc6d` | `cf3f4eae03b9be82c58ea189c02d5b4c6de710ddc45f1077f1ba62c540c61adc` |
+| **`X99MZH_8M.bin`** | 8,388,608 | `27b8af04aa5bdfb564ff3ce9417b4232` | `e01ca9e77597030e79981a86a4c74bf6a228b4d99a3fff2d21dd41ccd196a3aa` |
+| **`X99MZH_DEF_8M.bin`** | 8,388,608 | `ad2a0beec5ffd40cf83f1ff7609310df` | `f54764a5a3c406844bc6ca95d8f739c4c6664581e326820a4c956f7b161d3ea7` |
+| **`X99MZH.ROM`** | 16,777,216 | `eaebe098c80909e811d31c9f9dcecf10` | `9adfa7786d212dd838c39720b407c867fb7cb7c67f06307260a78b9c1a5d91f4` |
+| **`X99MZH_DEF.ROM`** | 16,777,216 | `60babe69b6f33dd2ae54a666cfa8d957` | `82737ffe47717cbd138c84c6fbfc076742f8e8706d04c1ce692845ce381ac49b` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | 16,777,216 | `79916934981eef6597807529f1531c5b` | `300f320a0422da118a3a4b888b9a0166465c3feab700b9b8c16a02ad31ec3526` |
 
 </details>

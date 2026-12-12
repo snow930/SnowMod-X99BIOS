@@ -55,6 +55,9 @@ Deeply customized based on the non-turbo-unlocked stock base image `JGINYUE_X99M
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative, pre-set in this firmware)!** Never change it to `[+]` (the engine safely skips positive offsets); valid undervolt range for `A134C001` v5 is `5–110 mV` (`5 mV` steps).
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Bypass & Verify
 
 1. After booting into Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as Administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
@@ -137,10 +140,10 @@ Jingyue-X99M-PLUS-D4-V4.1/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `fdefcb3fb4345ab39133e8a362bdf0f0` | `e9524f498d39ec0be4c2945a8fced2e7a6595251809bddac9e31089f10de9953` |
-| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `e8c66ebca323687fedb04af0b1376b07` | `3dee3c5ce08e463ef445be55bb7eda05d30a5499e6e0da87a7798791ebb6c650` |
-| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `3d76f1ff19248a03449b3ae1f46dafdc` | `3295ce7dbd239e0e32d4ce571c89dcc404543f95d75e721c2faabf7fc601f84c` |
-| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `2f832361f164e3e28b8aefabae99ac06` | `937535f3f77dcd50b57d67d1b4876a6c11cc1a04e49c32b8eaaa9d9825a9d97d` |
+| **`MD4V41ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `01c7abf4c43aec9019913796c7408140` | `fce077ba0d80d09c1641e469878431d195c82d1e725a3c9b2cec649b50b2b73e` |
+| **`MD4V41ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `1f19f55af0186d9b9d9d7bde3dd1ca13` | `2a3324abdb75f8e80a173c866dd5ebd7052b1a28ab1792e63f5a0d37e9b344d6` |
+| **`MD4V41ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `9ca1d781255688f9e1821053806c1a5b` | `c121f41d76e955841b41d6bbf55fbb8c503dbe506b6ec2a92096fe606f63e76f` |
+| **`MD4V41ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `26b6f36015b778c8f01b632b619c28f6` | `41aa50e989bd7dded56d19e548c44469aae4fceeb1d44cbf90a6787efbcb6df9` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | Stock 16MB base image (`X9MP2009`, 2022-06-15) | `1f7e630b4ffb5c9d8c18561857261495` | `30c2072cd3be9c2aa9fd2fad1d81d6f3c8c6f6620e157731a52d4d5ce08950f9` |
 
 </details>

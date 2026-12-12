@@ -29,7 +29,6 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > 1. **Verify Board Model & Hardware Specs**: This kit targets **JGINYUE X99-TI D3 PLUS** (Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash, base `J99TI302`) and is compatible with **JGINYUE X99-TI D4 PLUS** (can directly flash this firmware and run normally, community-tested); never flash onto other models, and always keep a stock backup before cross-flashing.
 >    - **For modern UEFI-capable GPUs, choose `[1]` (Sweet-Spot Default)**, which disables CSM and enables Above 4G/ReBAR plus turbo power-efficiency tuning by default; if you use a **legacy GPU / non-GOP display card that shows no output with CSM disabled**, choose **`[2]` (Stock Default `TID3ZH_DEF_8M.bin` / `TID3ZH_DEF.ROM`)**, which preserves all modded features (SimSun 16px bitmap font, turbo/undervolt tuning, unlocked menus) while restoring stock default switches (CSM Enabled, Above 4G/ReBAR Disabled).
->    - To try Uncore (SA) voltage offset tuning, you may choose **`[3]` `v5` Experimental Variant (`TID3ZH_V5_8M.bin` / `TID3ZH_V5.ROM`, ⚠️ untested on real hardware)**: upgrades to `A134C001` v5 (supports 3-rail IA/CLR/SA `[-]` undervolt `5–110 mV` + PCU CSR `0x0A0040E8/EC`, keeping stock `PpmInitialize`); the safe default recommendation remains the community-tested `[1]` primary build.
 > 3. **Prefer the 8 MB BIOS-Only Flash Script ([`FLASH_WINDOWS_TID3_BIOS_ONLY.bat`](FLASH_WINDOWS_TID3_BIOS_ONLY.bat))**: Overwrites only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME—lowest risk, with hardware pre-checks, auto-backup, and read-back verification; extract to a **short ASCII-only path** (e.g. `D:\TID3\`) and run as Administrator, and never cut power during flashing.
 
 ---
@@ -57,6 +56,9 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 
 > [!WARNING]
 > **Must-Read Before Undervolting: `偏移符号` (Prefix) MUST be set to `[-]` (negative undervolt)!** Entering `[+]` is ineffective and may cause anomalies—always verify the prefix is `[-]`.
+
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
 ### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
 - Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
@@ -122,8 +124,6 @@ Jingyue-X99-TI-D3-PLUS/
 ├─ TID3ZH_DEF_8M.bin                   # Stock-default 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ TID3ZH.ROM                          # 16MB full image (stock IFD/ME + modded BIOS region)
 ├─ TID3ZH_DEF.ROM                      # Stock-default 16MB full image (keeps stock defaults, legacy GPU compatible)
-├─ TID3ZH_V5_8M.bin                    # Optional v5 experimental 8MB (3-rail IA/CLR/SA undervolt + PCU CSR, ⚠️ untested on real hardware)
-├─ TID3ZH_V5.ROM                       # Optional v5 experimental 16MB (3-rail IA/CLR/SA undervolt + PCU CSR, ⚠️ untested on real hardware)
 ├─ FLASH_WINDOWS_TID3_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
 ├─ FLASH_WINDOWS_TID3_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_TID3.bat / X_TID3_NOBACKUP.bat    # DOS: full 16MB flash scripts
@@ -136,12 +136,10 @@ Jingyue-X99-TI-D3-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `f7686f84a246ec64e36556a4fefb970c` | `3f786fc5de57f39aedb218e5289087e14964e663d5e76695cd0089a023c3afc0` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `aab2afbf4120d26066c6fdf21f7005b7` | `9ddf6e9b7680c700cd0790b60a5920d8b8a482739b4e1878102f286fe0591da4` |
-| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `386ee3e09e79e72d8a2fa6dee5ef0681` | `e7be282a830e3023b7e543379944899d1abe75c8b72722de5013be32fe2fe7e4` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `f95423cd6e6be147e8fbf410ab72c0c9` | `5741ec8a60611d8fbe8f4be98480f7877f75d07b47fa12f9c28bced286855ca2` |
-| **`TID3ZH_V5_8M.bin`** | `8,388,608` | **Optional `v5` experimental (⚠️ untested on real hardware)**: upgraded to `A134C001` v5 (3-rail IA/CLR/SA `5–110 mV` + PCU CSR) | `ca94e05c4487ba37e0ce3ecbe0a169e1` | `f1a78adf4cd4914873aebdfb71e45c73f6a05a5a14acdbd99531d7b0aef1ffd1` |
-| **`TID3ZH_V5.ROM`** | `16,777,216` | **Optional `v5` experimental (⚠️ untested on real hardware)**: 16MB full image (same as above, lower 8MB stock IFD/ME) | `f91cd147aee325b0d254f2adf002a976` | `f0928c6b0ef80c025c4a90d63b81da39bbc1d613bf5de25979a4d28c79a3c43f` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `4e0c8ba85f1cd1c7241fbb1180df292e` | `095a6f22acfb0d31e57c480616f3c57f83eea362e69893532579e0ea53d7c988` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `511505394fd5ff68e3ee57eac2ec52d3` | `33dd8aafa3f4ae2501c810b0a49860d38f6a9e0a863b27498bc5ecf69a568355` |
+| **`TID3ZH.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `28dfa3fd5deebf7e922cf1b2647634ba` | `200243fbbd60fc879964cfd5389e05bdebe4e7256e7c4297c3158640c0e8cd09` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `36a36c654b09bd780a8999a11fe4f6cb` | `27113791d22e19ad70aedf64c89ae2719ad00f97ada76d591e7749815dacb5dd` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | Official stock 16MB base image (`J99TI302`, 2025-08-14) | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

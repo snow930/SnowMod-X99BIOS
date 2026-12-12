@@ -50,6 +50,9 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 > [!WARNING]
 > **When adjusting voltage offsets, `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative)!** Entering `[+]` will not take effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 - Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **never directly delete `System32\mcupdate_GenuineIntel.dll`**).
 
@@ -96,10 +99,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `831623eb4a44cb1791deab1f06001a8f` | `6de1e80496249ad9b995ff7610003ed89474ca2d8e8fc3d80d074a3d5d9cf838` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `17b37df172b0cd5b63f6abd32ff938db` | `bae598ce8fe09bb9b75ab60e333a17e69bb87e23c4875c614db8b8361c41f54d` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `6753232d2b0328bcf3abd01d1245c4a8` | `19a12a33f916a26fab68b8ae6700f7df44fe4707a6ae63d18397d0de98360c76` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `e21b71f099befb48e356d257db03f480` | `82477ea378087e6a6d75b71bf89bc6b0c0dea19b390551251654fb6a277ced7a` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `017150e41d65219f49975af6ce896d18` | `ed56d508c0482b26cc0a035ea126ccb721e8ef17207560aef7b53c9ed31db67c` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `464dd965fb455acedbde04252fcb68fe` | `02b921dcc42b19b44e496dc963ec0d715f240110b28291f0dcf13be150772a91` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `c9ca412692e3b26167bf34c6d8f49a9b` | `17602fe83269b7f67fae4b918c9144435ecdaa743f79225717d26e53b9809cf2` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `74ff56813c82b699e4e6888e8ba4ed31` | `31ecaa09760b36111c516b62b617ca38df8bb8b609bc65baeb70967e20c0d29d` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

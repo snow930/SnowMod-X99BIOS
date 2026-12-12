@@ -24,7 +24,6 @@
 
 > [!CAUTION]
 > 1. **务必核对主板版本（V4.1/V4.2 vs V3.1/V4.0）**：本套件仅适配 **精粤 X99M-PLUS D3 V4.1 / V4.2（`$FID = X9MP2009`，`2024-07-03` 套件）**；如果您的主板是早期 **V3.1 / V4.0（`$FID = X9MP2004`，`2022-02-23`）**，请前往 [`Jingyue-X99M-PLUS-D3-V4.0/`](../Jingyue-X99M-PLUS-D3-V4.0/README.md)。虽然本版已有社区 V4.2 实机反馈通过，刷前仍请务必备份原片或准备编程器应急。
-> 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）vs `[3]` 可选 `A134C001` v5 测试版**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请首选 `[1]`（已实测甜点默认版，经典 `A134C001` + `IA/CLR` 双路负压）**，默认关闭 CSM 并开启 Above 4G（联动 ReBAR）与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（已实测原版默认版 `X99MD3ZH_DEF_8M.bin` / `X99MD3ZH_DEF.ROM`）**，它会恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）；如需 `SA` 非核心负压调节与 PCU CSR 功耗墙同步，可选 **`[3]`（`X99MD3ZH_V5_8M.bin` / `X99MD3ZH_V5.ROM`，⚠️ v5 暂未实机测试，刷前请备份原片）**。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat`](FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\X99MD3\`）再以管理员身份运行，刷写期间切勿断电。
 
 ---
@@ -52,6 +51,9 @@
 
 > [!WARNING]
 > **调压必看：`偏移符号` 必须选择 `[-]`（负压降压）！** 填 `[+]` 无效，调节 Core 或 CLR 电压偏移时请务必确认符号为 `[-]`。
+
+> [!CAUTION]
+> **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
 ### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
 - 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
@@ -122,8 +124,6 @@ Jingyue-X99M-PLUS-D3-V4.1/
 ├─ X99MD3ZH_DEF_8M.bin                   # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ X99MD3ZH.ROM                          # 16MB 完整镜像（原厂 IFD/ME + 魔改 BIOS 区）
 ├─ X99MD3ZH_DEF.ROM                      # 原版默认版 16MB 完整镜像（保持原厂默认，老显卡兼容）
-├─ X99MD3ZH_V5_8M.bin                    # 可选 v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压，⚠️ 暂未实机测试）
-├─ X99MD3ZH_V5.ROM                       # 可选 v5 16MB 完整镜像（IA/CLR/SA 三路负压，⚠️ 暂未实机测试）
 ├─ FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_X99MD3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_X99MD3.bat / X_X99MD3_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
@@ -136,12 +136,10 @@ Jingyue-X99M-PLUS-D3-V4.1/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `9900858181d5743f50bbdc55fd0eef02` | `91369e94f334af28fde5b6ed76464e37effb949cf5f3b2f8d8d771174fee05ef` |
-| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `dc4ac43c18a98902472bfcacbc08b879` | `dc52c61ab0f809a83410b8965459e75808223ed83721ff38d3cba6819c3b2276` |
-| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `2ce45cb36493db51f1e3f3fa6bc511e6` | `87dc330f6be6fcedc665c202623e2c33765401e16d68468c37a9f2050f60e662` |
-| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `9d42065a8510da72acbde101c80fe491` | `4cf8440580eccaa738a8f00f5d29f6a855b5c7653cf9d41b605398aacee94927` |
-| **`X99MD3ZH_V5_8M.bin`** | `8,388,608` | 可选 `A134C001` v5 8MB 纯 BIOS 区（IA/CLR/SA 三路负压 + PCU CSR，⚠️ 暂未实机测试） | `16082e9fa5c7717593fcbb5e737f67f5` | `2ef280570b1aad76820c1070d3a990c6ae74f0aba4373e3db8cc9c4b183e05f6` |
-| **`X99MD3ZH_V5.ROM`** | `16,777,216` | 可选 `A134C001` v5 16MB 完整镜像（前 8MB 原厂 IFD/ME + v5 BIOS 区，⚠️ 暂未实机测试） | `e14e5c2c8f277a7b146e151467d1a78a` | `f93de9bff079e17e3be48d84d2ed59178f1ded9a05df19d681520e414a59049e` |
+| **`X99MD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `2f03132a78dea50cb0b574506bfd98c4` | `d3813903447d7a020f28aeedf9f24bee053172be32015b9b74cb0253aa990197` |
+| **`X99MD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `3e924ee1f9f57ff3424937c324d167dd` | `838f3fa3a4511f0293a65537d2bb49727af471b567204bc88d1bfaa2caaf1efe` |
+| **`X99MD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `1a500b440c62f10784867f7979d6ed0a` | `332cb480810a4dec23aede113d264d26f592e606a0b30f643732efba8dda7296` |
+| **`X99MD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `216ece53cd6d85672dfa6360d0dd25c0` | `f71f21e41d25278247fbc57ad7b1ca53d1486985b636962719fe8428fecf5fd5` |
 | [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) | `16,777,216` | 官方原厂 16MB 底包（`X9MP2009`，2024-07-03 套件） | `a3be99fb46aaf7d32822b8fc7b7e89c8` | `f2608a749e1efbf34f296f34278513f3a8044e56f12b453eaa4bef34915d66d4` |
 
 </details>

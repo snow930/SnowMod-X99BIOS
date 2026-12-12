@@ -50,6 +50,9 @@ Deeply customized from the Angxun `X99-A3 V1.2` stock 16 MB base image [`bak/X99
 > [!WARNING]
 > **When tuning voltages, `偏移符号` (`Offset Prefix`) MUST be set to `[-]` (negative)!** Entering `[+]` will not take effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 - Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**).
 
@@ -96,10 +99,10 @@ Angxun-X99-A3-V1.2/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `fe39d59e463d537c715ba5802d930b39` | `4f6ce8226aa1cfe478a2d50710765fb64991d59f62bfc262fe0642f0452221aa` |
-| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `0fb5b31472ace7f1dc92b24b6a248c4d` | `fd8774dfc62d42ae66c800a05a29945c7dc3b3ac1cb56da36666d8424538c6d4` |
-| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `1e5421f4f238db5bc8bf8d1f2640fc7a` | `f55e12ca7726175a0c28007faa611fa6d2bfaa5e320e8262a0b1c3b104280393` |
-| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `f088ea889805d7d823cac4073c3b61c2` | `8dfb2e2f5efce77e6f74331085c98b844ac05c41c27bbd9cfd3cf2a66a790b4d` |
+| **`A3V12ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `f76a5cc16955cf29beed8c19155d49b5` | `56d5dc35a2fdf1c64a2d5f7313d8266cc982ec30d724a51e9f5ecc2efe4bc683` |
+| **`A3V12ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS Region only | `2cd76beba9e46efd55b4dfeb86311bf0` | `0b416904339cc1c6abd7928aa9177cc53647ca6d04a37377273717702a1dcdc6` |
+| **`A3V12ZH_DEF.ROM`** | `16,777,216` | Stock-Defaults 16MB full image (legacy GPU compatible) | `2ccb9621e6170c120ab0ffaacb0a2e65` | `3d636c84c9e44c8adb12f7b09c1e54888335a06f66247b389f40c16f67a40168` |
+| **`A3V12ZH_DEF_8M.bin`** | `8,388,608` | Stock-Defaults 8MB BIOS-only region (legacy GPU compatible) | `8bedf6319c72a8d6c0262157893749a3` | `738e738b32519859c5bd1ee5671a9f7c0ae981dd192ffb1b3aeaa15680c2fb52` |
 | [`bak/X99A3004.bin`](bak/X99A3004.bin) | `16,777,216` | Stock 16MB base dump (`X99A3004`) | `b905e3141015e644b5e69a55966e4e72` | `135693ec1a413adb0b81ef979b67857c40ee8e94eae8e09ff793dcf8541641e0` |
 
 </details>

@@ -56,6 +56,9 @@ Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** 
 > **Check the offset sign carefully: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative undervolt)!**  
 > This `A134C001` v5 engine supports `-5 ~ -110 mV` (`5 mV` steps); if `偏移符号` is left at `[+]`, that voltage offset has no effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 
 1. Once in Windows, double-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) and press `Y` to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will trigger an automatic repair boot loop).
@@ -103,7 +106,7 @@ Deeply customized following the [X99-TF V3R Mod](../Huananzhi-X99-TF-V3.0-ReBAR-
    - **Master Gate**: Bound to `超频功能总开关` (`OverClocking Feature`, default `启用`/`Enabled`); set to `禁用` (`Disabled`) to skip all voltage and turbo modifications in one click;
    - **3-Rail Independent Undervolt (IA / CLR / SA)**: Dynamically reads Core / Ring / SA offset settings and writes independently to `MSR 0x150` Plane 0 / Plane 2 / Plane 3 (Domain 3 probes `0x80000310` before writing `0x80000311`, supporting `-5 ~ -110 mV`, `5 mV` steps, safe `0 mV` default);
    - **SDM-Standard Hardware Check**: Strictly follows `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)`, executing Haswell-EP all-core turbo unlock only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on E5 v4 or microcode-loaded CPUs;
-   - **IFR PL1/PL2 & PCU CSR Power Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Reads IFR-configured PL1/PL2 (`0`/disabled falls back to `220W / 250W`, clamped at `300W / 350W`) and writes in sync to `MSR 0x610` and PCU CSR `0x0A0040E8/EC`.
+   - **IFR PL1/PL2 & PCU CSR Power Limit Sync (`MSR 0x610` + `0x0A0040E8/EC`)**: Reads IFR-configured PL1/PL2 (`0`/disabled falls back to `205W / 230W`, clamped at `300W / 350W`) and writes in sync to `MSR 0x610` and PCU CSR `0x0A0040E8/EC`.
 3. **Precision Microcode Cleanup (Supports E5 v3 Turbo Unlock & E5 v4 Drop-In)**:
    - Cleanly removes only `0x306F2` (Haswell-EP production microcode) from `FV_BB` and the FIT table, fully retaining `0x306F1`, `0x406F0`, and **`0x406F1` rev `0x0B00002E` (Broadwell-EP E5 v4 production)**.
 4. **Official Native Resizable BAR (No `ReBarState.exe`)**:
@@ -146,10 +149,10 @@ Huananzhi-X99-T8-V6.0/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`T8ZH_V60_8M.bin`** | 8,388,608 | `279adba7c008391b120df735c0224829` | `26057223b7cb5f7ce69f3f08681a7d11b181d63e746a7888b84f07694770e517` |
-| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `532590b3cdfa51f9b9b13b35797d3a13` | `51b7f7bc6b7462701ccbb87108210b531d500008987ba16c5db3ef4bfbd1e47d` |
-| **`T8ZH_V60.ROM`** | 16,777,216 | `fc9939d3dcce6a6edb3f30e9a91767ce` | `1c02b50b200a15c230c27648f15d1fa2866ca4311e8fefcebcddf25cfea95ef4` |
-| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `ee25fd42ae118f71062a2ee646effe7b` | `eee77507f56af20121f06e5d42bc258ddea2ca434e937ef198e104747421f4d6` |
+| **`T8ZH_V60_8M.bin`** | 8,388,608 | `45837752f5e70f75c6e0f9996e4a5dd5` | `c075805c031dc0d3f6de92f6620613a9b2304ee519b32089aaf6c4ac13e217cd` |
+| **`T8ZH_V60_DEF_8M.bin`** | 8,388,608 | `b4b54978700c215eee3eeafcff2f08bf` | `d3e4a806411f6d1e6315b937b87f842a2a78ae8a510a344bc6b9c5f853e754d9` |
+| **`T8ZH_V60.ROM`** | 16,777,216 | `7138a1b583df6bfa8eedc3554f117895` | `c1d2af9c72903bab017daaaf4e0bff6278ec9ed81b94387df4f3cbce0ea91958` |
+| **`T8ZH_V60_DEF.ROM`** | 16,777,216 | `6c7706871d4076e1683c5a5ed5c78f6b` | `b9085ab78818ecec76340e4f3c63bf9e471eaf289c1920143785bdd0c4efe41c` |
 | `bak/T8V60.bin` | 16,777,216 | `dc530df83a95d1a9346904db04e81ebe` | `756653ac9fecd13ac7c627966faaf79f7d618e14bad381532f0a5070deabad79` |
 
 </details>

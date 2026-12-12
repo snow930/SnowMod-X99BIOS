@@ -45,19 +45,12 @@ G_PPM_LE = uuid.UUID(ac.GUID_PPM).bytes_le
 G_SPF_LE = uuid.UUID(ac.GUID_SPF).bytes_le
 G_PAD_LE = b"\xFF" * 16
 
-# 7 community-verified Classic primary boards: keep primary/DEF/NATIVE on Classic A134 & Orig Ppm
-CLASSIC_BOARDS = {
-    "Angxun-X99-DD31-V1.1",
-    "Angxun-X99-XD3",
-    "HSGM-X99-PF7",
-    "Huananzhi-X99-AD3",
-    "Huananzhi-X99-QD4",
-    "Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS",
-    "Jingyue-X99M-PLUS-D3-V4.1",
-}
+# All 45 boards unified on v5.1 (no Classic primary boards remain)
+CLASSIC_BOARDS: set[str] = set()
 
-# v5 boards that must retain unmodified stock PpmInitialize (e.g. README / stability policy)
+# v5.1 boards that must retain unmodified stock PpmInitialize (e.g. QD4 12x lock / D4M4 reboot)
 ORIG_PPM_BOARDS = {
+    "Huananzhi-X99-QD4",
     "Koenao-X99D4M4",
 }
 
@@ -71,6 +64,7 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CORE_VOLT_NEG": 0x1667,
         "OFF_PL1_EN": 0x13D8,
         "OFF_PL1_VAL": 0x13D6,
+        "OFF_PL1_TIME_WIN": 0x13D9,
         "OFF_PL2_EN": 0x13DC,
         "OFF_PL2_VAL": 0x13DD,
         "OFF_CLR_MAX_RATIO": 0x169C,
@@ -79,6 +73,8 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CLR_MIN_RATIO": 0x17C8,
         "OFF_SA_VOLT_MV": 0x16A5,
         "OFF_SA_VOLT_NEG": 0x16A7,
+        "OFF_SVID_SUPPORT": 0x16AE,
+        "OFF_SVID_VOLT_MV": 0x16AF,
     },
     0x17CB: {
         "INTEL_SETUP_SIZE": 0x17CB,
@@ -88,6 +84,7 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CORE_VOLT_NEG": 0x1646,
         "OFF_PL1_EN": 0x13B7,
         "OFF_PL1_VAL": 0x13B5,
+        "OFF_PL1_TIME_WIN": 0x13B8,
         "OFF_PL2_EN": 0x13BB,
         "OFF_PL2_VAL": 0x13BC,
         "OFF_CLR_MAX_RATIO": 0x167B,
@@ -96,6 +93,8 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CLR_MIN_RATIO": 0x17A7,
         "OFF_SA_VOLT_MV": 0x1684,
         "OFF_SA_VOLT_NEG": 0x1686,
+        "OFF_SVID_SUPPORT": 0x168D,
+        "OFF_SVID_VOLT_MV": 0x168E,
     },
     0x17CA: {
         "INTEL_SETUP_SIZE": 0x17CA,
@@ -105,6 +104,7 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CORE_VOLT_NEG": 0x1646,
         "OFF_PL1_EN": 0x13B7,
         "OFF_PL1_VAL": 0x13B5,
+        "OFF_PL1_TIME_WIN": 0x13B8,
         "OFF_PL2_EN": 0x13BB,
         "OFF_PL2_VAL": 0x13BC,
         "OFF_CLR_MAX_RATIO": 0x167B,
@@ -113,6 +113,8 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CLR_MIN_RATIO": 0x17A6,
         "OFF_SA_VOLT_MV": 0x1684,
         "OFF_SA_VOLT_NEG": 0x1686,
+        "OFF_SVID_SUPPORT": 0x168D,
+        "OFF_SVID_VOLT_MV": 0x168E,
     },
     0x17C5: {
         "INTEL_SETUP_SIZE": 0x17C5,
@@ -122,6 +124,7 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CORE_VOLT_NEG": 0x1641,
         "OFF_PL1_EN": 0x13B2,
         "OFF_PL1_VAL": 0x13B0,
+        "OFF_PL1_TIME_WIN": 0x13B3,
         "OFF_PL2_EN": 0x13B6,
         "OFF_PL2_VAL": 0x13B7,
         "OFF_CLR_MAX_RATIO": 0x1676,
@@ -130,6 +133,8 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CLR_MIN_RATIO": 0x17A1,
         "OFF_SA_VOLT_MV": 0x167F,
         "OFF_SA_VOLT_NEG": 0x1681,
+        "OFF_SVID_SUPPORT": 0x1688,
+        "OFF_SVID_VOLT_MV": 0x1689,
     },
     0x17A4: {
         "INTEL_SETUP_SIZE": 0x17A4,
@@ -139,6 +144,7 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CORE_VOLT_NEG": 0x1620,
         "OFF_PL1_EN": 0x1391,
         "OFF_PL1_VAL": 0x138F,
+        "OFF_PL1_TIME_WIN": 0x1392,
         "OFF_PL2_EN": 0x1395,
         "OFF_PL2_VAL": 0x1396,
         "OFF_CLR_MAX_RATIO": 0x1655,
@@ -147,6 +153,8 @@ INTEL_SETUP_PROFILES: dict[int, dict[str, int]] = {
         "OFF_CLR_MIN_RATIO": 0x1780,
         "OFF_SA_VOLT_MV": 0x165E,
         "OFF_SA_VOLT_NEG": 0x1660,
+        "OFF_SVID_SUPPORT": 0x1667,
+        "OFF_SVID_VOLT_MV": 0x1668,
     },
 }
 

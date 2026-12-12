@@ -6,6 +6,21 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-12
+
+### ⚡ Full 45-Board `v5.1` Upgrade: S3 Resume Persistence, PL1 `Tau` / `SVID` Control, Unified `v5.1` & `PL1/PL2 = Auto`
+- **Restored stock-matching `Auto` for `PL1 / PL2` (CPU factory fused TDP)**: [`common/src/A134C001.c`](common/src/A134C001.c) and [`common/src/A134S3Pei.c`](common/src/A134S3Pei.c) no longer override `Auto` (`0`) with `205W / 230W`; instead, they read `MSR 0x614[14:0]` and run at the CPU's factory fused TDP (`1.0x / 1.2x`), only applying and clamping (`≤300W / ≤350W`, `PL2 >= PL1`) when manually specified in BIOS. Updated `Platform` IFR help strings across boards and `tools/SNOWMOD_DIAG.bat` bitmask decoding (`0x0800=TAU610_WRITTEN` / `0x1000=SVID_DISABLED` / `0x2000=SVID_VR_OVERRIDE`).
+- **Unified all 45 boards onto `v5.1` (removed Classic / `*_V5` split)**: The 7 previously Classic-primary community-verified boards (`X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, `X99-QD4`) are now unified directly onto **`v5.1`** with redundant `*_V5` variants and flash-script menu entries removed (`X99-QD4` and `Koenao-X99D4M4` retain stock `PpmInitialize` for hardware compatibility).
+- **Dual-socket `X99MpAll.c` `Tau` mirroring**: Updated [`common/src/X99MpAll.c`](common/src/X99MpAll.c) so Socket-1 `PCU CSR 0x0A0040E8` mirrors `MSR 0x610[23:17]` (`Tau`) alongside the low-16-bit PL1 wattage.
+- **Repo-wide S3 sleep/wake state restoration ([`common/src/A134S3Pei.c`](common/src/A134S3Pei.c))**: Injected XIP 32-bit PEIM `A134S3Pei` (`A134C001-0002-...`) into `FV[2]` (splitting the `PAD` right before `VTF` with zero movement to `17088572` microcode, `FIT`, or `VTF`) across all **45 boards** (including `_DEF` variants). On `BOOT_ON_S3_RESUME (0x11)`, it restores `MSR 0x1AD/1AE/1AF`, `MSR 0x620`, `MSR 0x150` (IA/CLR/SA + SVID), and `MSR 0x610` / PCU CSR `0xE8/0xEC` before `S3Resume2Pei` / SMM lock `OC_LOCK`. Enabled `ACPI Sleep State = S3` across all 4 default stores on S3-capable sweetspot builds, while leaving boards without an S3 IFR option untouched.
+- **Restored `PL1 Tau` (`1–56 s`) & direct `SVID Support` OC Mailbox control**: Covers all 5 verified `IntelSetup` offset profiles (`0x17EC / 0x17CB / 0x17CA / 0x17C5 / 0x17A4`); hardware-validated on `X99-TF V3.0 + E5-2696 v3` for S3 resume persistence and `56 s` Tau window.
+- **Unified `-v5.1` (`12/12/2026`) branding**: Rebuilt `SnowModBrandDxe` across all 45 boards and synced `common/boards.json`, `docs/CONVERGENCE_MATRIX.md`, and all board README MD5/SHA-256 tables.
+
+> [!CAUTION]
+> **VRM & Power Delivery Safety Warning**: With `v5.1` fixing the `PL1 Time Window (Tau)`, manually raising PL1/PL2 or extending PL1 Tau (e.g., to `56 s`) significantly increases FPU/AVX2 clocks and power draw (e.g., ~237W on E5-2696 v3 with rapid heating). **On X99 boards with weak VRM cooling, no airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for long stress tests — risk of VRM burnout!** Keep the default `Auto` / `1 s` window (or manually cap wattage lower) on air-cooled/older boards.
+
+---
+
 ## 2026-12-11
 
 ### 🔧 Core Firmware Convergence & Fixes

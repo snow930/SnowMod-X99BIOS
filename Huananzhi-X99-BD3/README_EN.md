@@ -56,6 +56,9 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 > **Verify the sign before adjusting voltage: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative undervolt)!**  
 > This SnowMod v5 build supports `5–110 mV` (`5 mV` steps) and forbids `[+]` positive overvoltage; if `偏移符号` is set to `[+]`, it will be skipped and have no effect.
 
+> [!CAUTION]
+> **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
+
 ### Step 3: Enable Win11 Microcode Safe Bypass
 
 1. Once in Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press `Y` to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**, or Win11 24H2/25H2 will enter an automatic repair BSOD loop).
@@ -103,7 +106,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 3. **`A134C001` v5 Fully Dynamic Turbo Unlock + 3-Rail Undervolt + PCU CSR RAPL Sync + `PpmInitialize` Decoupling**
    - Injected `A134C001` v5 (`DEPEX = VariableWriteArch AND CpuCsrAccess`) for this board's `IntelSetup` (total size **`0x17CB`**, `OverClocking Feature = 0x161E`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset = 0x1644`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset = 0x167F`);
    - Supports independent `[-]` undervolting across IA (`0x80000011`), CLR (`0x80000211`), and SA (`0x80000310` probe before writing `0x80000311`) (`5–110 mV`, `5 mV` steps, `+` positive voltage disallowed);
-   - `MSR 0x610` uses `IFR user priority + 220W/250W fallback + 300W/350W clamp` (without setting `bit 63` Lock), synchronized via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock), while patching `PpmInitialize (3FFCAE95)` at 3 sites to stop `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (retail chips with `MSR 0xCE[29] == 0` such as `E5-2696 v3` remain constrained by their 145W fused long-term TDP ceiling).
+   - `MSR 0x610` uses `IFR user priority + 205W/230W fallback + 300W/350W clamp` (without setting `bit 63` Lock), synchronized via RMW to PCU CSR **`0x0A0040E8 / 0x0A0040EC`** (without setting `bit 31` Lock), while patching `PpmInitialize (3FFCAE95)` at 3 sites to stop `MSR 0xCE[29]` overwrites and `ExitPmAuth` lockouts (retail chips with `MSR 0xCE[29] == 0` such as `E5-2696 v3` remain constrained by their 145W fused long-term TDP ceiling).
 4. **Hidden OC Menu Unlock (Memory Timings Already Stock-Exposed)**
    - Removed hiding restrictions on `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`; stock `Memory Timings & Voltage Override (0x0081)` is already accessible, so it stays natively reachable (`$SPF` only syncs 18 default items with no pointer shifting needed).
 5. **Precision Microcode Cleanup (Supports E5 v3 Turbo Unlock & E5 v4 Drop-In, Preserves `MPDT`)**
@@ -138,10 +141,10 @@ Huananzhi-X99-BD3/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `aa7236f2c51b56f57fd916ebaac27b91` | `85016720c98e3e9cbda92ef3cfddf465b21d81dedf176074192e428566a59cd3` |
-| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `ff4b9047d1b929f278f820c0a9ffa49f` | `82e7e9a0df5e71c208017b8472ba6ce761bb99bef9f9bac3e9656704ea4e2728` |
-| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `3c2dbb6d041468f54bf337f756ae41e2` | `b5687cb51a1f5a3d4dae4e330a8422ec59716940d767097f578416817539f826` |
-| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `7984acab8bea1654590a6e25614284fe` | `f5b820ace834339ed94d5b237ecc969621f1d3d30db5cd2d3f4d845b527a6e49` |
+| **`BD3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `ab37fbecfcf649d602e1f1047171bf24` | `df4ae9d149cb840c75a34e17a27459eac6f48c068354585b6c1c0cae3a63b074` |
+| **`BD3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `b12e8fcc8fa828a49eef3055fb37b683` | `a2bf237bbf8a821576de3d921d8b5b81bbdb1941da93f40897c213e1a627a2c7` |
+| **`BD3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `3a0a95f0f29ad7ea2dfedd689223f775` | `20f7498c453febe1fd1e3d33469a6fe6d527e49ef0e3db2b1564b4982531397c` |
+| **`BD3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `9e069631b17f8c2e41f88ef5a961c125` | `ad2dce3149a5048ffce0788285f34e24df0b8cb03290b87dfddbc1ff4885aa34` |
 | [`bak/X9BD3011.bin`](bak/X9BD3011.bin) | `16,777,216` | Stock 16MB base image | `87167ba6dc10efe86b1a1849b73b8109` | `8b652b6a9a7bc23b8cfbd6473472b52a1a107554aea4216c45a30aba1f7731c9` |
 
 </details>

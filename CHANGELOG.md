@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-12-12
+
+### ⚡ 全仓 45 款主板统一升级 `v5.1`：S3 唤醒保活、PL1 `Tau` / `SVID` 控制、全系收敛 `v5.1` 与 `PL1/PL2 = Auto`
+- **默认 `PL1 / PL2` 恢复与原厂一致的 `Auto`（按 CPU 出厂熔丝 TDP 运行）**：[`common/src/A134C001.c`](common/src/A134C001.c) 与 [`common/src/A134S3Pei.c`](common/src/A134S3Pei.c) 不再在 `Auto`（`0`）时强写 `205W / 230W`，改为读取 `MSR 0x614[14:0]` 按 CPU 出厂熔丝 TDP（`1.0x / 1.2x`）运行；仅当用户在 BIOS 中手动指定瓦数时写入并钳位（`≤300W / ≤350W` 且 `PL2 ≥ PL1`）。同步更新各板 `Platform` IFR 帮助文案与 `tools/SNOWMOD_DIAG.bat` 位掩码解码表（`0x0800=TAU610_WRITTEN` / `0x1000=SVID_DISABLED` / `0x2000=SVID_VR_OVERRIDE`）。
+- **全仓 45 款主板收敛为单一 `v5.1`（移除 7 款经典板多版本分支）**：此前保留 Classic `A134C001` 与可选 `*_V5` 的 7 款已获社区验证主板（`X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）统一直接升级至 **`v5.1`** 并移除冗余 `*_V5` 变体及批处理菜单选项（其中 `X99-QD4` 与 `Koenao-X99D4M4` 保留原厂 `PpmInitialize` 以确保硬件兼容性）。
+- **双路驱动 `X99MpAll.c` 补齐 `Tau` 镜像**：[`common/src/X99MpAll.c`](common/src/X99MpAll.c) 同步 Socket 1 的 `PCU CSR 0x0A0040E8` 时，连同 `MSR 0x610[23:17]` 的 `Tau` 位段一并镜像写入，避免双路第 2 颗 CPU CSR 丢失 PL1 时间窗口。
+- **全仓 S3 唤醒全状态恢复（[`common/src/A134S3Pei.c`](common/src/A134S3Pei.c)）**：在全部 **45 款主板**（含 `_DEF` 伴随版）的 `FV[2]` 末尾空闲 `PAD` 槽位（`VTF` 之前，按 XIP 基址精确重定位且保持 `17088572` 微码、`FIT` 与 `VTF` 偏移零变动）注入 32 位 PEI 驱动 `A134S3Pei`（`A134C001-0002-...`）。当 `BootMode == BOOT_ON_S3_RESUME (0x11)` 时，在 `S3Resume2Pei` / SMM 锁定 `OC_LOCK` 前自动恢复 `MSR 0x1AD/1AE/1AF`、`MSR 0x620`、`MSR 0x150`（IA/CLR/SA 负压与 SVID）及 `MSR 0x610` / PCU CSR `0xE8/0xEC`；在所有 `Setup` IFR 原生提供 `S3 (挂起到内存)` 选项的甜点版同步四重存储默认开启 S3（原厂 IFR 仅含 `禁用挂起` 的主板保持原偏移零误改）。
+- **恢复 `长期功耗时间窗口`（`PL1 Tau`）与 `SVID 调压通信支持` 直控**：`A134C001` 与 `A134S3Pei` 通过 `EncodeTau7()` 与 `ApplySvidConfig()` 覆盖全仓 5 套 `IntelSetup` 偏移模板（`0x17EC / 0x17CB / 0x17CA / 0x17C5 / 0x17A4`），已在 `X99-TF V3.0 + E5-2696 v3` 实机验证 S3 唤醒保活与 `56s` 窗口生效。
+- **全仓统一品牌升级至 `-v5.1`（`12/12/2026`）**：全部 45 款主板 `SnowModBrandDxe` 统一升级至 `-v5.1` 与 `12/12/2026`，并同步刷新 `common/boards.json`、`docs/CONVERGENCE_MATRIX.md` 及全仓 README MD5/SHA-256 校验表。
+
+> [!CAUTION]
+> **供电安全警告**：`v5.1` 修复 PL1 时间窗口后，手动拉高 PL1/PL2 或拉长 PL1 时间（如 `56s`）可让 FPU/AVX2 满载频率显著提高、功耗大幅上升（如 E5-2696 v3 单烤 FPU 可达 ~237W 且升温极快）。**供电散热较弱、无风道或 MOS 管已老化的 X99 主板严禁盲目拉高功耗、拉长时间或关闭 SVID 长时间烤机，否则有烧供电风险**（建议风冷/老板保持默认 `Auto` / `1s` 窗口或手动限低功耗）。
+
+---
+
 ## 2026-12-11
 
 ### 🔧 核心固件收敛与修复
